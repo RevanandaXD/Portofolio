@@ -40,13 +40,15 @@
 	});
 </script>
 
-<div class="border border-swiss-border bg-swiss-surface/40 p-6">
+<div class="border border-swiss-border bg-swiss-surface/40 p-4 sm:p-6">
 	<p class="text-sm font-medium text-swiss-ink">
-		{total} contributions{#if year} in {year}{/if}
+		{total} contributions{year ? ` in ${year}` : ''}
 	</p>
 
 	<div class="mt-5 flex gap-3">
-		<div class="flex shrink-0 flex-col gap-0.75 pt-6 text-[10px] leading-3 text-swiss-muted">
+		<div
+			class="flex shrink-0 flex-col gap-0.75 pt-3 text-[10px] leading-3 text-swiss-muted sm:pt-6"
+		>
 			{#each dayLabels as label, i (i)}
 				<span class="h-3 w-7">{label}</span>
 			{/each}
@@ -55,28 +57,31 @@
 		<!-- area yang bisa di-scroll -->
 		<div
 			bind:this={scroller}
-			class="min-w-0 flex-1 overflow-x-auto pb-2"
+			data-lenis-prevent
+			class="min-w-0 flex-1 overflow-x-auto overscroll-x-contain border border-swiss-border bg-swiss-surface/40 p-3 sm:p-6"
 			style="scrollbar-width: thin; scrollbar-color: var(--color-swiss-border) transparent;"
 		>
-			<div class="min-w-[640px]">
+			<div class="min-w-160">
 				<div
-					class="mb-2 grid h-4 gap-[3px] text-[10px] leading-4 text-swiss-muted"
+					class="mb-2 grid h-4 gap-0.75 text-[10px] leading-4 text-swiss-muted"
 					style="grid-template-columns: repeat({weeks.length}, minmax(0, 1fr))"
 				>
 					{#each months as month (month.index)}
 						<span
 							class="whitespace-nowrap"
-							style="grid-column: {month.index + 1} / span {month.span}">{month.label}</span
+							style="grid-column: {month.index + 1} / span {month.span}"
 						>
+							{month.label}
+						</span>
 					{/each}
 				</div>
 
-				<div class="flex gap-[3px]" role="img" aria-label="GitHub contribution calendar">
+				<div class="flex gap-0.75" role="img" aria-label="GitHub contribution calendar">
 					{#each weeks as week, i (i)}
-						<div class="flex flex-1 flex-col gap-[3px]">
+						<div class="flex flex-1 flex-col gap-0.75">
 							{#each week.contributionDays as day (day.date)}
 								<div
-									class="h-3 w-full rounded-[2px] {level[day.contributionLevel]}"
+									class="h-3 w-full rounded-xs {level[day.contributionLevel]}"
 									title="{day.contributionCount} contributions on {day.date}"
 								></div>
 							{/each}
@@ -90,7 +95,7 @@
 	<div class="mt-3 flex items-center justify-end gap-1.5 text-[10px] text-swiss-muted">
 		Less
 		{#each Object.values(level) as color (color)}
-			<span class="size-3 rounded-[2px] {color}"></span>
+			<span class="size-3 rounded-xs {color}"></span>
 		{/each}
 		More
 	</div>
