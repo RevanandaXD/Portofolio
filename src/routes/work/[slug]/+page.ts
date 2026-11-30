@@ -6,7 +6,7 @@ export const load: PageLoad = ({ params }) => {
 	const project = getProjectBySlug(params.slug);
 
 	if (!project) {
-		error(404, 'Proyek tidak ditemukan');
+		error(404, 'Project not found');
 	}
 
 	const currentIndex = projects.findIndex((item) => item.slug === project.slug);

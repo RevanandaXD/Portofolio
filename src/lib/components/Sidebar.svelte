@@ -17,7 +17,7 @@
 		{ id: 'home', label: 'Home', href: '/#home' },
 		{ id: 'work', label: 'Project', href: '/#work' },
 		{ id: 'contact', label: 'Contact', href: '/#contact' },
-		{ id: 'about', label: 'About Me', href: '/about' },
+		{ id: 'about', label: 'About Me', href: '/about' }
 	];
 
 	const socialLinks = [
@@ -47,10 +47,10 @@
 	let activeSection = $state<SectionId>(sectionFromHash(page.url.hash) ?? 'home');
 	let mobileMenuOpen = $state(false);
 
-	// Satu sumber kebenaran untuk active state:
-	// - route /work/*  -> Project
-	// - route /about   -> About Me
-	// - halaman home   -> section yang sedang terlihat / dituju hash
+	// Single source of truth for the active state:
+	// - /work/* route -> Project
+	// - /about route  -> About Me
+	// - home page     -> section in view / targeted by hash
 	const activeId = $derived(
 		page.url.pathname.startsWith('/work')
 			? 'work'

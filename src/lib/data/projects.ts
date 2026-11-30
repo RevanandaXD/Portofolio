@@ -17,13 +17,13 @@ export const projects: Project[] = [
 		year: '2026',
 		role: 'Web Design & Development',
 		client: 'Studio Kinetik Jakarta',
-		summary: 'Website portofolio minimalis untuk studio desain independen di Jakarta.',
+		summary: 'A minimalist portfolio website for an independent design studio in Jakarta.',
 		overview:
-			'Merancang ulang kehadiran digital Studio Kinetik dengan pendekatan editorial yang tenang. Fokus utama adalah menampilkan karya visual mereka tanpa gangguan elemen antarmuka yang berlebihan.',
+			'Redesigned Studio Kinetik’s digital presence with a calm editorial approach. The main focus was showcasing their visual work without the distraction of excessive interface elements.',
 		highlights: [
-			'Tata letak grid yang konsisten di layar desktop maupun mobile',
-			'Tipografi bersih dengan kontras tinggi pada latar gelap',
-			'Transisi halaman yang halus dan waktu muat cepat'
+			'Consistent grid layout on both desktop and mobile',
+			'Clean typography with high contrast on a dark background',
+			'Smooth page transitions and fast load times'
 		],
 		deliverables: ['UI Design', 'Responsive Web', 'SvelteKit Build']
 	},
@@ -33,13 +33,13 @@ export const projects: Project[] = [
 		year: '2025',
 		role: 'UI/UX & Frontend',
 		client: 'Jurnal Ruang Media',
-		summary: 'Platform majalah digital dengan fokus pada kenyamanan membaca dan tipografi.',
+		summary: 'A digital magazine platform focused on reading comfort and typography.',
 		overview:
-			'Jurnal Ruang membutuhkan pengalaman membaca artikel panjang yang nyaman di mata. Kami menyusun hierarki teks yang jelas, lebar kolom optimal, dan navigasi antar-edisi yang intuitif.',
+			'Jurnal Ruang needed a comfortable reading experience for long-form articles. We established a clear text hierarchy, optimal column widths, and intuitive navigation between issues.',
 		highlights: [
-			'Skala tipografi yang dioptimalkan untuk artikel panjang',
-			'Sistem arsip edisi berdasarkan topik dan tahun',
-			'Mode gelap bawaan untuk kenyamanan membaca malam hari'
+			'Type scale optimized for long-form articles',
+			'Issue archive system organized by topic and year',
+			'Built-in dark mode for comfortable night reading'
 		],
 		deliverables: ['Design System', 'Reading Experience', 'Frontend']
 	},
@@ -49,13 +49,13 @@ export const projects: Project[] = [
 		year: '2025',
 		role: 'Creative Direction',
 		client: 'Kolektif Arsip',
-		summary: 'Galeri kurasi fotografi dan karya visual dengan navigasi yang tenang.',
+		summary: 'A curated gallery of photography and visual work with calm navigation.',
 		overview:
-			'Membangun ruang pamer digital untuk ratusan arsip fotografi lokal. Setiap halaman pameran disusun menyerupai buku katalog dengan keterangan karya yang ringkas dan presisi.',
+			'Built a digital exhibition space for hundreds of local photography archives. Each exhibition page is laid out like a catalog book, with concise and precise captions.',
 		highlights: [
-			'Penyajian gambar beresolusi tinggi dengan lazy loading',
-			'Navigasi antar-koleksi yang sederhana dan cepat',
-			'Keterangan kuratorial yang terstruktur rapi'
+			'High-resolution image delivery with lazy loading',
+			'Simple, fast navigation between collections',
+			'Neatly structured curatorial captions'
 		],
 		deliverables: ['Art Direction', 'Web Gallery', 'Interactive Layout']
 	},
@@ -65,13 +65,13 @@ export const projects: Project[] = [
 		year: '2024',
 		role: 'Brand & Website',
 		client: 'Kopi Senja Roastery',
-		summary: 'Identitas digital dan halaman pemesanan sederhana untuk roastery lokal.',
+		summary: 'Digital identity and a simple ordering page for a local roastery.',
 		overview:
-			'Membantu roastery independen memperkenalkan profil rasa biji kopi mereka secara online melalui katalog yang ringkas dan alur pemesanan yang langsung terhubung ke WhatsApp.',
+			'Helped an independent roastery introduce their coffee flavor profiles online through a compact catalog and an ordering flow that connects directly to WhatsApp.',
 		highlights: [
-			'Katalog produk dengan catatan rasa dan asal biji kopi',
-			'Alur pemesanan ringkas tanpa proses checkout yang rumit',
-			'Identitas visual yang selaras dengan kemasan fisik'
+			'Product catalog with tasting notes and bean origins',
+			'Streamlined ordering flow without a complicated checkout',
+			'Visual identity aligned with the physical packaging'
 		],
 		deliverables: ['Brand Identity', 'Landing Page', 'Product Catalog']
 	}
@@ -80,4 +80,3 @@ export const projects: Project[] = [
 export function getProjectBySlug(slug: string): Project | undefined {
 	return projects.find((project) => project.slug === slug);
 }
-

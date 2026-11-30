@@ -4,7 +4,7 @@
 
 <section id="work" class="scroll-mt-20 border-t border-swiss-border py-20 lg:scroll-mt-12">
 	<div class="mb-10 flex items-baseline justify-between">
-		<h2 class="text-2xl font-semibold tracking-tight text-swiss-ink">Karya Pilihan</h2>
+		<h2 class="text-2xl font-semibold tracking-tight text-swiss-ink">Selected Work</h2>
 		<span class="text-xs text-swiss-muted">2024 — 2026</span>
 	</div>
 
@@ -32,7 +32,7 @@
 				</div>
 
 				<span class="mt-6 inline-flex items-center gap-1.5 text-xs font-medium text-swiss-ink">
-					Lihat detail
+					View details
 					<span class="transition-transform duration-200 group-hover:translate-x-1">&rarr;</span>
 				</span>
 			</a>

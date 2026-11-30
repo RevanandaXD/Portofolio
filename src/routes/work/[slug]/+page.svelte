@@ -1,11 +1,12 @@
 <script lang="ts">
+	import { aboutMe } from '#lib/data/config.ts';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
 </script>
 
 <svelte:head>
-	<title>{data.project.title} — Nama Anda</title>
+	<title>{data.project.title} — {aboutMe.name}</title>
 	<meta name="description" content={data.project.summary} />
 </svelte:head>
 
@@ -17,15 +18,13 @@
 			class="inline-flex items-center gap-2 text-xs font-medium tracking-wide text-swiss-muted transition-colors hover:text-swiss-ink"
 		>
 			<span>&larr;</span>
-			<span>Kembali ke Karya</span>
+			<span>Back to Work</span>
 		</a>
 	</div>
 
 	<!-- Project Header -->
 	<header class="border-b border-swiss-border pb-10">
-		<p class="text-xs font-medium tracking-[0.18em] text-swiss-accent uppercase">
-			Detail Proyek
-		</p>
+		<p class="text-xs font-medium tracking-[0.18em] text-swiss-accent uppercase">Project Detail</p>
 
 		<h1
 			class="mt-4 text-[clamp(2rem,5vw,3.5rem)] leading-[1.08] font-semibold tracking-[-0.03em] text-swiss-ink"
@@ -40,15 +39,15 @@
 		<!-- Metadata Grid -->
 		<div class="mt-10 grid grid-cols-2 gap-6 border-t border-swiss-border pt-6 sm:grid-cols-3">
 			<div>
-				<p class="text-xs text-swiss-muted">Klien</p>
+				<p class="text-xs text-swiss-muted">Client</p>
 				<p class="mt-1 text-sm font-medium text-swiss-ink">{data.project.client}</p>
 			</div>
 			<div>
-				<p class="text-xs text-swiss-muted">Peran</p>
+				<p class="text-xs text-swiss-muted">Role</p>
 				<p class="mt-1 text-sm font-medium text-swiss-ink">{data.project.role}</p>
 			</div>
 			<div>
-				<p class="text-xs text-swiss-muted">Tahun</p>
+				<p class="text-xs text-swiss-muted">Year</p>
 				<p class="mt-1 text-sm font-medium text-swiss-ink">{data.project.year}</p>
 			</div>
 		</div>
@@ -59,20 +58,20 @@
 		class="my-12 flex aspect-video items-center justify-center border border-swiss-border bg-swiss-surface/60"
 	>
 		<span class="text-xs tracking-widest text-swiss-muted uppercase">
-			Preview Visual — {data.project.title}
+			Visual Preview — {data.project.title}
 		</span>
 	</div>
 
 	<!-- Project Story & Deliverables -->
 	<div class="grid gap-12 border-b border-swiss-border pb-16 md:grid-cols-12">
 		<div class="space-y-6 md:col-span-7">
-			<h2 class="text-lg font-semibold tracking-tight text-swiss-ink">Ringkasan</h2>
+			<h2 class="text-lg font-semibold tracking-tight text-swiss-ink">Overview</h2>
 			<p class="text-base leading-relaxed text-swiss-muted">
 				{data.project.overview}
 			</p>
 
 			<div class="pt-2">
-				<h3 class="text-sm font-semibold text-swiss-ink">Poin Utama</h3>
+				<h3 class="text-sm font-semibold text-swiss-ink">Highlights</h3>
 				<ul class="mt-3 space-y-2.5">
 					{#each data.project.highlights as point (point)}
 						<li class="flex items-start gap-3 text-sm leading-relaxed text-swiss-muted">
@@ -86,12 +85,12 @@
 
 		<aside class="md:col-span-5">
 			<div class="border border-swiss-border bg-swiss-surface/40 p-6">
-				<h3 class="text-xs font-medium tracking-wider text-swiss-muted uppercase">
-					Deliverables
-				</h3>
+				<h3 class="text-xs font-medium tracking-wider text-swiss-muted uppercase">Deliverables</h3>
 				<ul class="mt-4 space-y-2.5">
 					{#each data.project.deliverables as item (item)}
-						<li class="border-b border-swiss-border/60 pb-2 text-sm text-swiss-ink last:border-b-0 last:pb-0">
+						<li
+							class="border-b border-swiss-border/60 pb-2 text-sm text-swiss-ink last:border-b-0 last:pb-0"
+						>
 							{item}
 						</li>
 					{/each}
@@ -103,7 +102,7 @@
 	<!-- Next Project -->
 	<div class="mt-12 flex items-center justify-between">
 		<div>
-			<p class="text-xs text-swiss-muted">Proyek Berikutnya</p>
+			<p class="text-xs text-swiss-muted">Next Project</p>
 			<a
 				href={`/work/${data.nextProject.slug}`}
 				class="mt-1 inline-flex items-center gap-2 text-lg font-semibold tracking-tight text-swiss-ink transition-colors hover:text-swiss-accent"
@@ -117,8 +116,7 @@
 			href="/#work"
 			class="border border-swiss-border px-4 py-2 text-xs font-medium text-swiss-ink transition-colors hover:border-swiss-ink"
 		>
-			Semua Karya
+			All Work
 		</a>
 	</div>
 </article>
-

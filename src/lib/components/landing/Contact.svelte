@@ -11,11 +11,11 @@
 		'mt-2 w-full border border-swiss-border bg-swiss-bg px-4 py-3 text-sm text-swiss-ink placeholder:text-swiss-muted/60 transition-colors focus:border-swiss-accent focus:outline-none';
 	const labelClass = 'text-xs font-medium tracking-wider text-swiss-muted uppercase';
 
-	// Tanpa backend: buka aplikasi email dengan isi form yang sudah terisi
+	// No backend: open the email client with the form already filled in
 	function handleSubmit(e: SubmitEvent) {
 		e.preventDefault();
 
-		const subject = encodeURIComponent(`Pesan dari ${name}`);
+		const subject = encodeURIComponent(`Message from ${name}`);
 		const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`);
 		window.location.href = `mailto:${aboutMe.email}?subject=${subject}&body=${body}`;
 
@@ -38,21 +38,21 @@
 
 <section id="contact" class="scroll-mt-20 border-t border-swiss-border pt-20 lg:scroll-mt-12">
 	<h2 class="text-3xl font-semibold tracking-tight text-swiss-ink sm:text-4xl">
-		Punya proyek menarik?<br />
-		<span class="text-swiss-muted">Mari berdiskusi.</span>
+		Have an interesting project?<br />
+		<span class="text-swiss-muted">Let's talk.</span>
 	</h2>
 
 	<form onsubmit={handleSubmit} class="mt-10 max-w-2xl space-y-5">
 		<div class="grid gap-5 sm:grid-cols-2">
 			<div>
-				<label for="contact-name" class={labelClass}>Nama</label>
+				<label for="contact-name" class={labelClass}>Name</label>
 				<input
 					id="contact-name"
 					type="text"
 					bind:value={name}
 					required
 					autocomplete="name"
-					placeholder="Nama kamu"
+					placeholder="Your name"
 					class={inputClass}
 				/>
 			</div>
@@ -64,22 +64,21 @@
 					bind:value={email}
 					required
 					autocomplete="email"
-					placeholder="kamu@email.com"
+					placeholder="you@email.com"
 					class={inputClass}
 				/>
 			</div>
 		</div>
 
 		<div>
-			<label for="contact-message" class={labelClass}>Pesan</label>
+			<label for="contact-message" class={labelClass}>Message</label>
 			<textarea
 				id="contact-message"
 				bind:value={message}
 				required
 				rows="5"
-				placeholder="Ceritakan singkat soal proyekmu..."
-				class="{inputClass} resize-y"
-			></textarea>
+				placeholder="Tell me briefly about your project..."
+				class="{inputClass} resize-y"></textarea>
 		</div>
 
 		<div class="flex flex-wrap items-center gap-4">
@@ -87,17 +86,17 @@
 				type="submit"
 				class="bg-swiss-accent px-5 py-2.5 text-sm font-medium text-swiss-bg transition-opacity hover:opacity-90"
 			>
-				Kirim Pesan
+				Send Message
 			</button>
 			<button
 				type="button"
 				onclick={copyEmail}
 				class="border border-swiss-border px-5 py-2.5 text-sm font-medium text-swiss-ink transition-colors hover:border-swiss-ink"
 			>
-				{copied ? 'Email Disalin!' : aboutMe.email}
+				{copied ? 'Email Copied!' : aboutMe.email}
 			</button>
 			<p class="text-xs text-swiss-muted" role="status" aria-live="polite">
-				{sent ? 'Membuka aplikasi email kamu...' : ''}
+				{sent ? 'Opening your email app...' : ''}
 			</p>
 		</div>
 	</form>

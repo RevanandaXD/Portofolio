@@ -1,3 +1,5 @@
+export const isDevelopmentMode:boolean = true; 
+
 export interface AboutMe {
 	name: string;
 	city: string;
