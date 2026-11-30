@@ -1,7 +1,9 @@
-export const isDevelopmentMode:boolean = true; 
+import profile from '#lib/assets/profile.jpeg';
 
+export const isDevelopmentMode: boolean = true;
 export interface AboutMe {
 	name: string;
+	photo: string;
 	city: string;
 	country: string;
 	noTelp: string;
@@ -18,6 +20,11 @@ export interface AboutMe {
 		tools: string[];
 	};
 
+	experiences: {
+		period: string;
+		role: string;
+	}[];
+
 	mediaSocial: {
 		github: string;
 		linkedin: string;
@@ -29,12 +36,18 @@ export interface AboutMe {
 
 export const aboutMe: AboutMe = {
 	name: 'Revananda Islami Pasha',
+	photo: profile,
 	city: 'Semarang',
 	country: 'Indonesia',
 	noTelp: '0812-2589-5633',
 	passion: 'Fullstack | Devops',
 	email: 'hello@revan.my.id',
-	focusAreas: ['Full-Stack Web Development', 'Backend & API Architecture', 'DevOps & Cloud Infrastructure', 'Linux & Containerization'],
+	focusAreas: [
+		'Full-Stack Web Development',
+		'Backend & API Architecture',
+		'DevOps & Cloud Infrastructure',
+		'Linux & Containerization'
+	],
 
 	techStack: {
 		languages: ['JavaScript', 'TypeScript', 'Python', 'PHP', 'Go'],
@@ -44,6 +57,10 @@ export const aboutMe: AboutMe = {
 		devops: ['Docker', 'Nginx', 'Linux', 'GitHub Actions', 'Google Cloud', 'Cloudflare'],
 		tools: ['Git', 'GitHub', 'GitLab', 'VS Code', 'Yaak']
 	},
+
+	experiences: [
+		{ period: '2024 — Present', role: 'Student of Politeknik Negeri Semarang' },
+	],
 
 	mediaSocial: {
 		github: 'https://github.com/RevanandaXD',

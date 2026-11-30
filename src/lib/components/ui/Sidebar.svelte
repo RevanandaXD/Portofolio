@@ -1,9 +1,10 @@
 <script lang="ts">
+	import pkg from '../../../../package.json';
 	import { page } from '$app/state';
 	import Icon from '@iconify/svelte';
 	import { aboutMe } from '#lib/data/config.ts';
 
-	type SectionId = 'home' | 'work' | 'contact';
+	type SectionId = 'home' | 'about' | 'work' | 'tech' | 'activity' | 'contact';
 
 	interface NavItem {
 		id: string;
@@ -11,13 +12,15 @@
 		href: string;
 	}
 
-	const sectionIds: SectionId[] = ['home', 'work', 'contact'];
+	const sectionIds: SectionId[] = ['home', 'about', 'work', 'tech', 'activity', 'contact'];
 
 	const navItems: NavItem[] = [
 		{ id: 'home', label: 'Home', href: '/#home' },
+		{ id: 'about', label: 'About Me', href: '/#about' },
 		{ id: 'work', label: 'Project', href: '/#work' },
-		{ id: 'contact', label: 'Contact', href: '/#contact' },
-		{ id: 'about', label: 'About Me', href: '/about' }
+		{ id: 'tech', label: 'Tech Stack', href: '/#tech' },
+		{ id: 'activity', label: 'Activity', href: '/#activity' },
+		{ id: 'contact', label: 'Contact', href: '/#contact' }
 	];
 
 	const socialLinks = [
@@ -47,16 +50,10 @@
 	let activeSection = $state<SectionId>(sectionFromHash(page.url.hash) ?? 'home');
 	let mobileMenuOpen = $state(false);
 
-	// Single source of truth for the active state:
-	// - /work/* route -> Project
-	// - /about route  -> About Me
-	// - home page     -> section in view / targeted by hash
 	const activeId = $derived(
-		page.url.pathname.startsWith('/work')
+		page.url.pathname.startsWith('/project') || page.url.pathname.startsWith('/work')
 			? 'work'
-			: page.url.pathname.startsWith('/about')
-				? 'about'
-				: activeSection
+			: activeSection
 	);
 
 	$effect(() => {
@@ -167,6 +164,7 @@
 >
 	<div>
 		<a href="/#home" class="block">
+			<p class="mt-1 text-xs text-swiss-muted">{pkg.version}</p>
 			<h2 class="text-lg font-semibold tracking-tight text-swiss-ink">{aboutMe.name}</h2>
 			<p class="mt-1 text-sm text-swiss-muted">{aboutMe.passion}</p>
 		</a>

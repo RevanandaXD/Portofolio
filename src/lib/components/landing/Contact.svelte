@@ -11,7 +11,6 @@
 		'mt-2 w-full border border-swiss-border bg-swiss-bg px-4 py-3 text-sm text-swiss-ink placeholder:text-swiss-muted/60 transition-colors focus:border-swiss-accent focus:outline-none';
 	const labelClass = 'text-xs font-medium tracking-wider text-swiss-muted uppercase';
 
-	// No backend: open the email client with the form already filled in
 	function handleSubmit(e: SubmitEvent) {
 		e.preventDefault();
 

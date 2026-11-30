@@ -11,14 +11,13 @@
 </svelte:head>
 
 <article class="mx-auto max-w-4xl px-6 py-14 lg:px-14 lg:py-20">
-	<!-- Back Navigation -->
 	<div class="mb-12">
 		<a
-			href="/#work"
+			href="/project"
 			class="inline-flex items-center gap-2 text-xs font-medium tracking-wide text-swiss-muted transition-colors hover:text-swiss-ink"
 		>
 			<span>&larr;</span>
-			<span>Back to Work</span>
+			<span>Back to Projects</span>
 		</a>
 	</div>
 
@@ -53,13 +52,20 @@
 		</div>
 	</header>
 
-	<!-- Visual Placeholder -->
-	<div
-		class="my-12 flex aspect-video items-center justify-center border border-swiss-border bg-swiss-surface/60"
-	>
-		<span class="text-xs tracking-widest text-swiss-muted uppercase">
-			Visual Preview — {data.project.title}
-		</span>
+	<div class="my-12 overflow-hidden border border-swiss-border bg-swiss-surface/60">
+		{#if data.project.photo}
+			<img
+				src={data.project.photo}
+				alt={data.project.title}
+				class="h-full w-full object-cover"
+			/>
+		{:else}
+			<div class="flex aspect-video items-center justify-center">
+				<span class="text-xs tracking-widest text-swiss-muted uppercase">
+					Visual Preview — {data.project.title}
+				</span>
+			</div>
+		{/if}
 	</div>
 
 	<!-- Project Story & Deliverables -->
@@ -104,7 +110,7 @@
 		<div>
 			<p class="text-xs text-swiss-muted">Next Project</p>
 			<a
-				href={`/work/${data.nextProject.slug}`}
+				href={`/project/${data.nextProject.slug}`}
 				class="mt-1 inline-flex items-center gap-2 text-lg font-semibold tracking-tight text-swiss-ink transition-colors hover:text-swiss-accent"
 			>
 				<span>{data.nextProject.title}</span>
@@ -113,10 +119,10 @@
 		</div>
 
 		<a
-			href="/#work"
+			href="/project"
 			class="border border-swiss-border px-4 py-2 text-xs font-medium text-swiss-ink transition-colors hover:border-swiss-ink"
 		>
-			All Work
+			All Projects
 		</a>
 	</div>
 </article>

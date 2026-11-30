@@ -1,5 +1,4 @@
-<script lang="ts">
-</script>
+
 
 <section id="home" class="scroll-mt-20 pb-24 lg:scroll-mt-12 lg:pb-32">
 	<p class="text-xs font-medium tracking-[0.18em] text-swiss-accent uppercase">Portofolio</p>
@@ -11,13 +10,15 @@
 	</h1>
 
 	<p class="mt-6 max-w-4xl text-base leading-relaxed text-swiss-muted">
-		 Revananda Islami Pasha, a Full-Stack Developer based in Semarang, Indonesia. I build reliable, production-ready web applications from the ground up, and self-host them with Docker and Linux
+		I'm Revananda Islami Pasha, a developer based in Semarang, Indonesia. I build web applications
+		and explore the infrastructure behind them, from frontend interfaces and backend APIs to
+		containerization, deployment, and self-hosting using Docker and Linux.
 	</p>
 
 	<div class="mt-10 flex flex-wrap items-center gap-4">
 		<a
-			href="/about"
-			class="bg-swiss-ink px-8 py-2.5 text-sm font-medium text-swiss-bg transition-colors hover:bg-swiss-accent"
+			href="/#about"
+			class="bg-swiss-ink px-8.5 py-2.5 text-sm font-medium text-swiss-bg transition-colors hover:bg-swiss-accent"
 		>
 			About Me
 		</a>

@@ -1,8 +1,8 @@
 <script lang="ts">
 	import './layout.css';
 	import Ascii from '#lib/components/Ascii.svelte';
-	import favicon from '#lib/assets/favicon.ico';
-	import Sidebar from '#lib/components/Sidebar.svelte';
+	import favicon from '#lib/assets/favicon.ico'
+	import Sidebar from '#lib/components/ui/Sidebar.svelte';
 	import DevelopmentNotice from '#lib/components/DevelopmentNotice.svelte';
 	import type { LayoutProps } from './$types';
 
@@ -19,7 +19,7 @@
 	<Ascii />
 	<DevelopmentNotice />
 	<Sidebar />
-	<div class="min-w-0">
+	<div class="min-w-0 z-10">
 		{@render children()}
 	</div>
 </div>
