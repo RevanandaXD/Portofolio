@@ -1,0 +1,55 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+@theme {
+	--font-sans: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+	--font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+	--color-swiss-bg: #0a0a0a;
+	--color-swiss-surface: #121212;
+	--color-swiss-border: #242424;
+	--color-swiss-ink: #f5f5f4;
+	--color-swiss-muted: #8a8a8a;
+	--color-swiss-accent: #ff3b00;
+}
+
+@layer base {
+	html {
+		font-family: var(--font-sans);
+		background-color: var(--color-swiss-bg);
+		color: var(--color-swiss-ink);
+	}
+
+	.swiss-rule {
+		border-color: var(--color-swiss-border);
+	}
+}
+
+
+@theme {
+	--font-sans: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+	--font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+	--color-swiss-bg: #0a0a0a;
+	--color-swiss-surface: #121212;
+	--color-swiss-border: #242424;
+	--color-swiss-ink: #f5f5f4;
+	--color-swiss-muted: #8a8a8a;
+	--color-swiss-accent: #ff3b00;
+}
+
+@layer base {
+	html {
+		font-family: var(--font-sans);
+		background-color: var(--color-swiss-bg);
+		color: var(--color-swiss-ink);
+	}
+
+	.swiss-rule {
+		border-color: var(--color-swiss-border);
+	}
+}
+
+::-webkit-scrollbar {
+	width: 5px;
+}

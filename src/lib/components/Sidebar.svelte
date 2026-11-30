@@ -1,0 +1,199 @@
+<script lang="ts">
+	import { page } from '$app/state';
+	import Icon from '@iconify/svelte';
+	import { aboutMe } from '#lib/data/config.ts';
+
+	type SectionId = 'home' | 'work' | 'contact';
+
+	interface NavItem {
+		id: string;
+		label: string;
+		href: string;
+	}
+
+	const sectionIds: SectionId[] = ['home', 'work', 'contact'];
+
+	const navItems: NavItem[] = [
+		{ id: 'home', label: 'Home', href: '/#home' },
+		{ id: 'work', label: 'Project', href: '/#work' },
+		{ id: 'contact', label: 'Contact', href: '/#contact' },
+		{ id: 'about', label: 'About Me', href: '/about' },
+	];
+
+	const socialLinks = [
+		{ label: 'GitHub', icon: 'simple-icons:github', href: aboutMe.mediaSocial.github },
+		{ label: 'LinkedIn', icon: 'simple-icons:linkedin', href: aboutMe.mediaSocial.linkedin },
+		{ label: 'Instagram', icon: 'simple-icons:instagram', href: aboutMe.mediaSocial.instagram },
+		{ label: 'WakaTime', icon: 'simple-icons:wakatime', href: aboutMe.mediaSocial.wakatime }
+	].filter((link) => Boolean(link.href));
+
+	const navItemClass =
+		'relative before:absolute before:top-1/2 before:left-[3.5px] before:h-[calc(100%_+_var(--gap))] before:w-px before:bg-swiss-border last:before:hidden';
+
+	function isSectionId(value: string): value is SectionId {
+		return sectionIds.includes(value as SectionId);
+	}
+
+	function sectionFromHash(hash: string): SectionId | null {
+		const id = hash.replace(/^#/, '');
+		return isSectionId(id) ? id : null;
+	}
+
+	function sectionFromHref(href: string): SectionId | null {
+		const [, hash] = href.split('#');
+		return hash ? sectionFromHash(hash) : null;
+	}
+
+	let activeSection = $state<SectionId>(sectionFromHash(page.url.hash) ?? 'home');
+	let mobileMenuOpen = $state(false);
+
+	// Satu sumber kebenaran untuk active state:
+	// - route /work/*  -> Project
+	// - route /about   -> About Me
+	// - halaman home   -> section yang sedang terlihat / dituju hash
+	const activeId = $derived(
+		page.url.pathname.startsWith('/work')
+			? 'work'
+			: page.url.pathname.startsWith('/about')
+				? 'about'
+				: activeSection
+	);
+
+	$effect(() => {
+		if (page.url.pathname !== '/') return;
+
+		const hashSection = sectionFromHash(page.url.hash);
+		if (hashSection) activeSection = hashSection;
+
+		const sections = sectionIds
+			.map((id) => document.getElementById(id))
+			.filter((el): el is HTMLElement => el !== null);
+
+		if (sections.length === 0) return;
+
+		const observer = new IntersectionObserver(
+			(entries) => {
+				for (const entry of entries) {
+					if (entry.isIntersecting) activeSection = entry.target.id as SectionId;
+				}
+			},
+			{ rootMargin: '-25% 0px -60% 0px', threshold: 0 }
+		);
+
+		for (const section of sections) {
+			observer.observe(section);
+		}
+
+		return () => observer.disconnect();
+	});
+
+	function handleNavClick(item: NavItem) {
+		mobileMenuOpen = false;
+
+		const section = sectionFromHref(item.href);
+		if (section) activeSection = section;
+	}
+</script>
+
+{#snippet navLink(item: NavItem, sizeClass: string)}
+	{@const isActive = activeId === item.id}
+	<a
+		href={item.href}
+		onclick={() => handleNavClick(item)}
+		aria-current={isActive ? 'location' : undefined}
+		class="group flex items-center gap-3 py-1 font-medium transition-colors duration-200 {sizeClass} {isActive
+			? 'text-swiss-ink'
+			: 'text-swiss-muted hover:text-swiss-ink'}"
+	>
+		<span
+			class="relative z-10 h-2 w-2 shrink-0 rounded-full border transition-colors duration-200 {isActive
+				? 'border-swiss-accent bg-swiss-accent'
+				: 'border-swiss-border bg-swiss-bg group-hover:border-swiss-muted'}"
+			aria-hidden="true"
+		></span>
+		<span>{item.label}</span>
+	</a>
+{/snippet}
+
+<!-- Mobile Header -->
+<header
+	class="sticky top-0 z-40 flex items-center justify-between border-b border-swiss-border bg-swiss-bg/90 px-6 py-4 backdrop-blur-md lg:hidden"
+>
+	<a href="/#home" class="text-sm font-semibold tracking-tight text-swiss-ink">
+		{aboutMe.name}
+	</a>
+
+	<button
+		type="button"
+		onclick={() => (mobileMenuOpen = !mobileMenuOpen)}
+		aria-expanded={mobileMenuOpen}
+		aria-label="Toggle menu"
+		class="text-swiss-muted transition-colors hover:text-swiss-ink"
+	>
+		<Icon icon={mobileMenuOpen ? 'lucide:x' : 'lucide:menu'} width="20" height="20" />
+	</button>
+</header>
+
+{#if mobileMenuOpen}
+	<nav
+		aria-label="Mobile Navigation"
+		class="fixed inset-x-0 top-14.25 z-30 border-b border-swiss-border bg-swiss-bg px-6 py-6 lg:hidden"
+	>
+		<ul class="flex flex-col gap-(--gap) [--gap:1rem]">
+			{#each navItems as item (item.id)}
+				<li class={navItemClass}>{@render navLink(item, 'text-base')}</li>
+			{/each}
+		</ul>
+
+		<div class="mt-6 flex items-center gap-4 border-t border-swiss-border pt-4">
+			{#each socialLinks as link (link.label)}
+				<a
+					href={link.href}
+					target="_blank"
+					rel="noreferrer"
+					aria-label={link.label}
+					class="text-swiss-muted transition-colors hover:text-swiss-ink"
+				>
+					<Icon icon={link.icon} width="18" height="18" />
+				</a>
+			{/each}
+		</div>
+	</nav>
+{/if}
+
+<!-- Desktop Sidebar -->
+<aside
+	class="hidden border-r border-swiss-border bg-swiss-bg lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:justify-between lg:px-8 lg:py-12"
+>
+	<div>
+		<a href="/#home" class="block">
+			<h2 class="text-lg font-semibold tracking-tight text-swiss-ink">{aboutMe.name}</h2>
+			<p class="mt-1 text-sm text-swiss-muted">{aboutMe.passion}</p>
+		</a>
+
+		<nav aria-label="Primary Navigation" class="mt-14">
+			<ul class="flex flex-col gap-(--gap) [--gap:0.75rem]">
+				{#each navItems as item (item.id)}
+					<li class={navItemClass}>{@render navLink(item, 'text-sm')}</li>
+				{/each}
+			</ul>
+		</nav>
+	</div>
+
+	<div class="space-y-4">
+		<p class="text-xs text-swiss-muted">{aboutMe.city}, {aboutMe.country}</p>
+		<div class="flex flex-wrap gap-4">
+			{#each socialLinks as link (link.label)}
+				<a
+					href={link.href}
+					target="_blank"
+					rel="noreferrer"
+					aria-label={link.label}
+					class="text-swiss-muted transition-colors hover:text-swiss-ink"
+				>
+					<Icon icon={link.icon} width="18" height="18" />
+				</a>
+			{/each}
+		</div>
+	</div>
+</aside>
