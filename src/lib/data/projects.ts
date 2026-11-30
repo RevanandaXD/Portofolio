@@ -4,7 +4,7 @@ import jsonlive from '#lib/assets/jsonlive.webp';
 import sipenta from '#lib/assets/sipenta.webp';
 import kitsui from '#lib/assets/kitsui.webp';
 import dentalink from '#lib/assets/dentalink.webp';
-import oceanuptime from '#lib/assets/OceanUptime.webp';
+import oceanuptime from '#lib/assets/oceanuptime.webp';
 
 export interface Project {
 	slug: string;
