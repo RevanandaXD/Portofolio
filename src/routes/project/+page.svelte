@@ -1,17 +1,23 @@
 <script lang="ts">
-	import Footer from '#lib/components/ui/Footer.svelte';
+	import Footer from '#lib/components/layout/Footer.svelte';
 	import { projects } from '#lib/data/projects.ts';
+	import Icon from '@iconify/svelte';
 </script>
 
 <svelte:head>
 	<title>Projects — Revananda Islami Pasha</title>
-	<meta name="description" content="Selected projects and case studies by Revananda Islami Pasha." />
+	<meta
+		name="description"
+		content="Selected projects and case studies by Revananda Islami Pasha."
+	/>
 </svelte:head>
 
-<main class="mx-auto max-w-5xl px-6 py-16 lg:py-28">
+<main class="relative z-50 mx-auto max-w-5xl px-6 py-16 lg:py-28">
 	<section>
 		<p class="text-xs font-medium tracking-[0.18em] text-swiss-accent uppercase">Projects</p>
-		<h1 class="mt-3 text-[clamp(2rem,4.5vw,3.25rem)] leading-[1.1] font-semibold tracking-[-0.03em] text-swiss-ink">
+		<h1
+			class="mt-3 text-[clamp(2rem,4.5vw,3.25rem)] leading-[1.1] font-semibold tracking-[-0.03em] text-swiss-ink"
+		>
 			Selected projects
 		</h1>
 		<p class="mt-4 max-w-2xl text-base leading-relaxed text-swiss-muted">
@@ -20,9 +26,8 @@
 
 		<div class="mt-12 grid gap-6 sm:grid-cols-2">
 			{#each projects as project (project.slug)}
-				<a
-					href={`/project/${project.slug}`}
-					class="group flex flex-col overflow-hidden border border-swiss-border bg-swiss-surface/50 transition-colors hover:border-swiss-ink/40 hover:bg-swiss-surface"
+				<article
+					class="group relative flex flex-col overflow-hidden border border-swiss-border bg-swiss-surface/50 transition-colors hover:border-swiss-ink/40 hover:bg-swiss-surface"
 				>
 					<div class="aspect-video overflow-hidden border-b border-swiss-border bg-swiss-bg/60">
 						{#if project.photo}
@@ -33,7 +38,9 @@
 								loading="lazy"
 							/>
 						{:else}
-							<div class="flex h-full w-full items-center justify-center text-xs tracking-widest text-swiss-muted uppercase">
+							<div
+								class="flex h-full w-full items-center justify-center text-xs tracking-widest text-swiss-muted uppercase"
+							>
 								Preview
 							</div>
 						{/if}
@@ -57,12 +64,49 @@
 							</p>
 						</div>
 
-						<span class="mt-6 inline-flex items-center gap-1.5 text-xs font-medium text-swiss-ink">
-							View details
-							<span class="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">&rarr;</span>
-						</span>
+						<div class="mt-6 flex items-center justify-between gap-4">
+							<a
+								href={`/project/${project.slug}`}
+								class="inline-flex items-center gap-1.5 text-xs font-medium text-swiss-ink after:absolute after:inset-0"
+							>
+								<span>View details</span>
+								<Icon
+									icon="akar-icons:arrow-right"
+									class="transition-transform duration-200 group-hover:translate-x-1"
+								/>
+							</a>
+
+							{#if project.demo || project.github}
+								<div class="relative z-10 flex items-center gap-2">
+									{#if project.demo}
+										<a
+											href={project.demo}
+											target="_blank"
+											rel="noopener noreferrer"
+											class="inline-flex items-center justify-center border border-swiss-border px-2.5 py-1.5 text-swiss-muted transition-colors hover:border-swiss-ink hover:text-swiss-ink"
+											aria-label={`Buka website ${project.title}`}
+											title="Website"
+										>
+											<Icon icon="akar-icons:arrow-up-right" class="h-4 w-4" />
+										</a>
+									{/if}
+									{#if project.github}
+										<a
+											href={project.github}
+											target="_blank"
+											rel="noopener noreferrer"
+											class="inline-flex items-center justify-center border border-swiss-border px-2.5 py-1.5 text-swiss-muted transition-colors hover:border-swiss-ink hover:text-swiss-ink"
+											aria-label={`Buka source code ${project.title}`}
+											title="Source code"
+										>
+											<Icon icon="simple-icons:github" class="h-4 w-4" />
+										</a>
+									{/if}
+								</div>
+							{/if}
+						</div>
 					</div>
-				</a>
+				</article>
 			{/each}
 		</div>
 	</section>

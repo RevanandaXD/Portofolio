@@ -5,7 +5,7 @@
 	import favicon from '#lib/assets/favicon.ico';
 
 	import Ascii from '#lib/components/Ascii.svelte';
-	import Sidebar from '#lib/components/ui/Sidebar.svelte';
+	import Sidebar from '#lib/components/layout/Sidebar.svelte';
 	import DevelopmentNotice from '#lib/components/DevelopmentNotice.svelte';
 	import type { LayoutProps } from './$types';
 

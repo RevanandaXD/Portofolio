@@ -4,7 +4,7 @@
 	import Icon from '@iconify/svelte';
 	import { aboutMe } from '#lib/data/config.ts';
 
-	type SectionId = 'home' | 'about' | 'work' | 'tech' | 'activity' | 'contact';
+	type SectionId = 'home' | 'about' | 'work'  | 'tech' | 'activity' | 'certificates'| 'contact';
 
 	interface NavItem {
 		id: string;
@@ -12,14 +12,23 @@
 		href: string;
 	}
 
-	const sectionIds: SectionId[] = ['home', 'about', 'work', 'tech', 'activity', 'contact'];
+	const sectionIds: SectionId[] = [
+		'home',
+		'about',
+		'work',
+		'tech',
+		'activity',
+		'certificates',
+		'contact'
+	];
 
 	const navItems: NavItem[] = [
-		{ id: 'home', label: 'Home', href: '/#home' },
+		{ id: 'home', label: 'Home', href: '/' },
 		{ id: 'about', label: 'About Me', href: '/#about' },
 		{ id: 'work', label: 'Project', href: '/#work' },
 		{ id: 'tech', label: 'Tech Stack', href: '/#tech' },
 		{ id: 'activity', label: 'Activity', href: '/#activity' },
+		{ id: 'certificates', label: 'Certificates', href: '/#certificates' },
 		{ id: 'contact', label: 'Contact', href: '/#contact' }
 	];
 

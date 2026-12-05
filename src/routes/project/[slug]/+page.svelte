@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { aboutMe } from '#lib/data/config.ts';
+	import Icon from '@iconify/svelte';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -10,13 +11,13 @@
 	<meta name="description" content={data.project.summary} />
 </svelte:head>
 
-<article class="mx-auto max-w-4xl px-6 py-14 lg:px-14 lg:py-20">
+<article class="relative z-50 mx-auto max-w-4xl px-6 py-14 lg:px-14 lg:py-20">
 	<div class="mb-12">
 		<a
 			href="/project"
 			class="inline-flex items-center gap-2 text-xs font-medium tracking-wide text-swiss-muted transition-colors hover:text-swiss-ink"
 		>
-			<span>&larr;</span>
+			<Icon icon="akar-icons:arrow-left" />
 			<span>Back to Projects</span>
 		</a>
 	</div>
@@ -50,14 +51,43 @@
 				<p class="mt-1 text-sm font-medium text-swiss-ink">{data.project.year}</p>
 			</div>
 		</div>
+
+		{#if data.project.demo || data.project.github}
+			<div class="mt-8 flex flex-wrap gap-3">
+				{#if data.project.demo}
+					<a
+						href={data.project.demo}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="inline-flex items-center gap-2 border border-swiss-border px-4 py-2 text-xs font-medium text-swiss-ink transition-colors hover:border-swiss-ink"
+					>
+						<span>Visit Website</span>
+						<Icon icon="akar-icons:arrow-up-right" class="h-4 w-4" />
+					</a>
+				{/if}
+
+				{#if data.project.github}
+					<a
+						href={data.project.github}
+						target="_blank"
+						rel="noopener noreferrer"
+						class="inline-flex items-center gap-2 border border-swiss-border px-4 py-2 text-xs font-medium text-swiss-ink transition-colors hover:border-swiss-ink"
+					>
+						<Icon icon="simple-icons:github" class="h-4 w-4" />
+						<span>Source Code</span>
+					</a>
+				{/if}
+			</div>
+		{/if}
 	</header>
 
 	<div class="my-12 overflow-hidden border border-swiss-border bg-swiss-surface/60">
 		{#if data.project.photo}
 			<img
 				src={data.project.photo}
-				alt={data.project.title}
-				class="h-full w-full object-cover"
+				alt={`Tangkapan layar ${data.project.title}`}
+				class="block h-auto w-full"
+				loading="eager"
 			/>
 		{:else}
 			<div class="flex aspect-video items-center justify-center">
@@ -68,20 +98,41 @@
 		{/if}
 	</div>
 
-	<!-- Project Story & Deliverables -->
-	<div class="grid gap-12 border-b border-swiss-border pb-16 md:grid-cols-12">
-		<div class="space-y-6 md:col-span-7">
-			<h2 class="text-lg font-semibold tracking-tight text-swiss-ink">Overview</h2>
-			<p class="text-base leading-relaxed text-swiss-muted">
-				{data.project.overview}
-			</p>
+	<!-- Problem & Solution -->
+	<section class="border-y border-swiss-border py-12">
+		<div class="grid gap-10 md:grid-cols-2 md:gap-14">
+			<div>
+				<p class="text-xs font-medium tracking-[0.18em] text-swiss-muted uppercase">Problem</p>
+				<p class="mt-4 text-[15px] leading-7 text-swiss-muted">
+					{data.project.problem}
+				</p>
+			</div>
 
-			<div class="pt-2">
-				<h3 class="text-sm font-semibold text-swiss-ink">Highlights</h3>
-				<ul class="mt-3 space-y-2.5">
+			<div>
+				<p class="text-xs font-medium tracking-[0.18em] text-swiss-accent uppercase">Solution</p>
+				<p class="mt-4 text-[15px] leading-7 text-swiss-ink">
+					{data.project.solution}
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<!-- Project Story & Deliverables -->
+	<div class="grid gap-12 border-b border-swiss-border py-12 md:grid-cols-12 md:gap-16">
+		<div class="space-y-10 md:col-span-7">
+			<div>
+				<p class="text-xs font-medium tracking-[0.18em] text-swiss-muted uppercase">Overview</p>
+				<p class="mt-4 text-[15px] leading-7 text-swiss-muted">
+					{data.project.overview}
+				</p>
+			</div>
+
+			<div>
+				<p class="text-xs font-medium tracking-[0.18em] text-swiss-muted uppercase">Highlights</p>
+				<ul class="mt-4 space-y-3">
 					{#each data.project.highlights as point (point)}
-						<li class="flex items-start gap-3 text-sm leading-relaxed text-swiss-muted">
-							<span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-swiss-accent"></span>
+						<li class="flex items-start gap-3 text-[15px] leading-7 text-swiss-muted">
+							<span class="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-swiss-accent"></span>
 							<span>{point}</span>
 						</li>
 					{/each}
@@ -89,16 +140,27 @@
 			</div>
 		</div>
 
-		<aside class="md:col-span-5">
-			<div class="border border-swiss-border bg-swiss-surface/40 p-6">
-				<h3 class="text-xs font-medium tracking-wider text-swiss-muted uppercase">Deliverables</h3>
-				<ul class="mt-4 space-y-2.5">
+		<aside class="space-y-10 md:col-span-5">
+			{#if data.project.techStack?.length}
+				<div>
+					<p class="text-xs font-medium tracking-[0.18em] text-swiss-muted uppercase">Tech Stack</p>
+					<div class="mt-4 flex flex-wrap gap-2">
+						{#each data.project.techStack as tech (tech)}
+							<span
+								class="border border-swiss-border bg-swiss-bg px-2.5 py-1 text-xs font-medium text-swiss-ink"
+							>
+								{tech}
+							</span>
+						{/each}
+					</div>
+				</div>
+			{/if}
+
+			<div>
+				<p class="text-xs font-medium tracking-[0.18em] text-swiss-muted uppercase">Deliverables</p>
+				<ul class="mt-4 space-y-2">
 					{#each data.project.deliverables as item (item)}
-						<li
-							class="border-b border-swiss-border/60 pb-2 text-sm text-swiss-ink last:border-b-0 last:pb-0"
-						>
-							{item}
-						</li>
+						<li class="text-sm leading-6 text-swiss-ink">{item}</li>
 					{/each}
 				</ul>
 			</div>

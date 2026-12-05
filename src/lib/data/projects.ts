@@ -1,10 +1,18 @@
-import kanaos from '#lib/assets/KanaOS.webp';
-import presentmate from '#lib/assets/Presentmate.webp';
-import jsonlive from '#lib/assets/jsonlive.webp';
-import sipenta from '#lib/assets/sipenta.webp';
-import kitsui from '#lib/assets/kitsui.webp';
-import dentalink from '#lib/assets/dentalink.webp';
-import oceanuptime from '#lib/assets/oceanuptime.webp';
+import kanaos from '#lib/assets/project/KanaOS.webp';
+import presentmate from '#lib/assets/project/Presentmate.webp';
+import jsonlive from '#lib/assets/project/jsonlive.webp';
+import sipenta from '#lib/assets/project/sipenta.webp';
+import oceanshark from '#lib/assets/project/oceanshark.webp';
+import dentalink from '#lib/assets/project/dentalink.webp';
+import oceanuptime from '#lib/assets/project/oceanuptime.webp';
+
+export type ProjectStatus = 'Completed' | 'In Progress' | 'Archived';
+
+export const projectStatusLabels: Record<ProjectStatus, string> = {
+	Completed: 'Selesai',
+	'In Progress': 'Dalam Pengembangan',
+	Archived: 'Diarsipkan'
+};
 
 export interface Project {
 	slug: string;
@@ -13,10 +21,19 @@ export interface Project {
 	year: string;
 	role: string;
 	client: string;
+
 	summary: string;
 	overview: string;
+	problem: string;
+	solution: string;
+
 	highlights: string[];
+	techStack?: string[];
 	deliverables: string[];
+
+	github?: string;
+	demo?: string;
+	status?: ProjectStatus;
 }
 
 export const projects: Project[] = [
@@ -25,179 +42,279 @@ export const projects: Project[] = [
 		photo: presentmate,
 		title: 'PresentMate',
 		year: '2026',
-		role: 'Full-Stack Developer',
-		client: 'Final Year Project',
+		role: 'Pengembang Full-Stack',
+		client: 'Proyek Tugas Akhir',
+
 		summary:
-			'An AI-powered presentation training platform that helps students practice, evaluate, and improve their presentation skills.',
+			'Platform pelatihan presentasi berbantuan AI untuk membantu mahasiswa berlatih, mengevaluasi performa, dan meningkatkan keterampilan presentasi.',
+
 		overview:
-			'PresentMate is an interactive presentation training system designed to support independent student practice. It combines presentation material processing, Retrieval-Augmented Generation (RAG), speech recognition, camera-based activity detection, and AI-powered feedback to provide a structured learning experience.',
+			'Sistem latihan presentasi interaktif yang menggabungkan pemrosesan materi, RAG, pengenalan ucapan, dan deteksi aktivitas berbasis kamera. Hasil latihan dilengkapi umpan balik AI serta sesi tanya jawab yang mengacu pada materi yang diunggah.',
+
+		problem:
+			'Latihan mandiri sering kali tidak disertai umpan balik yang terstruktur. Mahasiswa juga membutuhkan cara untuk menguji pemahaman materi sekaligus mengevaluasi penyampaian presentasi.',
+
+		solution:
+			'Mengembangkan platform yang mengevaluasi aspek penyampaian dan memberikan umpan balik sesuai materi presentasi. RAG digunakan agar sesi tanya jawab AI memiliki konteks dari dokumen yang diunggah.',
+
 		highlights: [
-			'Implemented Retrieval-Augmented Generation (RAG) for context-aware interactions based on uploaded presentation materials',
-			'Integrated Google Gemini for AI-powered presentation evaluation and audience Q&A',
-			'Developed speech recognition for real-time transcription',
-			'Implemented camera-based face orientation and hand activity monitoring',
-			'Built a full-stack architecture using Next.js and FastAPI',
-			'Integrated Supabase authentication and PostgreSQL with pgvector'
+			'Menerapkan RAG untuk mendukung tanya jawab berdasarkan materi presentasi',
+			'Mengintegrasikan Google Gemini untuk evaluasi dan sesi tanya jawab berbantuan AI',
+			'Mengembangkan transkripsi ucapan secara real-time serta deteksi orientasi wajah dan aktivitas tangan',
+			'Membangun aplikasi full-stack dengan Next.js, FastAPI, Supabase, dan PostgreSQL'
 		],
+
+		techStack: [
+			'Next.js',
+			'TypeScript',
+			'Python',
+			'FastAPI',
+			'Google Gemini API',
+			'Supabase',
+			'PostgreSQL',
+			'pgvector',
+			'Cloudflare R2',
+			'MediaPipe',
+			'Web Speech API'
+		],
+
 		deliverables: [
-			'Next.js Frontend',
-			'FastAPI Backend',
-			'RAG Implementation',
-			'AI Integration',
-			'Real-Time Interaction',
-			'Presentation Evaluation'
-		]
+			'Aplikasi Web Full-Stack',
+			'Evaluasi Presentasi Berbantuan AI',
+			'Tanya Jawab Berbasis Materi',
+			'Pengenalan Ucapan Real-Time'
+		],
+
+		github: 'https://github.com/RevanandaXD/presentMate',
+		status: 'In Progress'
 	},
+
 	{
 		slug: 'jsonlive',
 		photo: jsonlive,
 		title: 'JSONLive',
 		year: '2026',
-		role: 'Creator & Full-Stack Developer',
-		client: 'Personal Project',
+		role: 'Inisiator & Pengembang Full-Stack',
+		client: 'Proyek Pribadi',
+
 		summary:
-			'A lightweight developer tool that transforms JSON data into accessible REST API endpoints without requiring a dedicated backend.',
+			'Perangkat bantu pengembangan untuk mengubah data JSON menjadi endpoint REST API tanpa perlu menyiapkan backend terpisah.',
+
 		overview:
-			'JSONLive is a developer tool built to simplify API development, frontend integration, and application prototyping. It allows developers to turn JSON data into accessible API endpoints, eliminating the need to build a separate backend just to serve static or mock data.',
+			'JSONLive mempermudah penyediaan data API untuk integrasi frontend, pengujian, dan pembuatan prototipe. Data JSON dapat digunakan sebagai endpoint yang siap diakses oleh aplikasi lain.',
+
+		problem:
+			'Pengembangan frontend sering membutuhkan endpoint API untuk pengujian dan prototipe. Menyiapkan backend khusus hanya untuk menyediakan data contoh dapat menambah waktu konfigurasi.',
+
+		solution:
+			'Membangun layanan yang menyajikan data JSON melalui endpoint REST API sehingga pengembang dapat menggunakannya tanpa membuat backend dari awal.',
+
 		highlights: [
-			'Convert JSON data into accessible REST API endpoints',
-			'Simplify frontend development with ready-to-use API resources',
-			'Reduce backend setup requirements for prototyping and testing',
-			'Provide a practical tool for developers working with JSON-based data'
+			'Mengubah data JSON menjadi endpoint REST API yang dapat diakses',
+			'Menyediakan sumber data praktis untuk integrasi frontend',
+			'Mendukung kebutuhan pengujian dan pembuatan prototipe aplikasi',
+			'Mengurangi konfigurasi backend untuk kebutuhan penyajian data sederhana'
 		],
+
+		techStack: ['NextJS', 'Postgres', 'TypeScript', 'Docker', 'Docker Compose'],
+
 		deliverables: [
-			'Full-Stack Web Application',
-			'REST API Development',
-			'JSON Data Processing',
-			'Developer Tool',
-			'Web Deployment'
-		]
+			'Aplikasi Web',
+			'Endpoint REST API',
+			'Pemrosesan Data JSON',
+			'Perangkat Bantu Pengembangan'
+		],
+
+		demo: 'https://jsonlive.revan.my.id'
 	},
+
 	{
 		slug: 'kanaos',
 		photo: kanaos,
 		title: 'KanaOS',
 		year: '2026',
-		role: 'Creator & Full-Stack Developer',
-		client: 'Open Source Project',
+		role: 'Inisiator & Pengembang Full-Stack',
+		client: 'Proyek Sumber Terbuka',
+
 		summary:
-			'A lightweight and minimal dashboard for monitoring and managing self-hosted services through Docker integration.',
+			'Dashboard ringan untuk memantau container dan mengelola layanan self-hosted melalui integrasi Docker.',
+
 		overview:
-			'KanaOS is a self-hosted service dashboard designed to simplify container monitoring and service management. It connects to the Docker Engine API to retrieve container information and presents it through a clean, responsive interface with a focus on simplicity and resource efficiency.',
+			'KanaOS mengumpulkan informasi container dari Docker Engine API dan menampilkannya melalui dashboard web. Antarmukanya dirancang sederhana dan responsif agar status layanan dapat diperiksa dari satu tempat.',
+
+		problem:
+			'Pemantauan beberapa layanan self-hosted sering mengharuskan pengguna membuka antarmuka yang berbeda. Hal ini membuat pemeriksaan status container menjadi kurang praktis.',
+
+		solution:
+			'Membangun dashboard terpusat dengan backend Go dan frontend SvelteKit untuk menampilkan informasi container Docker dalam satu antarmuka.',
+
 		highlights: [
-			'Integrated Docker Engine API for container information and monitoring',
-			'Developed a lightweight backend using Go',
-			'Built a responsive dashboard using SvelteKit',
-			'Designed a minimal interface with light and dark themes',
-			'Configured containerized deployment using Docker Compose'
+			'Mengintegrasikan Docker Engine API untuk mengambil informasi container',
+			'Mengembangkan backend menggunakan Go dan antarmuka web dengan SvelteKit',
+			'Menerapkan tampilan responsif dengan pilihan tema terang dan gelap',
+			'Menyiapkan deployment berbasis container menggunakan Docker Compose'
 		],
+
+		techStack: ['SvelteKit', 'Svelte', 'TypeScript', 'Go', 'Docker', 'Docker Compose'],
+
 		deliverables: [
-			'SvelteKit Frontend',
-			'Go Backend',
-			'Docker API Integration',
-			'Container Monitoring',
-			'Docker Compose Deployment'
-		]
+			'Dashboard Self-Hosted',
+			'Integrasi Docker API',
+			'Pemantauan Container',
+			'Deployment Docker Compose'
+		],
+
+		demo: 'https://kanaos.revan.my.id',
+		github: 'https://github.com/RevanandaXD/kanaOS',
+		status: 'In Progress'
 	},
+
 	{
-		slug: 'kitsui-cli',
-		photo: kitsui,
-		title: 'Kitsui CLI',
-		year: '2026',
-		role: 'Creator & Developer',
-		client: 'Open Source Project',
+		slug: 'oceanshark',
+		photo: oceanshark,
+		title: 'OceanShark',
+		year: '2025',
+		role: 'Founder & Full-Stack Developer',
+		client: 'Klien UMKM',
+
 		summary:
-			'A command-line assistant designed to streamline project setup, local development, tunneling, and deployment workflows.',
+			'Jasa pembuatan website dan SEO untuk UMKM, dengan paket layanan transparan dan fokus pada pertumbuhan bisnis klien.',
+
 		overview:
-			'Kitsui CLI is a developer productivity tool created to reduce repetitive development tasks. It provides a collection of command-line utilities for initializing projects, exposing local servers, serving static files, generating mock APIs, and assisting with Git and deployment workflows.',
+			'OceanShark adalah layanan transformasi digital untuk UMKM. Situs ini menampilkan layanan pembuatan website, optimasi SEO, dan sistem informasi bisnis, lengkap dengan paket harga, template, dan kontak langsung via WhatsApp.',
+
+		problem:
+			'Banyak UMKM belum memiliki website dan kesulitan menjelaskan kebutuhan digital mereka tanpa jargon teknis.',
+
+		solution:
+			'Membangun website jasa dengan penjelasan bahasa sehari-hari, paket harga transparan mulai Rp50.000, dan alur kontak langsung ke WhatsApp agar UMKM mudah memulai.',
+
 		highlights: [
-			'Created project initialization commands for faster development setup',
-			'Implemented local server tunneling for webhook testing',
-			'Built instant static file and live server utilities',
-			'Added JSON-based mock REST API generation',
-			'Provided command-line utilities for Git and deployment workflows'
+			'Menyediakan paket Layanan Mikro, Pilih Template, dan Kustom',
+			'Menampilkan 10+ template modern dengan proses 5-7 hari',
+			'Menyertakan hosting, domain, dan optimasi SEO',
+			'Mengintegrasikan pemesanan dan konsultasi via WhatsApp'
 		],
+
+		techStack: ['Next.js', 'TypeScript', 'SEO'],
+
 		deliverables: [
-			'Node.js CLI Application',
-			'Command-Line Automation',
-			'Local Development Tools',
-			'Mock REST API',
-			'Developer Workflow Automation'
-		]
+			'Website Jasa untuk UMKM',
+			'Katalog Paket dan Harga',
+			'Integrasi WhatsApp',
+			'Optimasi SEO'
+		],
+
+		demo: 'https://oceanshark.site'
 	},
+
 	{
 		slug: 'oceanuptime',
 		photo: oceanuptime,
 		title: 'OceanUptime',
 		year: '2026',
-		role: 'Creator & Full-Stack Developer',
-		client: 'Personal Project',
-		summary: 'A service monitoring platform with Telegram bot integration.',
+		role: 'Inisiator & Pengembang Full-Stack',
+		client: 'Proyek Pribadi',
+
+		summary:
+			'Platform pemantauan untuk membantu memeriksa ketersediaan layanan melalui satu dashboard.',
+
 		overview:
-			'OceanUptime is a personal development project exploring service monitoring and notification workflows. It uses Supabase for backend services and Telegram Bot API for bot communication.',
+			'OceanUptime berfokus pada pemantauan layanan dan pengelolaan data terkait. Aplikasi ini menggunakan Supabase sebagai layanan backend untuk mendukung penyimpanan dan pengelolaan data pemantauan.',
+
+		problem:
+			'Pemeriksaan ketersediaan layanan secara manual menyulitkan pemantauan rutin dan pencatatan kondisi layanan.',
+
+		solution:
+			'Membangun platform terpusat untuk menyajikan informasi ketersediaan layanan dan mengelola data pemantauan.',
+
 		highlights: [
-			'Integrated Telegram Bot API',
-			'Implemented bot messaging using sendMessage',
-			'Integrated Supabase for backend services'
+			'Mengembangkan fitur pemantauan ketersediaan layanan',
+			'Mengintegrasikan Supabase untuk pengelolaan data aplikasi',
+			'Menyediakan dashboard terpusat untuk melihat informasi pemantauan'
 		],
-		deliverables: [
-			'Node.js Application',
-			'Supabase Integration',
-			'Telegram Bot API',
-			'Service Monitoring'
-		]
+
+		techStack: ['Node.js', 'Supabase'],
+
+		deliverables: ['Aplikasi Pemantauan Layanan', 'Integrasi Supabase', 'Dashboard Pemantauan']
 	},
+
 	{
 		slug: 'sipenta',
 		photo: sipenta,
 		title: 'SIPENTA',
 		year: '2025',
-		role: 'Frontend Developer & UI/UX Lead',
-		client: 'Project-Based Learning',
+		role: 'Pengembang Frontend & Lead UI/UX',
+		client: 'Proyek Pembelajaran Berbasis Proyek',
+
 		summary:
-			'A web-based academic scheduling management system designed to simplify timetable organization and prevent scheduling conflicts.',
+			'Aplikasi web untuk membantu penyusunan jadwal akademik serta mengurangi benturan waktu, ruang, dan sumber daya.',
+
 		overview:
-			'SIPENTA is an academic scheduling application developed to improve the organization of institutional academic activities. I contributed to the user interface and experience while implementing interactive scheduling features and integrating data management functionality.',
+			'SIPENTA menyediakan pengelolaan jadwal melalui antarmuka interaktif. Kontribusi mencakup perancangan UI/UX, pengembangan frontend, serta integrasi fitur dan data penjadwalan.',
+
+		problem:
+			'Penyusunan jadwal akademik melibatkan banyak kelas, ruang, dan waktu sehingga proses manual berisiko menimbulkan jadwal yang bertabrakan.',
+
+		solution:
+			'Mengembangkan antarmuka penjadwalan drag-and-drop yang dilengkapi deteksi konflik agar penyusunan dan penyesuaian jadwal lebih mudah dilakukan.',
+
 		highlights: [
-			'Led UI/UX design and frontend development',
-			'Implemented interactive drag-and-drop scheduling',
-			'Developed schedule conflict detection',
-			'Integrated PostgreSQL for schedule data management',
-			'Implemented Excel export for scheduling reports'
+			'Memimpin perancangan UI/UX dan pengembangan frontend',
+			'Mengimplementasikan penjadwalan interaktif berbasis drag-and-drop',
+			'Mengembangkan fitur deteksi konflik jadwal',
+			'Mengintegrasikan PostgreSQL dan fitur ekspor laporan ke Excel'
 		],
+
+		techStack: ['Next.js', 'React', 'TypeScript', 'PostgreSQL'],
+
 		deliverables: [
-			'Next.js Frontend',
-			'UI/UX Design',
-			'PostgreSQL Integration',
-			'Interactive Scheduling',
-			'Excel Export'
-		]
+			'Aplikasi Pengelolaan Jadwal Akademik',
+			'Antarmuka Penjadwalan Interaktif',
+			'Deteksi Konflik Jadwal',
+			'Ekspor Laporan Excel'
+		],
+
+		demo: 'https://sipenta.informatikapolines.id/'
 	},
+
 	{
 		slug: 'dentalink',
 		photo: dentalink,
 		title: 'Dentalink',
 		year: '2025',
-		role: 'Full-Stack Developer',
-		client: 'Project-Based Learning',
+		role: 'Pengembang Full-Stack',
+		client: 'Proyek Pembelajaran Berbasis Proyek',
+
 		summary:
-			'A dental clinic management application connecting patients, doctors, and clinic administrators through web and mobile platforms.',
+			'Aplikasi manajemen klinik gigi untuk menghubungkan pengelolaan pasien, layanan dokter, dan janji temu.',
+
 		overview:
-			'Dentalink is a collaborative academic project designed to support dental clinic operations and appointment management. The system provides functionality for managing patient information, doctor services, and appointment bookings through a Laravel backend and Flutter mobile application.',
+			'Dentalink merupakan proyek kolaboratif berupa aplikasi web dan mobile untuk mendukung administrasi klinik gigi. Sistem menggunakan backend Laravel dan aplikasi mobile Flutter.',
+
+		problem:
+			'Pengelolaan data pasien, layanan dokter, dan jadwal kunjungan membutuhkan proses administrasi yang saling terhubung agar pemesanan lebih tertata.',
+
+		solution:
+			'Berkontribusi mengembangkan backend dan aplikasi mobile dengan fitur pemesanan janji temu, pengelolaan data pasien, serta notifikasi melalui email.',
+
 		highlights: [
-			'Developed backend functionality using Laravel',
-			'Built a mobile application using Flutter',
-			'Implemented patient appointment booking',
-			'Integrated SMTP for email notifications and booking confirmations',
-			'Implemented Indonesian national identity number validation'
+			'Mengembangkan fungsionalitas backend menggunakan Laravel',
+			'Membangun aplikasi mobile menggunakan Flutter',
+			'Mengimplementasikan pemesanan janji temu dan notifikasi email melalui SMTP',
+			'Menerapkan validasi Nomor Induk Kependudukan (NIK)'
 		],
+
+		techStack: ['PHP', 'Laravel', 'Dart', 'Flutter', 'SMTP'],
+
 		deliverables: [
-			'Laravel Backend',
-			'Flutter Mobile Application',
-			'Appointment Management',
-			'SMTP Integration',
-			'Data Validation'
-		]
+			'Backend Laravel',
+			'Aplikasi Mobile Flutter',
+			'Pengelolaan Janji Temu',
+			'Notifikasi dan Konfirmasi Email'
+		],
+
+		demo: 'https://dentalink-ku.vercel.app'
 	}
 ];
 

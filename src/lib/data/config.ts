@@ -1,6 +1,6 @@
 import profile from '#lib/assets/profile.jpeg';
 
-export const isDevelopmentMode: boolean = true;
+export const isDevelopmentMode: boolean = false;
 export interface AboutMe {
 	name: string;
 	photo: string;
@@ -43,10 +43,10 @@ export const aboutMe: AboutMe = {
 	passion: 'Fullstack | Devops',
 	email: 'hello@revan.my.id',
 	focusAreas: [
-		'Full-Stack Web Development',
-		'Backend & API Architecture',
-		'DevOps & Cloud Infrastructure',
-		'Linux & Containerization'
+		'Pengembangan Web Full-Stack',
+		'Backend dan Arsitektur API',
+		'DevOps dan Infrastruktur Cloud',
+		'Linux dan Containerisasi'
 	],
 
 	techStack: {
@@ -59,7 +59,7 @@ export const aboutMe: AboutMe = {
 	},
 
 	experiences: [
-		{ period: '2024 — Present', role: 'Student of Politeknik Negeri Semarang' },
+		{ period: '2024 — Present', role: 'Mahasiswa Politeknik Negeri Semarang' },
 	],
 
 	mediaSocial: {
