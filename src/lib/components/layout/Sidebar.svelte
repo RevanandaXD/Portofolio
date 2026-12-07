@@ -3,6 +3,7 @@
 	import { page } from '$app/state';
 	import Icon from '@iconify/svelte';
 	import { aboutMe } from '#lib/data/config.ts';
+	import { i18n, translations } from '#lib/i18n.svelte.ts';
 
 	type SectionId = 'home' | 'about' | 'work'  | 'tech' | 'activity' | 'certificates'| 'contact';
 
@@ -22,15 +23,17 @@
 		'contact'
 	];
 
-	const navItems: NavItem[] = [
-		{ id: 'home', label: 'Home', href: '/' },
-		{ id: 'about', label: 'About Me', href: '/#about' },
-		{ id: 'work', label: 'Project', href: '/#work' },
-		{ id: 'tech', label: 'Tech Stack', href: '/#tech' },
-		{ id: 'activity', label: 'Activity', href: '/#activity' },
-		{ id: 'certificates', label: 'Certificates', href: '/#certificates' },
-		{ id: 'contact', label: 'Contact', href: '/#contact' }
-	];
+	const t = $derived(translations[i18n.lang]);
+
+	const navItems = $derived<NavItem[]>([
+		{ id: 'home', label: t.nav.home, href: '/' },
+		{ id: 'about', label: t.nav.about, href: '/#about' },
+		{ id: 'work', label: t.nav.work, href: '/#work' },
+		{ id: 'tech', label: t.nav.tech, href: '/#tech' },
+		{ id: 'activity', label: t.nav.activity, href: '/#activity' },
+		{ id: 'certificates', label: t.nav.certificates, href: '/#certificates' },
+		{ id: 'contact', label: t.nav.contact, href: '/#contact' }
+	]);
 
 	const socialLinks = [
 		{ label: 'GitHub', icon: 'simple-icons:github', href: aboutMe.mediaSocial.github },
@@ -129,15 +132,28 @@
 		{aboutMe.name}
 	</a>
 
-	<button
-		type="button"
-		onclick={() => (mobileMenuOpen = !mobileMenuOpen)}
-		aria-expanded={mobileMenuOpen}
-		aria-label="Toggle menu"
-		class="text-swiss-muted transition-colors hover:text-swiss-ink"
-	>
-		<Icon icon={mobileMenuOpen ? 'lucide:x' : 'lucide:menu'} width="20" height="20" />
-	</button>
+	<div class="flex items-center gap-3">
+		<button
+			type="button"
+			onclick={() => i18n.toggle()}
+			aria-label="Toggle language"
+			class="border border-swiss-border px-2 py-1 text-[11px] font-medium tracking-wider text-swiss-muted uppercase transition-colors hover:border-swiss-ink hover:text-swiss-ink"
+		>
+			<span class={i18n.lang === 'id' ? 'text-swiss-accent' : ''}>ID</span>
+			<span class="mx-1 text-swiss-border">/</span>
+			<span class={i18n.lang === 'en' ? 'text-swiss-accent' : ''}>EN</span>
+		</button>
+
+		<button
+			type="button"
+			onclick={() => (mobileMenuOpen = !mobileMenuOpen)}
+			aria-expanded={mobileMenuOpen}
+			aria-label="Toggle menu"
+			class="text-swiss-muted transition-colors hover:text-swiss-ink"
+		>
+			<Icon icon={mobileMenuOpen ? 'lucide:x' : 'lucide:menu'} width="20" height="20" />
+		</button>
+	</div>
 </header>
 
 {#if mobileMenuOpen}
@@ -188,6 +204,16 @@
 	</div>
 
 	<div class="space-y-4">
+		<button
+			type="button"
+			onclick={() => i18n.toggle()}
+			aria-label="Toggle language"
+			class="inline-flex items-center border border-swiss-border px-2.5 py-1 text-[11px] font-medium tracking-wider text-swiss-muted uppercase transition-colors hover:border-swiss-ink hover:text-swiss-ink"
+		>
+			<span class={i18n.lang === 'id' ? 'text-swiss-accent' : ''}>ID</span>
+			<span class="mx-1.5 text-swiss-border">/</span>
+			<span class={i18n.lang === 'en' ? 'text-swiss-accent' : ''}>EN</span>
+		</button>
 		<p class="text-xs text-swiss-muted">{aboutMe.city}, {aboutMe.country}</p>
 		<div class="flex flex-wrap gap-4">
 			{#each socialLinks as link (link.label)}

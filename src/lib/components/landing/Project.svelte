@@ -1,17 +1,20 @@
 <script lang="ts">
 	import { projects } from '#lib/data/projects.ts';
+	import { i18n, translations } from '#lib/i18n.svelte.ts';
 	import Icon from '@iconify/svelte';
+
+	const t = $derived(translations[i18n.lang].project);
 </script>
 
 <section id="work" class="scroll-mt-20 border-t border-swiss-border py-20 lg:scroll-mt-12">
 	<div class="mb-10 flex flex-col justify-between gap-2 sm:flex-row sm:items-baseline">
 		<div>
-			<p class="text-xs font-medium tracking-[0.18em] text-swiss-accent uppercase">Project</p>
+			<p class="text-xs font-medium tracking-[0.18em] text-swiss-accent uppercase">{t.eyebrow}</p>
 			<h2 class="mt-2 text-2xl font-semibold tracking-tight text-swiss-ink">
-				Projects &amp; Experiments
+				{t.title}
 			</h2>
 		</div>
-		<span class="text-xs text-swiss-muted">{projects.length} selected projects</span>
+		<span class="text-xs text-swiss-muted">{projects.length} {t.countSuffix}</span>
 	</div>
 
 	<div class="grid gap-6 sm:grid-cols-2">
@@ -92,7 +95,7 @@
 							href={`/project/${project.slug}`}
 							class="inline-flex items-center gap-1.5 text-xs font-medium text-swiss-ink after:absolute after:inset-0"
 						>
-							<span>View details</span>
+							<span>{t.viewDetails}</span>
 							<Icon
 								icon="akar-icons:arrow-right"
 								class="transition-transform duration-200 group-hover:translate-x-1"

@@ -1,26 +1,29 @@
 <script lang="ts">
 	import { aboutMe } from '#lib/data/config.ts';
+	import { i18n, translations } from '#lib/i18n.svelte.ts';
 
-	const techCategories = [
-		{ label: 'Languages', items: aboutMe.techStack.languages },
-		{ label: 'Frontend', items: aboutMe.techStack.frontend },
-		{ label: 'Backend', items: aboutMe.techStack.backend },
-		{ label: 'Database', items: aboutMe.techStack.database },
-		{ label: 'DevOps', items: aboutMe.techStack.devops },
-		{ label: 'Tools', items: aboutMe.techStack.tools }
-	];
+	const t = $derived(translations[i18n.lang].tech);
+
+	const techCategories = $derived([
+		{ label: t.categories.languages, items: aboutMe.techStack.languages },
+		{ label: t.categories.frontend, items: aboutMe.techStack.frontend },
+		{ label: t.categories.backend, items: aboutMe.techStack.backend },
+		{ label: t.categories.database, items: aboutMe.techStack.database },
+		{ label: t.categories.devops, items: aboutMe.techStack.devops },
+		{ label: t.categories.tools, items: aboutMe.techStack.tools }
+	]);
 </script>
 
 <section id="tech" class="scroll-mt-20 lg:scroll-mt-12">
 	<div class="mt-20 border-t border-swiss-border pt-16">
 		<div class="mb-10 flex flex-col justify-between gap-2 sm:flex-row sm:items-baseline">
 			<div>
-				<p class="text-xs font-medium tracking-[0.18em] text-swiss-accent uppercase">Tech Stack</p>
+				<p class="text-xs font-medium tracking-[0.18em] text-swiss-accent uppercase">{t.eyebrow}</p>
 				<h2 class="mt-2 text-2xl font-semibold tracking-tight text-swiss-ink">
-					Tools &amp; Technologies
+					{t.title}
 				</h2>
 			</div>
-			<span class="text-xs text-swiss-muted">Daily drivers for building &amp; shipping</span>
+			<span class="text-xs text-swiss-muted">{t.subtitle}</span>
 		</div>
 
 		<div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

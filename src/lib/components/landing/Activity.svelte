@@ -2,16 +2,19 @@
 	import ContributionGraph from '#lib/components/chart/ContributionGraph.svelte';
 	import type { Contributions } from '#lib/data/github.ts';
 	import { aboutMe } from '#lib/data/config.ts';
+	import { i18n, translations } from '#lib/i18n.svelte.ts';
 
 	let { contrib }: { contrib: Contributions | null } = $props();
+
+	const t = $derived(translations[i18n.lang].activity);
 
 	const stats = $derived(
 		contrib
 			? [
-					{ label: 'Total contributions', value: contrib.contributionCalendar.totalContributions },
-					{ label: 'Commits', value: contrib.totalCommitContributions },
-					{ label: 'Pull requests', value: contrib.totalPullRequestContributions },
-					{ label: 'Reviews', value: contrib.totalPullRequestReviewContributions }
+					{ label: t.totalContributions, value: contrib.contributionCalendar.totalContributions },
+					{ label: t.commits, value: contrib.totalCommitContributions },
+					{ label: t.pullRequests, value: contrib.totalPullRequestContributions },
+					{ label: t.reviews, value: contrib.totalPullRequestReviewContributions }
 				]
 			: []
 	);
@@ -20,9 +23,9 @@
 <section id="activity" class="scroll-mt-20 border-t border-swiss-border py-20 lg:scroll-mt-12">
 	<div class="mb-10 flex flex-col justify-between gap-2 sm:flex-row sm:items-baseline">
 		<div>
-			<p class="text-xs font-medium tracking-[0.18em] text-swiss-accent uppercase">Activity</p>
+			<p class="text-xs font-medium tracking-[0.18em] text-swiss-accent uppercase">{t.eyebrow}</p>
 			<h2 class="mt-2 text-2xl font-semibold tracking-tight text-swiss-ink">
-				GitHub Contributions
+				{t.title}
 			</h2>
 		</div>
 		<a
@@ -31,7 +34,7 @@
 			rel="noreferrer"
 			class="text-xs text-swiss-muted transition-colors hover:text-swiss-accent"
 		>
-			View GitHub profile &rarr;
+			{t.viewProfile} &rarr;
 		</a>
 	</div>
 
@@ -51,7 +54,7 @@
 		</div>
 	{:else}
 		<div class="border border-swiss-border bg-swiss-surface/40 p-6 text-sm text-swiss-muted">
-			GitHub contribution data is unavailable right now.
+			{t.unavailable}
 		</div>
 	{/if}
 </section>

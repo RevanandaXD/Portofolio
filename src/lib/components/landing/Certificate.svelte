@@ -1,6 +1,9 @@
 <script lang="ts">
 	import { certificates } from '#lib/data/certificate.ts';
+	import { i18n, translations } from '#lib/i18n.svelte.ts';
 	import Icon from '@iconify/svelte';
+
+	const t = $derived(translations[i18n.lang].certificates);
 </script>
 
 <section id="certificates" class="scroll-mt-20 lg:scroll-mt-12">
@@ -8,13 +11,13 @@
 		<div class="mb-10 flex flex-col justify-between gap-2 sm:flex-row sm:items-baseline">
 			<div>
 				<p class="text-xs font-medium tracking-[0.18em] text-swiss-accent uppercase">
-					Certificates
+					{t.eyebrow}
 				</p>
 				<h2 class="mt-2 text-2xl font-semibold tracking-tight text-swiss-ink">
-					Certifications &amp; learning
+					{t.title}
 				</h2>
 			</div>
-			<span class="text-xs text-swiss-muted">{certificates.length} certificates</span>
+			<span class="text-xs text-swiss-muted">{certificates.length} {t.countSuffix}</span>
 		</div>
 
 		<div class="grid gap-4 lg:grid-cols-2">
@@ -36,7 +39,7 @@
 							<div
 								class="flex h-20 w-full items-center justify-center text-[10px] tracking-widest text-swiss-muted uppercase"
 							>
-								Certificate
+								{t.placeholder}
 							</div>
 						{/if}
 					</div>
@@ -72,7 +75,7 @@
 								rel="noopener noreferrer"
 								class="mt-3 inline-flex items-center gap-1.5 text-xs font-medium text-swiss-ink"
 							>
-								<span>View credential</span>
+								<span>{t.viewCredential}</span>
 								<Icon icon="akar-icons:arrow-up-right" class="h-3.5 w-3.5" />
 							</a>
 						{/if}

@@ -1,5 +1,8 @@
 <script lang="ts">
 	import { aboutMe } from '#lib/data/config.ts';
+	import { i18n, translations } from '#lib/i18n.svelte.ts';
+
+	const t = $derived(translations[i18n.lang].contact);
 
 	let name = $state('');
 	let email = $state('');
@@ -14,7 +17,7 @@
 	function handleSubmit(e: SubmitEvent) {
 		e.preventDefault();
 
-		const subject = encodeURIComponent(`Message from ${name}`);
+		const subject = encodeURIComponent(`${t.mailSubjectPrefix} ${name}`);
 		const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`);
 		window.location.href = `mailto:${aboutMe.email}?subject=${subject}&body=${body}`;
 
@@ -37,46 +40,46 @@
 
 <section id="contact" class="scroll-mt-20 border-t border-swiss-border pt-20 lg:scroll-mt-12">
 	<h2 class="text-3xl font-semibold tracking-tight text-swiss-ink sm:text-4xl">
-		Have an interesting project?<br />
-		<span class="text-swiss-muted">Let's talk.</span>
+		{t.headingLine1}<br />
+		<span class="text-swiss-muted">{t.headingLine2}</span>
 	</h2>
 
 	<form onsubmit={handleSubmit} class="mt-10 max-w-2xl space-y-5">
 		<div class="grid gap-5 sm:grid-cols-2">
 			<div>
-				<label for="contact-name" class={labelClass}>Name</label>
+				<label for="contact-name" class={labelClass}>{t.nameLabel}</label>
 				<input
 					id="contact-name"
 					type="text"
 					bind:value={name}
 					required
 					autocomplete="name"
-					placeholder="Your name"
+					placeholder={t.namePlaceholder}
 					class={inputClass}
 				/>
 			</div>
 			<div>
-				<label for="contact-email" class={labelClass}>Email</label>
+				<label for="contact-email" class={labelClass}>{t.emailLabel}</label>
 				<input
 					id="contact-email"
 					type="email"
 					bind:value={email}
 					required
 					autocomplete="email"
-					placeholder="you@email.com"
+					placeholder={t.emailPlaceholder}
 					class={inputClass}
 				/>
 			</div>
 		</div>
 
 		<div>
-			<label for="contact-message" class={labelClass}>Message</label>
+			<label for="contact-message" class={labelClass}>{t.messageLabel}</label>
 			<textarea
 				id="contact-message"
 				bind:value={message}
 				required
 				rows="5"
-				placeholder="Tell me briefly about your project..."
+				placeholder={t.messagePlaceholder}
 				class="{inputClass} resize-y"></textarea>
 		</div>
 
@@ -85,17 +88,17 @@
 				type="submit"
 				class="bg-swiss-accent px-5 py-2.5 text-sm font-medium text-swiss-bg transition-opacity hover:opacity-90"
 			>
-				Send Message
+				{t.sendButton}
 			</button>
 			<button
 				type="button"
 				onclick={copyEmail}
 				class="border border-swiss-border px-5 py-2.5 text-sm font-medium text-swiss-ink transition-colors hover:border-swiss-ink"
 			>
-				{copied ? 'Email Copied!' : aboutMe.email}
+				{copied ? t.emailCopied : aboutMe.email}
 			</button>
 			<p class="text-xs text-swiss-muted" role="status" aria-live="polite">
-				{sent ? 'Opening your email app...' : ''}
+				{sent ? t.openingEmail : ''}
 			</p>
 		</div>
 	</form>

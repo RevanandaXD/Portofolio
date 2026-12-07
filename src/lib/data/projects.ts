@@ -174,7 +174,7 @@ export const projects: Project[] = [
 		photo: oceanshark,
 		title: 'OceanShark',
 		year: '2025',
-		role: 'Founder & Full-Stack Developer',
+		role: 'Full-Stack Developer',
 		client: 'Klien UMKM',
 
 		summary:
@@ -235,6 +235,7 @@ export const projects: Project[] = [
 		],
 
 		techStack: ['Node.js', 'Supabase'],
+		github: 'https://github.com/RevanandaXD/OceanUptime',
 
 		deliverables: ['Aplikasi Pemantauan Layanan', 'Integrasi Supabase', 'Dashboard Pemantauan']
 	},
