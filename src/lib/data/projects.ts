@@ -85,7 +85,7 @@ export const projects: Project[] = [
 			'Pengenalan Ucapan Real-Time'
 		],
 
-		github: 'https://github.com/RevanandaXD/presentMate',
+		demo: 'https://presentmate.web.id',
 		status: 'In Progress'
 	},
 

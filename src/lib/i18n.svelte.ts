@@ -82,7 +82,17 @@ export const translations = {
 			eyebrow: 'Proyek',
 			title: 'Proyek & Eksperimen',
 			countSuffix: 'proyek pilihan',
-			viewDetails: 'Lihat detail'
+			viewDetails: 'Lihat detail',
+			visitWebsite: 'Kunjungi Website',
+			github: 'GitHub',
+			listTitle: 'Proyek Pilihan',
+			listDescription: 'Kumpulan proyek yang saya bangun di bidang pengembangan web, desain, dan produk.',
+			backToProjects: 'Kembali ke Proyek',
+			detailEyebrow: 'Detail Proyek',
+			client: 'Klien',
+			role: 'Peran',
+			year: 'Tahun',
+			sourceCode: 'Kode Sumber'
 		},
 		tech: {
 			eyebrow: 'Teknologi',
@@ -182,7 +192,17 @@ export const translations = {
 			eyebrow: 'Project',
 			title: 'Projects & Experiments',
 			countSuffix: 'selected projects',
-			viewDetails: 'View details'
+			viewDetails: 'View details',
+			visitWebsite: 'Visit Website',
+			github: 'GitHub',
+			listTitle: 'Selected projects',
+			listDescription: "A collection of projects I've built across web development, design, and product.",
+			backToProjects: 'Back to Projects',
+			detailEyebrow: 'Project Detail',
+			client: 'Client',
+			role: 'Role',
+			year: 'Year',
+			sourceCode: 'Source Code'
 		},
 		tech: {
 			eyebrow: 'Tech Stack',

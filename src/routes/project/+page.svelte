@@ -1,7 +1,10 @@
 <script lang="ts">
 	import Footer from '#lib/components/layout/Footer.svelte';
 	import { projects } from '#lib/data/projects.ts';
+	import { i18n, translations } from '#lib/i18n.svelte.ts';
 	import Icon from '@iconify/svelte';
+
+	const t = $derived(translations[i18n.lang].project);
 </script>
 
 <svelte:head>
@@ -14,14 +17,14 @@
 
 <main class="relative z-50 mx-auto max-w-5xl px-6 py-16 lg:py-28">
 	<section>
-		<p class="text-xs font-medium tracking-[0.18em] text-swiss-accent uppercase">Projects</p>
+		<p class="text-xs font-medium tracking-[0.18em] text-swiss-accent uppercase">{t.eyebrow}</p>
 		<h1
 			class="mt-3 text-[clamp(2rem,4.5vw,3.25rem)] leading-[1.1] font-semibold tracking-[-0.03em] text-swiss-ink"
 		>
-			Selected projects
+			{t.listTitle}
 		</h1>
 		<p class="mt-4 max-w-2xl text-base leading-relaxed text-swiss-muted">
-			A collection of projects I've built across web development, design, and product.
+			{t.listDescription}
 		</p>
 
 		<div class="mt-12 grid gap-6 sm:grid-cols-2">
@@ -64,7 +67,9 @@
 							</p>
 						</div>
 
-						<div class="mt-6 flex items-center justify-between gap-4">
+						<div
+							class="mt-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-t border-swiss-border pt-4"
+						>
 							<a
 								href={`/project/${project.slug}`}
 								class="inline-flex items-center gap-1.5 text-xs font-medium text-swiss-ink after:absolute after:inset-0"
@@ -72,22 +77,22 @@
 								<span>View details</span>
 								<Icon
 									icon="akar-icons:arrow-right"
-									class="transition-transform duration-200 group-hover:translate-x-1"
+									class="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1"
 								/>
 							</a>
 
 							{#if project.demo || project.github}
-								<div class="relative z-10 flex items-center gap-2">
+								<div class="relative z-10 flex items-center gap-4">
 									{#if project.demo}
 										<a
 											href={project.demo}
 											target="_blank"
 											rel="noopener noreferrer"
-											class="inline-flex items-center justify-center border border-swiss-border px-2.5 py-1.5 text-swiss-muted transition-colors hover:border-swiss-ink hover:text-swiss-ink"
-											aria-label={`Buka website ${project.title}`}
-											title="Website"
+											class="inline-flex items-center gap-1 text-xs font-medium text-swiss-muted transition-colors hover:text-swiss-accent"
 										>
-											<Icon icon="akar-icons:arrow-up-right" class="h-4 w-4" />
+											<span>{t.visitWebsite}</span>
+											<span class="sr-only">— {project.title} (opens in new tab)</span>
+											<Icon icon="akar-icons:arrow-up-right" class="h-3.5 w-3.5" />
 										</a>
 									{/if}
 									{#if project.github}
@@ -95,11 +100,11 @@
 											href={project.github}
 											target="_blank"
 											rel="noopener noreferrer"
-											class="inline-flex items-center justify-center border border-swiss-border px-2.5 py-1.5 text-swiss-muted transition-colors hover:border-swiss-ink hover:text-swiss-ink"
-											aria-label={`Buka source code ${project.title}`}
-											title="Source code"
+											class="inline-flex items-center gap-1 text-xs font-medium text-swiss-muted transition-colors hover:text-swiss-accent"
 										>
-											<Icon icon="simple-icons:github" class="h-4 w-4" />
+											<Icon icon="simple-icons:github" class="h-3.5 w-3.5" />
+											<span>{t.github}</span>
+											<span class="sr-only">— {project.title} (opens in new tab)</span>
 										</a>
 									{/if}
 								</div>

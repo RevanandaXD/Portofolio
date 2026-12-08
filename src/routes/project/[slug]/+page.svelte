@@ -1,9 +1,11 @@
 <script lang="ts">
 	import { aboutMe } from '#lib/data/config.ts';
+	import { i18n, translations } from '#lib/i18n.svelte.ts';
 	import Icon from '@iconify/svelte';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
+	const t = $derived(translations[i18n.lang].project);
 </script>
 
 <svelte:head>
@@ -18,13 +20,13 @@
 			class="inline-flex items-center gap-2 text-xs font-medium tracking-wide text-swiss-muted transition-colors hover:text-swiss-ink"
 		>
 			<Icon icon="akar-icons:arrow-left" />
-			<span>Back to Projects</span>
+			<span>{t.backToProjects}</span>
 		</a>
 	</div>
 
 	<!-- Project Header -->
 	<header class="border-b border-swiss-border pb-10">
-		<p class="text-xs font-medium tracking-[0.18em] text-swiss-accent uppercase">Project Detail</p>
+		<p class="text-xs font-medium tracking-[0.18em] text-swiss-accent uppercase">{t.detailEyebrow}</p>
 
 		<h1
 			class="mt-4 text-[clamp(2rem,5vw,3.5rem)] leading-[1.08] font-semibold tracking-[-0.03em] text-swiss-ink"
@@ -39,15 +41,15 @@
 		<!-- Metadata Grid -->
 		<div class="mt-10 grid grid-cols-2 gap-6 border-t border-swiss-border pt-6 sm:grid-cols-3">
 			<div>
-				<p class="text-xs text-swiss-muted">Client</p>
+				<p class="text-xs text-swiss-muted">{t.client}</p>
 				<p class="mt-1 text-sm font-medium text-swiss-ink">{data.project.client}</p>
 			</div>
 			<div>
-				<p class="text-xs text-swiss-muted">Role</p>
+				<p class="text-xs text-swiss-muted">{t.role}</p>
 				<p class="mt-1 text-sm font-medium text-swiss-ink">{data.project.role}</p>
 			</div>
 			<div>
-				<p class="text-xs text-swiss-muted">Year</p>
+				<p class="text-xs text-swiss-muted">{t.year}</p>
 				<p class="mt-1 text-sm font-medium text-swiss-ink">{data.project.year}</p>
 			</div>
 		</div>
@@ -59,9 +61,9 @@
 						href={data.project.demo}
 						target="_blank"
 						rel="noopener noreferrer"
-						class="inline-flex items-center gap-2 border border-swiss-border px-4 py-2 text-xs font-medium text-swiss-ink transition-colors hover:border-swiss-ink"
+						class="inline-flex items-center gap-2 bg-swiss-accent px-4 py-2 text-xs font-medium text-swiss-bg transition-opacity hover:opacity-90"
 					>
-						<span>Visit Website</span>
+						<span>{t.visitWebsite}</span>
 						<Icon icon="akar-icons:arrow-up-right" class="h-4 w-4" />
 					</a>
 				{/if}
@@ -74,7 +76,7 @@
 						class="inline-flex items-center gap-2 border border-swiss-border px-4 py-2 text-xs font-medium text-swiss-ink transition-colors hover:border-swiss-ink"
 					>
 						<Icon icon="simple-icons:github" class="h-4 w-4" />
-						<span>Source Code</span>
+						<span>{t.sourceCode}</span>
 					</a>
 				{/if}
 			</div>
