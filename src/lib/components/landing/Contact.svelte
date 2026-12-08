@@ -11,8 +11,8 @@
 	let copied = $state(false);
 
 	const inputClass =
-		'mt-2 w-full border border-swiss-border bg-swiss-bg px-4 py-3 text-sm text-swiss-ink placeholder:text-swiss-muted/60 transition-colors focus:border-swiss-accent focus:outline-none';
-	const labelClass = 'text-xs font-medium tracking-wider text-swiss-muted uppercase';
+		'mt-2 w-full border border-swiss-muted/40 bg-swiss-surface px-4 py-3 text-sm text-swiss-ink placeholder:text-swiss-muted/70 transition-colors hover:border-swiss-muted/70 focus:border-swiss-accent focus:ring-1 focus:ring-swiss-accent/40 focus:outline-none';
+	const labelClass = 'text-xs font-medium tracking-wider text-swiss-ink/70 uppercase';
 
 	function handleSubmit(e: SubmitEvent) {
 		e.preventDefault();
@@ -44,7 +44,7 @@
 		<span class="text-swiss-muted">{t.headingLine2}</span>
 	</h2>
 
-	<form onsubmit={handleSubmit} class="mt-10 max-w-2xl space-y-5">
+	<form onsubmit={handleSubmit} class="mt-10 w-full space-y-5">
 		<div class="grid gap-5 sm:grid-cols-2">
 			<div>
 				<label for="contact-name" class={labelClass}>{t.nameLabel}</label>
@@ -83,17 +83,17 @@
 				class="{inputClass} resize-y"></textarea>
 		</div>
 
-		<div class="flex flex-wrap items-center gap-4">
+		<div class="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
 			<button
 				type="submit"
-				class="bg-swiss-accent px-5 py-2.5 text-sm font-medium text-swiss-bg transition-opacity hover:opacity-90"
+				class="w-full bg-swiss-accent px-6 py-3 text-sm font-medium text-swiss-bg transition-opacity hover:opacity-90 sm:w-auto"
 			>
 				{t.sendButton}
 			</button>
 			<button
 				type="button"
 				onclick={copyEmail}
-				class="border border-swiss-border px-5 py-2.5 text-sm font-medium text-swiss-ink transition-colors hover:border-swiss-ink"
+				class="w-full border border-swiss-muted/40 bg-swiss-surface px-6 py-3 text-sm font-medium text-swiss-ink transition-colors hover:border-swiss-ink sm:w-auto"
 			>
 				{copied ? t.emailCopied : aboutMe.email}
 			</button>
