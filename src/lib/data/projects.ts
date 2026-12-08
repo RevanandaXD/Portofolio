@@ -263,35 +263,38 @@ export const projects: Project[] = [
 		slug: 'sipenta',
 		photo: sipenta,
 		title: 'SIPENTA',
-		year: '2025',
-		role: 'Pengembang Frontend & Lead UI/UX',
+		year: '2026',
+		role: 'Fullstack Developer & UI/UX Lead',
 		client: 'Proyek Pembelajaran Berbasis Proyek',
 
 		summary:
-			'Aplikasi web untuk membantu penyusunan jadwal akademik serta mengurangi benturan waktu, ruang, dan sumber daya.',
+			'Aplikasi web untuk membantu penyusunan jadwal akademik dan mengelola penempatan kelas, dosen, serta ruangan.',
 
 		overview:
-			'SIPENTA menyediakan pengelolaan jadwal melalui antarmuka interaktif. Kontribusi mencakup perancangan UI/UX, pengembangan frontend, serta integrasi fitur dan data penjadwalan.',
+			'SIPENTA dikembangkan untuk mempermudah proses penyusunan jadwal akademik melalui antarmuka penjadwalan interaktif. Kontribusi mencakup perancangan UI/UX, pengembangan frontend dan backend, khususnya pada fitur plotting dosen, serta perbaikan dan integrasi sistem.',
 
 		problem:
-			'Penyusunan jadwal akademik melibatkan banyak kelas, ruang, dan waktu sehingga proses manual berisiko menimbulkan jadwal yang bertabrakan.',
+			'Penyusunan jadwal akademik melibatkan banyak kelas, dosen, ruangan, dan batasan waktu. Proses tersebut membutuhkan pengelolaan yang terstruktur untuk mengurangi benturan jadwal.',
 
 		solution:
-			'Mengembangkan antarmuka penjadwalan drag-and-drop yang dilengkapi deteksi konflik agar penyusunan dan penyesuaian jadwal lebih mudah dilakukan.',
+			'Mengembangkan aplikasi penjadwalan dengan antarmuka drag-and-drop, fitur plotting dosen, validasi konflik jadwal, serta integrasi dengan mesin penjadwalan otomatis.',
 
 		highlights: [
-			'Memimpin perancangan UI/UX dan pengembangan frontend',
+			'Memimpin perancangan UI/UX dashboard dan pengembangan frontend',
+			'Mengembangkan fitur plotting dosen pada frontend dan backend',
 			'Mengimplementasikan penjadwalan interaktif berbasis drag-and-drop',
-			'Mengembangkan fitur deteksi konflik jadwal',
-			'Mengintegrasikan PostgreSQL dan fitur ekspor laporan ke Excel'
+			'Mengembangkan validasi konflik jadwal',
+			'Membantu integrasi backend dan perbaikan bug sistem',
+			'Mengimplementasikan ekspor hasil penjadwalan ke Excel'
 		],
 
-		techStack: ['Next.js', 'React', 'TypeScript', 'PostgreSQL'],
+		techStack: ['Next.js', 'React', 'TypeScript', 'Python', 'FastAPI', 'PostgreSQL'],
 
 		deliverables: [
 			'Aplikasi Pengelolaan Jadwal Akademik',
-			'Antarmuka Penjadwalan Interaktif',
-			'Deteksi Konflik Jadwal',
+			'Interactive Timetable Builder',
+			'Fitur Plotting Dosen',
+			'Validasi Konflik Jadwal',
 			'Ekspor Laporan Excel'
 		],
 

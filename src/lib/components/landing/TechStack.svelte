@@ -1,22 +1,50 @@
 <script lang="ts">
+	import Icon from '@iconify/svelte';
 	import { aboutMe } from '#lib/data/config.ts';
 	import { i18n, translations } from '#lib/i18n.svelte.ts';
 
 	const t = $derived(translations[i18n.lang].tech);
 
-	const techCategories = $derived([
-		{ label: t.categories.languages, items: aboutMe.techStack.languages },
-		{ label: t.categories.frontend, items: aboutMe.techStack.frontend },
-		{ label: t.categories.backend, items: aboutMe.techStack.backend },
-		{ label: t.categories.database, items: aboutMe.techStack.database },
-		{ label: t.categories.devops, items: aboutMe.techStack.devops },
-		{ label: t.categories.tools, items: aboutMe.techStack.tools }
-	]);
+	type TechMeta = { icon: string; color: string };
+
+	const techIcons: Record<string, TechMeta> = {
+		JavaScript: { icon: 'simple-icons:javascript', color: '#F7DF1E' },
+		TypeScript: { icon: 'simple-icons:typescript', color: '#3178C6' },
+		Python: { icon: 'simple-icons:python', color: '#3776AB' },
+		PHP: { icon: 'simple-icons:php', color: '#777BB4' },
+		Go: { icon: 'simple-icons:go', color: '#00ADD8' },
+		React: { icon: 'simple-icons:react', color: '#61DAFB' },
+		'Next.js': { icon: 'simple-icons:nextdotjs', color: '#FFFFFF' },
+		SvelteKit: { icon: 'simple-icons:svelte', color: '#FF3E00' },
+		Svelte: { icon: 'simple-icons:svelte', color: '#FF3E00' },
+		'Node.js': { icon: 'simple-icons:nodedotjs', color: '#5FA04E' },
+		Laravel: { icon: 'simple-icons:laravel', color: '#FF2D20' },
+		FastAPI: { icon: 'simple-icons:fastapi', color: '#009688' },
+		PostgreSQL: { icon: 'simple-icons:postgresql', color: '#4169E1' },
+		MySQL: { icon: 'simple-icons:mysql', color: '#4479A1' },
+		Supabase: { icon: 'simple-icons:supabase', color: '#3FCF8E' },
+		Docker: { icon: 'simple-icons:docker', color: '#6172FF' },
+		Nginx: { icon: 'simple-icons:nginx', color: '#009639' },
+		Linux: { icon: 'simple-icons:linux', color: '#FCC624' },
+		'GitHub Actions': { icon: 'simple-icons:githubactions', color: '#2088FF' },
+		'Google Cloud': { icon: 'simple-icons:googlecloud', color: '#4285F4' },
+		Cloudflare: { icon: 'simple-icons:cloudflare', color: '#F38020' },
+		Git: { icon: 'simple-icons:git', color: '#F03C2E' },
+		GitHub: { icon: 'simple-icons:github', color: '#FFFFFF' },
+		GitLab: { icon: 'simple-icons:gitlab', color: '#FC6D26' },
+		'VS Code': { icon: 'simple-icons:visualstudiocode', color: '#007ACC' },
+		Yaak: { icon: 'simple-icons:yaak', color: '#814EDF' }
+	};
+
+	const fallback: TechMeta = { icon: 'lucide:code', color: '#FF460E' };
+	const getMeta = (name: string): TechMeta => techIcons[name] ?? fallback;
+
+	const techItems = $derived([...new Set(Object.values(aboutMe.techStack).flat())]);
 </script>
 
 <section id="tech" class="scroll-mt-20 lg:scroll-mt-12">
 	<div class="mt-20 border-t border-swiss-border pt-16">
-		<div class="mb-10 flex flex-col justify-between gap-2 sm:flex-row sm:items-baseline">
+		<div class="mb-8 flex flex-col justify-between gap-2 sm:flex-row sm:items-baseline">
 			<div>
 				<p class="text-xs font-medium tracking-[0.18em] text-swiss-accent uppercase">{t.eyebrow}</p>
 				<h2 class="mt-2 text-2xl font-semibold tracking-tight text-swiss-ink">
@@ -26,23 +54,25 @@
 			<span class="text-xs text-swiss-muted">{t.subtitle}</span>
 		</div>
 
-		<div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-			{#each techCategories as category (category.label)}
-				<div class="border border-swiss-border bg-swiss-surface/40 p-6">
-					<h3 class="text-xs font-medium tracking-wider text-swiss-muted uppercase">
-						{category.label}
-					</h3>
-					<div class="mt-4 flex flex-wrap gap-2">
-						{#each category.items as item (item)}
-							<span
-								class="border border-swiss-border bg-swiss-bg px-2.5 py-1 text-xs font-medium text-swiss-ink"
-							>
-								{item}
-							</span>
-						{/each}
-					</div>
-				</div>
+		<ul class="flex flex-wrap items-start gap-x-5 gap-y-5">
+			{#each techItems as item (item)}
+				{@const meta = getMeta(item)}
+				<li
+					class="group flex w-18 flex-col items-center gap-1.5"
+					style={`--brand-color: ${meta.color};`}
+				>
+					<span
+						class="flex text-swiss-muted transition duration-200 group-hover:-translate-y-0.5 group-hover:scale-110 group-hover:text-[var(--brand-color)]"
+					>
+						<Icon icon={meta.icon} width="26" height="26" />
+					</span>
+					<span
+						class="text-center text-[10px] leading-tight text-swiss-muted opacity-60 transition group-hover:text-swiss-ink group-hover:opacity-100"
+					>
+						{item}
+					</span>
+				</li>
 			{/each}
-		</div>
+		</ul>
 	</div>
 </section>
