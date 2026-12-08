@@ -5,6 +5,24 @@ import sipenta from '#lib/assets/project/sipenta.webp';
 import oceanshark from '#lib/assets/project/oceanshark.webp';
 import dentalink from '#lib/assets/project/dentalink.webp';
 import oceanuptime from '#lib/assets/project/oceanuptime.webp';
+import { projectsEn } from '#lib/data/projects-en.ts';
+import type { Lang } from '#lib/i18n.svelte.ts';
+
+export function localizeProject(project: Project, lang: Lang): Project {
+	if (lang === 'id') return project;
+	const en = projectsEn[project.slug];
+	if (!en) return project;
+	return {
+		...project,
+		role: en.role ?? project.role,
+		client: en.client ?? project.client,
+		summary: en.summary,
+		overview: en.overview,
+		problem: en.problem,
+		solution: en.solution,
+		highlights: en.highlights
+	};
+}
 
 export type ProjectStatus = 'Completed' | 'In Progress' | 'Archived';
 
@@ -151,8 +169,9 @@ export const projects: Project[] = [
 		highlights: [
 			'Mengintegrasikan Docker Engine API untuk mengambil informasi container',
 			'Mengembangkan backend menggunakan Go dan antarmuka web dengan SvelteKit',
+			'Berjalan dengan sekitar 38 MiB RAM saat idle pada limit memori 128 MiB',
 			'Menerapkan tampilan responsif dengan pilihan tema terang dan gelap',
-			'Menyiapkan deployment berbasis container menggunakan Docker Compose'
+			'Dipublikasikan sebagai image di GHCR dan dijalankan dengan Docker Compose'
 		],
 
 		techStack: ['SvelteKit', 'Svelte', 'TypeScript', 'Go', 'Docker', 'Docker Compose'],
@@ -234,7 +253,7 @@ export const projects: Project[] = [
 			'Menyediakan dashboard terpusat untuk melihat informasi pemantauan'
 		],
 
-		techStack: ['Node.js', 'Supabase'],
+		techStack: ['Nextjs', 'React', 'Typescript', 'Supabase'],
 		github: 'https://github.com/RevanandaXD/OceanUptime',
 
 		deliverables: ['Aplikasi Pemantauan Layanan', 'Integrasi Supabase', 'Dashboard Pemantauan']

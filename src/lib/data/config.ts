@@ -1,4 +1,5 @@
 import profile from '#lib/assets/profile.jpeg';
+import cvPdf from '#lib/cv/CV_Revananda_Islami_Pasha.pdf';
 
 export const isDevelopmentMode: boolean = false;
 export interface AboutMe {
@@ -9,6 +10,7 @@ export interface AboutMe {
 	noTelp: string;
 	passion: string;
 	email: string;
+	resumeUrl: string;
 	focusAreas: string[];
 
 	techStack: {
@@ -40,8 +42,9 @@ export const aboutMe: AboutMe = {
 	city: 'Semarang',
 	country: 'Indonesia',
 	noTelp: '0812-2589-5633',
-	passion: 'Fullstack | Devops',
+	passion: 'Fullstack',
 	email: 'hello@revan.my.id',
+	resumeUrl: cvPdf,
 	focusAreas: [
 		'Pengembangan Web Full-Stack',
 		'Backend dan Arsitektur API',
@@ -58,9 +61,7 @@ export const aboutMe: AboutMe = {
 		tools: ['Git', 'GitHub', 'GitLab', 'VS Code', 'Yaak']
 	},
 
-	experiences: [
-		{ period: '2024 — Present', role: 'Mahasiswa Politeknik Negeri Semarang' },
-	],
+	experiences: [{ period: '2024 — Present', role: 'Mahasiswa Politeknik Negeri Semarang' }],
 
 	mediaSocial: {
 		github: 'https://github.com/RevanandaXD',

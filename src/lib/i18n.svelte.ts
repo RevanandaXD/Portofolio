@@ -41,7 +41,8 @@ export const translations = {
 		},
 		devNotice: {
 			title: 'Sedang dalam pengembangan',
-			description: 'Portofolio ini masih dalam tahap pengembangan. Beberapa bagian mungkin masih berubah.',
+			description:
+				'Portofolio ini masih dalam tahap pengembangan. Beberapa bagian mungkin masih berubah.',
 			dismiss: 'Tutup pemberitahuan'
 		},
 		hero: {
@@ -74,9 +75,7 @@ export const translations = {
 				'DevOps dan Infrastruktur Cloud',
 				'Linux dan Containerisasi'
 			],
-			experiences: [
-				{ period: '2024 — Sekarang', role: 'Mahasiswa Politeknik Negeri Semarang' }
-			]
+			experiences: [{ period: '2024 — Sekarang', role: 'Mahasiswa Politeknik Negeri Semarang' }]
 		},
 		project: {
 			eyebrow: 'Proyek',
@@ -86,7 +85,8 @@ export const translations = {
 			visitWebsite: 'Kunjungi Website',
 			github: 'GitHub',
 			listTitle: 'Proyek Pilihan',
-			listDescription: 'Kumpulan proyek yang saya bangun di bidang pengembangan web, desain, dan produk.',
+			listDescription:
+				'Kumpulan proyek yang saya bangun di bidang pengembangan web, desain, dan produk.',
 			backToProjects: 'Kembali ke Proyek',
 			detailEyebrow: 'Detail Proyek',
 			client: 'Klien',
@@ -184,9 +184,7 @@ export const translations = {
 				'DevOps and Cloud Infrastructure',
 				'Linux and Containerization'
 			],
-			experiences: [
-				{ period: '2024 — Present', role: 'Student at Politeknik Negeri Semarang' }
-			]
+			experiences: [{ period: '2024 — Present', role: 'Student at Politeknik Negeri Semarang' }]
 		},
 		project: {
 			eyebrow: 'Project',
@@ -196,7 +194,8 @@ export const translations = {
 			visitWebsite: 'Visit Website',
 			github: 'GitHub',
 			listTitle: 'Selected projects',
-			listDescription: "A collection of projects I've built across web development, design, and product.",
+			listDescription:
+				"A collection of projects I've built across web development, design, and product.",
 			backToProjects: 'Back to Projects',
 			detailEyebrow: 'Project Detail',
 			client: 'Client',

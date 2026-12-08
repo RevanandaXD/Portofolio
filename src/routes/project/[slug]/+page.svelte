@@ -1,11 +1,13 @@
 <script lang="ts">
 	import { aboutMe } from '#lib/data/config.ts';
+	import { localizeProject } from '#lib/data/projects.ts';
 	import { i18n, translations } from '#lib/i18n.svelte.ts';
 	import Icon from '@iconify/svelte';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
 	const t = $derived(translations[i18n.lang].project);
+	const project = $derived(localizeProject(data.project, i18n.lang));
 </script>
 
 <svelte:head>
@@ -35,18 +37,18 @@
 		</h1>
 
 		<p class="mt-4 max-w-2xl text-base leading-relaxed text-swiss-muted">
-			{data.project.summary}
+			{project.summary}
 		</p>
 
 		<!-- Metadata Grid -->
 		<div class="mt-10 grid grid-cols-2 gap-6 border-t border-swiss-border pt-6 sm:grid-cols-3">
 			<div>
 				<p class="text-xs text-swiss-muted">{t.client}</p>
-				<p class="mt-1 text-sm font-medium text-swiss-ink">{data.project.client}</p>
+				<p class="mt-1 text-sm font-medium text-swiss-ink">{project.client}</p>
 			</div>
 			<div>
 				<p class="text-xs text-swiss-muted">{t.role}</p>
-				<p class="mt-1 text-sm font-medium text-swiss-ink">{data.project.role}</p>
+				<p class="mt-1 text-sm font-medium text-swiss-ink">{project.role}</p>
 			</div>
 			<div>
 				<p class="text-xs text-swiss-muted">{t.year}</p>

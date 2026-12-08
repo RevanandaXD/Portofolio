@@ -1,9 +1,10 @@
 <script lang="ts">
-	import { projects } from '#lib/data/projects.ts';
+	import { projects, localizeProject } from '#lib/data/projects.ts';
 	import { i18n, translations } from '#lib/i18n.svelte.ts';
 	import Icon from '@iconify/svelte';
 
 	const t = $derived(translations[i18n.lang].project);
+	const localizedProjects = $derived(projects.map((p) => localizeProject(p, i18n.lang)));
 </script>
 
 <section id="work" class="scroll-mt-20 border-t border-swiss-border py-20 lg:scroll-mt-12">
@@ -18,7 +19,7 @@
 	</div>
 
 	<div class="grid gap-6 sm:grid-cols-2">
-		{#each projects as project, i (project.slug)}
+		{#each localizedProjects as project, i (project.slug)}
 			{@const featured = i === 0}
 			<article
 				class="group relative flex flex-col overflow-hidden border border-swiss-border bg-swiss-surface/50 transition-colors hover:border-swiss-ink/40 hover:bg-swiss-surface {featured

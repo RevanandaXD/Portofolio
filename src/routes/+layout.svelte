@@ -69,7 +69,7 @@
 	{#if !isErrorPage}
 		<Sidebar />
 	{/if}
-	<div class="min-w-0">
+	<div class="relative min-w-0 z-50">
 		{@render children()}
 	</div>
 </div>
