@@ -18,26 +18,19 @@
 		<span class="text-xs text-swiss-muted">{projects.length} {t.countSuffix}</span>
 	</div>
 
-	<div class="grid gap-6 sm:grid-cols-2">
+	<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
 		{#each localizedProjects as project, i (project.slug)}
-			{@const featured = i === 0}
 			<article
-				class="group relative flex flex-col overflow-hidden border border-swiss-border bg-swiss-surface/50 transition-colors hover:border-swiss-ink/40 hover:bg-swiss-surface {featured
-					? 'sm:col-span-2 md:flex-row'
-					: ''}"
+				class="group relative flex flex-col overflow-hidden border border-swiss-border bg-swiss-surface/50 transition-colors hover:border-swiss-ink/40 hover:bg-swiss-surface"
 			>
-				<div
-					class="relative aspect-video overflow-hidden border-b border-swiss-border bg-swiss-bg {featured
-						? 'md:aspect-auto md:w-[70%] md:border-r md:border-b-0'
-						: ''}"
-				>
+				<div class="relative aspect-video overflow-hidden border-b border-swiss-border bg-swiss-bg">
 					{#if project.photo}
 						<img
 							src={project.photo}
 							alt={`Preview ${project.title}`}
 							loading="lazy"
 							decoding="async"
-							class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-out motion-reduce:transition-none"
+							class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transition-none"
 						/>
 					{:else}
 						<div
@@ -45,7 +38,7 @@
 						></div>
 						<div class="absolute inset-0 flex items-center justify-center">
 							<span
-								class="text-6xl font-semibold tracking-tight text-swiss-border select-none"
+								class="text-5xl font-semibold tracking-tight text-swiss-border select-none"
 								aria-hidden="true"
 							>
 								{project.title.slice(0, 2).toUpperCase()}
@@ -60,38 +53,33 @@
 					</span>
 				</div>
 
-				<!-- Konten -->
-				<div class="flex flex-1 flex-col justify-between p-6 {featured ? 'md:w-[30%] md:p-8' : ''}">
-					<div>
-						<div class="flex items-center justify-between text-xs text-swiss-muted">
-							<span>{project.role}</span>
-							<span>{project.year}</span>
-						</div>
-
-						<h3
-							class="mt-4 font-semibold tracking-tight text-swiss-ink transition-colors group-hover:text-swiss-accent {featured
-								? 'text-2xl'
-								: 'text-lg'}"
-						>
-							{project.title}
-						</h3>
-
-						<p class="mt-2 line-clamp-3 text-sm leading-relaxed text-swiss-muted">
-							{project.summary}
-						</p>
-
-						<div class="mt-4 flex flex-wrap gap-2">
-							{#each project.deliverables.slice(0, 3) as tag (tag)}
-								<span
-									class="border border-swiss-border bg-swiss-bg px-2 py-0.5 text-[11px] font-medium text-swiss-ink"
-								>
-									{tag}
-								</span>
-							{/each}
-						</div>
+				<div class="flex flex-1 flex-col p-4">
+					<div class="flex items-center justify-between gap-2 text-[11px] text-swiss-muted">
+						<span class="truncate">{project.role}</span>
+						<span class="shrink-0">{project.year}</span>
 					</div>
 
-					<div class="mt-6 flex items-center justify-between gap-4">
+					<h3
+						class="mt-2 text-base leading-snug font-semibold tracking-tight text-swiss-ink transition-colors group-hover:text-swiss-accent"
+					>
+						{project.title}
+					</h3>
+
+					<p class="mt-1.5 line-clamp-2 text-xs leading-relaxed text-swiss-muted">
+						{project.summary}
+					</p>
+
+					<div class="mt-3 flex flex-wrap gap-1.5">
+						{#each project.deliverables.slice(0, 2) as tag (tag)}
+							<span
+								class="border border-swiss-border bg-swiss-bg px-1.5 py-0.5 text-[10px] font-medium text-swiss-ink"
+							>
+								{tag}
+							</span>
+						{/each}
+					</div>
+
+					<div class="mt-auto pt-4">
 						<a
 							href={`/project/${project.slug}`}
 							class="inline-flex items-center gap-1.5 text-xs font-medium text-swiss-ink after:absolute after:inset-0"
@@ -99,22 +87,22 @@
 							<span>{t.viewDetails}</span>
 							<Icon
 								icon="akar-icons:arrow-right"
-								class="transition-transform duration-200 group-hover:translate-x-1"
+								class="h-3 w-3 transition-transform duration-200 group-hover:translate-x-1"
 							/>
 						</a>
 
 						{#if project.demo || project.github}
-							<div class="relative z-10 flex items-center gap-2">
+							<div class="relative z-10 mt-3 flex flex-wrap gap-2">
 								{#if project.demo}
 									<a
 										href={project.demo}
 										target="_blank"
 										rel="noopener noreferrer"
-										class="inline-flex items-center justify-center border border-swiss-border px-2.5 py-1.5 text-swiss-muted transition-colors hover:border-swiss-ink hover:text-swiss-ink"
-										aria-label={`Buka website ${project.title}`}
-										title="Website"
+										class="inline-flex flex-1 items-center justify-center gap-1.5 border border-swiss-accent bg-swiss-accent px-2.5 py-2 text-[11px] font-semibold whitespace-nowrap text-swiss-bg transition-colors hover:bg-swiss-accent/90"
+										aria-label={`Buka demo website ${project.title}`}
 									>
-										<Icon icon="akar-icons:arrow-up-right" class="h-4 w-4" />
+										<Icon icon="akar-icons:arrow-up-right" class="h-3 w-3" />
+										<span>{t.demoWebsite}</span>
 									</a>
 								{/if}
 								{#if project.github}
@@ -122,11 +110,11 @@
 										href={project.github}
 										target="_blank"
 										rel="noopener noreferrer"
-										class="inline-flex items-center justify-center border border-swiss-border px-2.5 py-1.5 text-swiss-muted transition-colors hover:border-swiss-ink hover:text-swiss-ink"
+										class="inline-flex flex-1 items-center justify-center gap-1.5 border border-swiss-border px-2.5 py-2 text-[11px] font-medium whitespace-nowrap text-swiss-muted transition-colors hover:border-swiss-ink hover:text-swiss-ink"
 										aria-label={`Buka source code ${project.title}`}
-										title="Source code"
 									>
-										<Icon icon="simple-icons:github" class="h-4 w-4" />
+										<Icon icon="simple-icons:github" class="h-3 w-3" />
+										<span>{t.github}</span>
 									</a>
 								{/if}
 							</div>

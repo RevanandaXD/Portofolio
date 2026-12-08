@@ -83,6 +83,7 @@ export const translations = {
 			countSuffix: 'proyek pilihan',
 			viewDetails: 'Lihat detail',
 			visitWebsite: 'Kunjungi Website',
+			demoWebsite: 'Demo Website',
 			github: 'GitHub',
 			listTitle: 'Proyek Pilihan',
 			listDescription:
@@ -192,6 +193,7 @@ export const translations = {
 			countSuffix: 'selected projects',
 			viewDetails: 'View details',
 			visitWebsite: 'Visit Website',
+			demoWebsite: 'Live Demo',
 			github: 'GitHub',
 			listTitle: 'Selected projects',
 			listDescription:
