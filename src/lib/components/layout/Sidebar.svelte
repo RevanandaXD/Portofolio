@@ -4,6 +4,7 @@
 	import Icon from '@iconify/svelte';
 	import { aboutMe } from '#lib/data/config.ts';
 	import { i18n, translations } from '#lib/i18n.svelte.ts';
+	import { theme } from '#lib/theme.svelte.ts';
 
 	type SectionId = 'home' | 'about' | 'work' | 'tech' | 'activity' | 'certificates' | 'contact';
 
@@ -45,6 +46,8 @@
 	const navItemClass =
 		'relative before:absolute before:top-1/2 before:left-[3.5px] before:h-[calc(100%_+_var(--gap))] before:w-px before:bg-swiss-border last:before:hidden';
 
+	let mobileMenuOpen = $state(false);
+
 	function isSectionId(value: string): value is SectionId {
 		return sectionIds.includes(value as SectionId);
 	}
@@ -60,7 +63,6 @@
 	}
 
 	let activeSection = $state<SectionId>(sectionFromHash(page.url.hash) ?? 'home');
-	let mobileMenuOpen = $state(false);
 
 	const activeId = $derived(
 		page.url.pathname.startsWith('/project') || page.url.pathname.startsWith('/work')
@@ -120,8 +122,37 @@
 				: 'border-swiss-border bg-swiss-bg group-hover:border-swiss-muted'}"
 			aria-hidden="true"
 		></span>
-		<span>{item.label}</span>
+		<span class="flex-1 transition-transform duration-200 group-hover:translate-x-0.5">
+			{item.label}
+		</span>
+		<span
+			class="flex h-px w-4 shrink-0 items-center justify-end overflow-hidden"
+			aria-hidden="true"
+		>
+			<span
+				class="h-px bg-swiss-accent transition-all duration-300 group-hover:w-full {isActive
+					? 'w-full'
+					: 'w-0'}"
+			></span>
+		</span>
 	</a>
+{/snippet}
+
+{#snippet themeToggle()}
+	<button
+		type="button"
+		onclick={() => theme.toggle()}
+		aria-label="Toggle theme"
+		title="Toggle theme"
+		class="inline-flex items-center justify-center border border-swiss-border p-1.5 text-swiss-muted transition-colors hover:border-swiss-ink hover:text-swiss-ink"
+	>
+		<span class="theme-icon-sun" aria-hidden="true">
+			<Icon icon="lucide:sun" width="14" height="14" />
+		</span>
+		<span class="theme-icon-moon" aria-hidden="true">
+			<Icon icon="lucide:moon" width="14" height="14" />
+		</span>
+	</button>
 {/snippet}
 
 <!-- Mobile Header + Navigation -->
@@ -131,9 +162,10 @@
 	>
 		<a
 			href="/#home"
-			class="min-w-0 truncate pr-3 text-sm font-semibold tracking-tight text-swiss-ink"
+			class="flex min-w-0 items-center gap-2 truncate pr-3 text-sm font-semibold tracking-tight text-swiss-ink"
 		>
-			{aboutMe.name}
+			<span class="h-1.5 w-1.5 shrink-0 bg-swiss-accent" aria-hidden="true"></span>
+			<span class="truncate">{aboutMe.name}</span>
 		</a>
 
 		<div class="flex shrink-0 items-center gap-2">
@@ -147,6 +179,8 @@
 				<span class="mx-1 text-swiss-border">/</span>
 				<span class={i18n.lang === 'en' ? 'text-swiss-accent' : ''}>EN</span>
 			</button>
+
+			{@render themeToggle()}
 
 			{#if aboutMe.resumeUrl}
 				<a
@@ -185,7 +219,9 @@
 				{/each}
 			</ul>
 
-			<div class="mt-6 flex items-center gap-4 border-t border-swiss-border pt-4">
+			<div
+				class="relative mt-6 flex items-center gap-4 border-t border-swiss-border pt-4 before:absolute before:-top-px before:left-0 before:h-px before:w-8 before:bg-swiss-accent"
+			>
 				{#each socialLinks as link (link.label)}
 					<a
 						href={link.href}
@@ -204,15 +240,45 @@
 
 <!-- Desktop Sidebar -->
 <aside
-	class="hidden border-r border-swiss-border bg-swiss-bg lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:justify-between lg:px-8 lg:py-12"
+	class="relative hidden overflow-hidden border-r border-swiss-border bg-swiss-bg lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:justify-between lg:overflow-y-auto lg:px-8 lg:py-10"
 >
-	<div>
-		<a href="/#home" class="block">
-			<h2 class="text-lg font-semibold tracking-tight text-swiss-ink">{aboutMe.name}</h2>
+	<!-- Decorative grid, fading out from the top-right corner -->
+	<div
+		aria-hidden="true"
+		class="pointer-events-none absolute top-0 right-0 h-48 w-48 bg-[linear-gradient(to_right,var(--color-swiss-ink)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-swiss-ink)_1px,transparent_1px)] [mask-image:radial-gradient(circle_at_top_right,black,transparent_70%)] bg-size-[16px_16px] opacity-[0.06]"
+	></div>
+
+	<!-- Decorative accent line along the left edge -->
+	<div
+		aria-hidden="true"
+		class="pointer-events-none absolute top-0 left-0 h-40 w-px bg-linear-to-b from-swiss-accent/70 to-transparent"
+	></div>
+
+	<div class="relative">
+		<!-- Accent mark -->
+		<div class="flex items-center gap-2" aria-hidden="true">
+			<span class="h-2 w-2 bg-swiss-accent"></span>
+			<span class="h-px w-10 bg-swiss-border"></span>
+		</div>
+
+		<!-- Identity -->
+		<a href="/#home" class="group mt-5 block">
+			<h2
+				class="text-lg leading-snug font-semibold tracking-tight text-swiss-ink transition-colors group-hover:text-swiss-accent"
+			>
+				{aboutMe.name}
+			</h2>
 			<p class="mt-1 text-sm text-swiss-muted">{aboutMe.passion}</p>
 		</a>
 
-		<nav aria-label="Primary Navigation" class="mt-14">
+		<!-- Ruler-style divider -->
+		<div
+			aria-hidden="true"
+			class="mt-5 h-1.5 w-full bg-[repeating-linear-gradient(to_right,var(--color-swiss-border)_0_1px,transparent_1px_6px)]"
+		></div>
+
+		<!-- Navigation -->
+		<nav aria-label="Primary Navigation" class="mt-8">
 			<ul class="flex flex-col gap-(--gap) [--gap:0.75rem]">
 				{#each navItems as item (item.id)}
 					<li class={navItemClass}>{@render navLink(item, 'text-sm')}</li>
@@ -221,7 +287,21 @@
 		</nav>
 	</div>
 
-	<div class="space-y-4">
+	<div class="relative mt-10 space-y-4">
+		<!-- Status row with accent segment on the rule -->
+		<div
+			class="relative flex items-center gap-2 border-t border-swiss-border pt-4 before:absolute before:-top-px before:left-0 before:h-px before:w-10 before:bg-swiss-accent"
+		>
+			<span class="relative flex h-1.5 w-1.5" aria-hidden="true">
+				<span
+					class="absolute inline-flex h-full w-full animate-ping rounded-full bg-swiss-accent opacity-60 motion-reduce:animate-none"
+				></span>
+				<span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-swiss-accent"></span>
+			</span>
+			<p class="text-xs text-swiss-muted">{aboutMe.city}, {aboutMe.country}</p>
+		</div>
+
+		<!-- Controls -->
 		<div class="flex flex-wrap items-center gap-2">
 			<button
 				type="button"
@@ -233,6 +313,9 @@
 				<span class="mx-1.5 text-swiss-border">/</span>
 				<span class={i18n.lang === 'en' ? 'text-swiss-accent' : ''}>EN</span>
 			</button>
+
+			{@render themeToggle()}
+
 			{#if aboutMe.resumeUrl}
 				<a
 					href={aboutMe.resumeUrl}
@@ -244,7 +327,8 @@
 				</a>
 			{/if}
 		</div>
-		<p class="text-xs text-swiss-muted">{aboutMe.city}, {aboutMe.country}</p>
+
+		<!-- Socials -->
 		<div class="flex flex-wrap gap-4">
 			{#each socialLinks as link (link.label)}
 				<a

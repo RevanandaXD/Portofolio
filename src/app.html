@@ -4,6 +4,20 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="text-scale" content="scale" />
+		<script>
+			(() => {
+				try {
+					const saved = localStorage.getItem('portfolio-theme');
+					const theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+					const root = document.documentElement;
+					root.classList.remove('light', 'dark');
+					root.classList.add(theme);
+					root.style.colorScheme = theme;
+				} catch {
+					document.documentElement.classList.add('dark');
+				}
+			})();
+		</script>
 		<link rel="preconnect" href="https://fonts.googleapis.com" />
 		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 		<link
@@ -14,7 +28,7 @@
 	</head>
 	<body
 		data-sveltekit-preload-data="hover"
-		class="bg-[#0A0A0A] text-[#F5F5F4] antialiased selection:bg-[#FF3B00] selection:text-[#0A0A0A]"
+		class="antialiased selection:bg-[#FF3B00] selection:text-[#0A0A0A]"
 	>
 		<div style="display: contents">%sveltekit.body%</div>
 	</body>
