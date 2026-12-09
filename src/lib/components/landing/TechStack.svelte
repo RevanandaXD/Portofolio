@@ -42,7 +42,7 @@
 	const techItems = $derived([...new Set(Object.values(aboutMe.techStack).flat())]);
 </script>
 
-<section id="tech" class="scroll-mt-20 lg:scroll-mt-12">
+<section id="tech" class="scroll-mt-20 pb-24 lg:scroll-mt-12 lg:pb-32">
 	<div class="mt-20 border-t border-swiss-border pt-16">
 		<div class="mb-8 flex flex-col justify-between gap-2 sm:flex-row sm:items-baseline">
 			<div>
@@ -58,11 +58,11 @@
 			{#each techItems as item (item)}
 				{@const meta = getMeta(item)}
 				<li
-					class="group flex w-18 flex-col items-center gap-1.5"
+					class="group flex h-17 w-18 flex-col items-center gap-1.5 border border-swiss-border bg-swiss-surface/40 px-2 py-2 transition-colors hover:border-swiss-accent/60"
 					style={`--brand-color: ${meta.color};`}
 				>
 					<span
-						class="flex text-swiss-muted transition duration-200 group-hover:-translate-y-0.5 group-hover:scale-110 group-hover:text-[var(--brand-color)]"
+						class="flex text-swiss-muted transition duration-200 group-hover:-translate-y-0.5 group-hover:scale-110 group-hover:text-(--brand-color)"
 					>
 						<Icon icon={meta.icon} width="26" height="26" />
 					</span>

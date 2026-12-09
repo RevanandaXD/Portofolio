@@ -7,10 +7,11 @@
 	import Ascii from '#lib/components/Ascii.svelte';
 	import Sidebar from '#lib/components/layout/Sidebar.svelte';
 	import DevelopmentNotice from '#lib/components/DevelopmentNotice.svelte';
+	import { inject } from '@vercel/analytics';
 	import type { LayoutProps } from './$types';
 
 	const site = 'https://revan.my.id';
-	const title = 'Revananda Islami Pasha — Full-Stack Developer & DevOps';
+	const title = 'Revananda Islami Pasha — Full-Stack Developer';
 	const description =
 		'Full-stack developer in Semarang, Indonesia building production-ready web apps and self-hosting them with Docker and Linux. See PresentMate, KanaOS, and JSONLive.';
 	const image = `${site}/og-image.png`;
@@ -33,6 +34,8 @@
 	};
 
 	let { children }: LayoutProps = $props();
+
+	inject();
 </script>
 
 <svelte:head>

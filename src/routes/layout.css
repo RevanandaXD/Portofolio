@@ -4,6 +4,7 @@
 @theme {
 	--font-sans: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
 	--font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+	--font-pixel: 'Press Start 2P', ui-monospace, monospace;
 
 	--color-swiss-bg: #0a0a0a;
 	--color-swiss-surface: #121212;

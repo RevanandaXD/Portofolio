@@ -28,7 +28,7 @@
 			{t.listDescription}
 		</p>
 
-		<div class="mt-12 grid gap-6 sm:grid-cols-2">
+		<div class="mt-12 grid gap-6 sm:grid-cols-3">
 			{#each localizedProjects as project (project.slug)}
 				<article
 					class="group relative flex flex-col overflow-hidden border border-swiss-border bg-swiss-surface/50 transition-colors hover:border-swiss-ink/40 hover:bg-swiss-surface"

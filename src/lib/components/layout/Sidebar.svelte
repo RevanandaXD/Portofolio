@@ -327,20 +327,5 @@
 				</a>
 			{/if}
 		</div>
-
-		<!-- Socials -->
-		<div class="flex flex-wrap gap-4">
-			{#each socialLinks as link (link.label)}
-				<a
-					href={link.href}
-					target="_blank"
-					rel="noreferrer"
-					aria-label={link.label}
-					class="text-swiss-muted transition-colors hover:text-swiss-ink"
-				>
-					<Icon icon={link.icon} width="18" height="18" />
-				</a>
-			{/each}
-		</div>
 	</div>
 </aside>
