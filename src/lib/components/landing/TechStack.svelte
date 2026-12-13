@@ -40,7 +40,33 @@
 	const getMeta = (name: string): TechMeta => techIcons[name] ?? fallback;
 
 	const techItems = $derived([...new Set(Object.values(aboutMe.techStack).flat())]);
+
+	// bagi jadi 2 baris
+	const half = $derived(Math.ceil(techItems.length / 2));
+	const rows = $derived([
+		{ items: techItems.slice(0, half), reverse: false },
+		{ items: techItems.slice(half), reverse: true }
+	]);
 </script>
+
+{#snippet card(item: string)}
+	{@const meta = getMeta(item)}
+	<li
+		class="group flex h-17 w-20 shrink-0 flex-col items-center gap-1.5 border border-swiss-border bg-swiss-surface/40 px-2 py-2 transition-colors hover:border-swiss-accent/60"
+		style={`--brand-color: ${meta.color};`}
+	>
+		<span
+			class="flex text-swiss-muted transition duration-200 group-hover:-translate-y-0.5 group-hover:scale-110 group-hover:text-(--brand-color)"
+		>
+			<Icon icon={meta.icon} width="26" height="26" />
+		</span>
+		<span
+			class="text-center text-[10px] leading-tight text-swiss-muted opacity-60 transition group-hover:text-swiss-ink group-hover:opacity-100"
+		>
+			{item}
+		</span>
+	</li>
+{/snippet}
 
 <section id="tech" class="scroll-mt-20 pb-24 lg:scroll-mt-12 lg:pb-32">
 	<div class="mt-20 border-t border-swiss-border pt-16">
@@ -54,25 +80,20 @@
 			<span class="text-xs text-swiss-muted">{t.subtitle}</span>
 		</div>
 
-		<ul class="flex flex-wrap items-start gap-x-5 gap-y-5">
-			{#each techItems as item (item)}
-				{@const meta = getMeta(item)}
-				<li
-					class="group flex h-17 w-18 flex-col items-center gap-1.5 border border-swiss-border bg-swiss-surface/40 px-2 py-2 transition-colors hover:border-swiss-accent/60"
-					style={`--brand-color: ${meta.color};`}
-				>
-					<span
-						class="flex text-swiss-muted transition duration-200 group-hover:-translate-y-0.5 group-hover:scale-110 group-hover:text-(--brand-color)"
-					>
-						<Icon icon={meta.icon} width="26" height="26" />
-					</span>
-					<span
-						class="text-center text-[10px] leading-tight text-swiss-muted opacity-60 transition group-hover:text-swiss-ink group-hover:opacity-100"
-					>
-						{item}
-					</span>
-				</li>
+		<div class="marquee-mask flex flex-col gap-4 overflow-hidden">
+			{#each rows as row, r (r)}
+				<div class="marquee" class:reverse={row.reverse}>
+					<div class="marquee-track">
+						{#each [0, 1] as copy (copy)}
+							<ul class="marquee-group" aria-hidden={copy === 1 ? 'true' : undefined}>
+								{#each row.items as item (item)}
+									{@render card(item)}
+								{/each}
+							</ul>
+						{/each}
+					</div>
+				</div>
 			{/each}
-		</ul>
+		</div>
 	</div>
 </section>

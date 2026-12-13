@@ -156,7 +156,7 @@
 {/snippet}
 
 <!-- Mobile Header + Navigation -->
-<div class="sticky top-0 z-[60] lg:hidden">
+<div class="sticky top-0 z-60 lg:hidden">
 	<header
 		class="flex items-center justify-between border-b border-swiss-border bg-swiss-bg px-6 py-4"
 	>
@@ -169,17 +169,6 @@
 		</a>
 
 		<div class="flex shrink-0 items-center gap-2">
-			<button
-				type="button"
-				onclick={() => i18n.toggle()}
-				aria-label="Toggle language"
-				class="border border-swiss-border px-2 py-1 text-[11px] font-medium tracking-wider text-swiss-muted uppercase transition-colors hover:border-swiss-ink hover:text-swiss-ink"
-			>
-				<span class={i18n.lang === 'id' ? 'text-swiss-accent' : ''}>ID</span>
-				<span class="mx-1 text-swiss-border">/</span>
-				<span class={i18n.lang === 'en' ? 'text-swiss-accent' : ''}>EN</span>
-			</button>
-
 			{@render themeToggle()}
 
 			{#if aboutMe.resumeUrl}
@@ -220,19 +209,33 @@
 			</ul>
 
 			<div
-				class="relative mt-6 flex items-center gap-4 border-t border-swiss-border pt-4 before:absolute before:-top-px before:left-0 before:h-px before:w-8 before:bg-swiss-accent"
+				class="relative mt-6 flex justify-between items-center border-t border-swiss-border pt-4 before:absolute before:-top-px before:left-0 before:h-px before:w-8 before:bg-swiss-accent"
 			>
-				{#each socialLinks as link (link.label)}
-					<a
-						href={link.href}
-						target="_blank"
-						rel="noreferrer"
-						aria-label={link.label}
-						class="text-swiss-muted transition-colors hover:text-swiss-ink"
-					>
-						<Icon icon={link.icon} width="18" height="18" />
-					</a>
-				{/each}
+				<ul class="flex items-center gap-4">
+					{#each socialLinks as link (link.label)}
+						<li>
+							<a
+								href={link.href}
+								target="_blank"
+								rel="noreferrer"
+								aria-label={link.label}
+								class="text-swiss-muted transition-colors hover:text-swiss-ink"
+							>
+								<Icon icon={link.icon} width="18" height="18" />
+							</a>
+						</li>
+					{/each}
+				</ul>
+				<button
+					type="button"
+					onclick={() => i18n.toggle()}
+					aria-label="Toggle language"
+					class="border border-swiss-border px-2 py-1 text-[11px] font-medium tracking-wider text-swiss-muted uppercase transition-colors hover:border-swiss-ink hover:text-swiss-ink"
+				>
+					<span class={i18n.lang === 'id' ? 'text-swiss-accent' : ''}>ID</span>
+					<span class="mx-1 text-swiss-border">/</span>
+					<span class={i18n.lang === 'en' ? 'text-swiss-accent' : ''}>EN</span>
+				</button>
 			</div>
 		</nav>
 	{/if}
