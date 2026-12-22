@@ -42,6 +42,8 @@
 		{ label: 'WakaTime', icon: 'simple-icons:wakatime', href: aboutMe.mediaSocial.wakatime }
 	].filter((link) => Boolean(link.href));
 
+	let { open = $bindable(true) }: { open?: boolean } = $props();
+
 	let mobileMenuOpen = $state(false);
 	let hoveredId = $state<string | null>(null);
 
@@ -284,6 +286,7 @@
 </div>
 
 <!-- Desktop Sidebar -->
+{#if open}
 <aside
 	class="group/sidebar relative hidden overflow-hidden border-r border-swiss-border bg-swiss-bg lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:justify-between lg:overflow-y-auto lg:px-8 lg:py-10 xl:px-10"
 >
@@ -300,16 +303,27 @@
 
 	<div class="relative">
 		<!-- Identity -->
-		<a href="/#home" class="group block">
-			<p class="text-[15px] font-medium tracking-tight text-swiss-ink transition-colors duration-300 group-hover:text-swiss-accent">
-				{aboutMe.name}
-			</p>
-			<div class="mt-2 flex items-center gap-3">
-				<p class="text-[13px] leading-relaxed text-swiss-muted transition-colors duration-300">
-					{aboutMe.passion}
+		<div class="flex items-start justify-between gap-4">
+			<a href="/#home" class="group block min-w-0">
+				<p class="text-[15px] font-medium tracking-tight text-swiss-ink transition-colors duration-300 group-hover:text-swiss-accent">
+					{aboutMe.name}
 				</p>
-			</div>
-		</a>
+				<div class="mt-2 flex items-center gap-3">
+					<p class="text-[13px] leading-relaxed text-swiss-muted transition-colors duration-300">
+						{aboutMe.passion}
+					</p>
+				</div>
+			</a>
+			<button
+				type="button"
+				onclick={() => (open = false)}
+				aria-label="Hide sidebar"
+				title="Hide sidebar"
+				class="mt-0.5 inline-flex shrink-0 items-center justify-center text-swiss-muted/70 transition-colors duration-300 hover:text-swiss-ink"
+			>
+				<Icon icon="lucide:panel-left-close" width="16" height="16" />
+			</button>
+		</div>
 
 		<!-- Navigation -->
 		<nav aria-label="Primary Navigation" class="mt-16">
@@ -383,6 +397,7 @@
 		</div>
 	</div>
 </aside>
+{/if}
 
 <style>
 	.scene-number {

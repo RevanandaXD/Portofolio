@@ -1,16 +1,18 @@
-<script lang="ts">
+﻿<script lang="ts">
 	import './layout.css';
 
 	import { page } from '$app/state';
 	import favicon from '#lib/assets/favicon.ico';
+	import Icon from '@iconify/svelte';
 
 	import Sidebar from '#lib/components/layout/Sidebar.svelte';
 	import DevelopmentNotice from '#lib/components/DevelopmentNotice.svelte';
 	import { inject } from '@vercel/analytics';
 	import type { LayoutProps } from './$types';
+	import Navbar from '#lib/components/layout/Navbar.svelte';
 
 	const site = 'https://revan.my.id';
-	const title = 'Revananda Islami Pasha — Full-Stack Developer';
+	const title = 'Revananda Islami Pasha â€” Full-Stack Developer';
 	const description =
 		'Full-stack developer in Semarang, Indonesia building production-ready web apps and self-hosting them with Docker and Linux. See PresentMate, KanaOS, and JSONLive.';
 	const image = `${site}/og-image.png`;
@@ -33,6 +35,7 @@
 	};
 
 	let { children }: LayoutProps = $props();
+	let sidebarOpen = $state(true);
 
 	inject();
 </script>
@@ -62,15 +65,28 @@
 </svelte:head>
 
 <div
-	class="min-h-screen bg-swiss-bg text-swiss-ink {isErrorPage
-		? ''
-		: 'lg:grid lg:grid-cols-[280px_1fr]'}"
+	// class="min-h-screen bg-swiss-bg text-swiss-ink {isErrorPage
+	// 	? ''
+	// 	: sidebarOpen
+	// 		? 'lg:grid lg:grid-cols-[280px_1fr]'
+	// 		: 'lg:grid lg:grid-cols-[1fr]'}"
 >
 	<DevelopmentNotice />
-	{#if !isErrorPage}
-		<Sidebar />
-	{/if}
-	<div class="relative min-w-0 z-50">
+	<Navbar />
+	{@render children()}
+	<!-- <div class="relative z-50 min-w-0">
+		{#if !isErrorPage && !sidebarOpen}
+			<button
+				type="button"
+				onclick={() => (sidebarOpen = true)}
+				aria-label="Show sidebar"
+				title="Show sidebar"
+				class="fixed top-5 left-5 z-[60] hidden h-9 w-9 items-center justify-center border border-swiss-border bg-swiss-bg/90 text-swiss-muted backdrop-blur-sm transition-colors hover:text-swiss-ink lg:inline-flex"
+			>
+				<Icon icon="lucide:panel-left-open" width="16" height="16" />
+			</button>
+		{/if}
 		{@render children()}
-	</div>
+	</div> -->
 </div>
+

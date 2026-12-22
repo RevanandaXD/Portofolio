@@ -19,7 +19,7 @@
 	}
 </script>
 
-<footer class="relative mt-24 overflow-hidden border-t border-swiss-border pt-10 pb-8 sm:pt-14">
+<footer class="relative mt-24 overflow-hidden border-t border-swiss-border pt-10 sm:pt-14">
 	<div class="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
 		<!-- Identity / Contact -->
 		<div class="max-w-md">
@@ -80,15 +80,12 @@
 		</div>
 	</div>
 
-	<!-- Bottom meta -->
 	<div
 		class="mt-10 flex flex-col gap-3 border-t border-swiss-border pt-5 text-[11px] tracking-[0.04em] text-swiss-muted sm:flex-row sm:items-center sm:justify-between"
 	>
 		<p>&copy; {year} {aboutMe.name}</p>
-		<p class="font-mono tracking-[0.12em] uppercase">{t.footer.builtWithCare}</p>
 	</div>
 
-	<!-- Large wordmark -->
 	<div
 		aria-hidden="true"
 		class="pointer-events-none mt-10 select-none sm:mt-14"
