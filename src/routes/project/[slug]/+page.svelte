@@ -15,7 +15,7 @@
 	<meta name="description" content={data.project.summary} />
 </svelte:head>
 
-<article class="relative z-50 mx-auto max-w-4xl px-6 py-14 lg:px-14 lg:py-20">
+<article class="relative z-50 mx-auto max-w-7xl px-6 py-14 lg:px-14 lg:py-20">
 	<div class="mb-12">
 		<a
 			href="/project"

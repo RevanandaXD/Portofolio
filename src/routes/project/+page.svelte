@@ -16,7 +16,7 @@
 	/>
 </svelte:head>
 
-<main class="relative z-50 mx-auto max-w-5xl px-6 py-16 lg:py-28">
+<main class="relative z-50 mx-auto max-w-7xl px-6 py-16 lg:py-28">
 	<section>
 		<p class="text-xs font-medium tracking-[0.18em] text-swiss-accent uppercase">{t.eyebrow}</p>
 		<h1

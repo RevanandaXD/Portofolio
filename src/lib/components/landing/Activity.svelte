@@ -1,23 +1,64 @@
-<script lang="ts">
+﻿<script lang="ts">
 	import ContributionGraph from '#lib/components/chart/ContributionGraph.svelte';
 	import type { Contributions } from '#lib/data/github.ts';
 	import { aboutMe } from '#lib/data/config.ts';
 	import { i18n, translations } from '#lib/i18n.svelte.ts';
+	import Icon from '@iconify/svelte';
 
-	let { contrib }: { contrib: Contributions | null } = $props();
+	let contrib = $state<Contributions | null>(null);
+	let loaded = $state(false);
 
 	const t = $derived(translations[i18n.lang].activity);
 
 	const stats = $derived(
 		contrib
 			? [
-					{ label: t.totalContributions, value: contrib.contributionCalendar.totalContributions },
-					{ label: t.commits, value: contrib.totalCommitContributions },
-					{ label: t.pullRequests, value: contrib.totalPullRequestContributions },
-					{ label: t.reviews, value: contrib.totalPullRequestReviewContributions }
+					{
+						icon: 'pajamas:first-contribution',
+						label: t.totalContributions,
+						value: contrib.contributionCalendar.totalContributions
+					},
+					{
+						icon: 'pajamas:commit',
+						label: t.commits,
+						value: contrib.totalCommitContributions
+					},
+					{
+						icon: 'pajamas:merge-request',
+						label: t.pullRequests,
+						value: contrib.totalPullRequestContributions
+					},
+					{
+						icon: 'pajamas:review-list',
+						label: t.reviews,
+						value: contrib.totalPullRequestReviewContributions
+					}
 				]
 			: []
 	);
+
+	$effect(() => {
+		const controller = new AbortController();
+		const timer = setTimeout(() => controller.abort(), 10000);
+
+		fetch('/api/contributions', { signal: controller.signal })
+			.then((res) => (res.ok ? res.json() : null))
+			.then((data) => {
+				contrib = data;
+			})
+			.catch(() => {
+				/* fallback to unavailable */
+			})
+			.finally(() => {
+				clearTimeout(timer);
+				loaded = true;
+			});
+
+		return () => {
+			clearTimeout(timer);
+			controller.abort();
+		};
+	});
 </script>
 
 <section id="activity" class="scroll-mt-20 border-t border-swiss-border py-20 lg:scroll-mt-12">
@@ -44,17 +85,26 @@
 			total={contrib.contributionCalendar.totalContributions}
 		/>
 
-		<div class="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-4">
+		<div class="mt-6 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
 			{#each stats as stat (stat.label)}
-				<div class="border border-swiss-border bg-swiss-surface/40 p-4">
-					<p class="text-xs tracking-wider text-swiss-muted uppercase">{stat.label}</p>
-					<p class="mt-2 text-xl font-semibold text-swiss-ink">{stat.value}</p>
+				<div class="flex items-center gap-3 border border-swiss-border bg-swiss-surface/40 p-3.5 sm:gap-4 sm:p-4">
+					<div class="flex h-9 w-9 shrink-0 items-center justify-center border border-swiss-border bg-swiss-bg text-swiss-muted sm:h-10 sm:w-10">
+						<Icon icon={stat.icon} class="h-4 w-4" />
+					</div>
+					<div class="min-w-0">
+						<p class="text-[10px] tracking-[0.12em] text-swiss-muted uppercase sm:text-[11px]">{stat.label}</p>
+						<p class="mt-1 text-lg font-semibold tracking-tight text-swiss-ink sm:text-xl">{stat.value}</p>
+					</div>
 				</div>
 			{/each}
 		</div>
-	{:else}
+	{:else if loaded}
 		<div class="border border-swiss-border bg-swiss-surface/40 p-6 text-sm text-swiss-muted">
 			{t.unavailable}
+		</div>
+	{:else}
+		<div class="border border-swiss-border bg-swiss-surface/40 p-6 text-sm text-swiss-muted">
+			{i18n.lang === 'id' ? 'Memuat data kontribusi...' : 'Loading contributions...'}
 		</div>
 	{/if}
 </section>
