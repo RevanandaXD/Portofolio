@@ -1,4 +1,4 @@
-<script>
+﻿<script lang="ts">
   import { onDestroy } from 'svelte';
   import { T, useTask, useThrelte } from '@threlte/core';
   import { RigidBody, Collider, useRapier } from '@threlte/rapier';
@@ -6,17 +6,23 @@
   import * as THREE from 'three';
   import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 
-  let { name, role, color, site, photo }  = $props();
+  let { name, role, color, site, photo }: {
+    name: string;
+    role: string;
+    color: string;
+    site: string;
+    photo?: string;
+  } = $props();
 
   interactivity();
   const { camera, renderer } = useThrelte();
   const { world, rapier } = useRapier();
 
-  let fixed = $state.raw();
-  let j1 = $state.raw();
-  let j2 = $state.raw();
-  let j3 = $state.raw();
-  let card = $state.raw();
+  let fixed = $state.raw<any>();
+  let j1 = $state.raw<any>();
+  let j2 = $state.raw<any>();
+  let j3 = $state.raw<any>();
+  let card = $state.raw<any>();
 
   // Sambungkan: titik gantung -> 3 ruas tali -> kartu
   let joined = false;
@@ -24,7 +30,7 @@
     if (joined || !(fixed && j1 && j2 && j3 && card)) return;
     joined = true;
     const zero = { x: 0, y: 0, z: 0 };
-    const link = (data, a, b) => world.createImpulseJoint(data, a, b, true);
+    const link = (data: any, a: any, b: any) => world.createImpulseJoint(data, a, b, true);
     link(rapier.JointData.rope(1, zero, zero), fixed, j1);
     link(rapier.JointData.rope(1, zero, zero), j1, j2);
     link(rapier.JointData.rope(1, zero, zero), j2, j3);
@@ -43,14 +49,14 @@
   const offset = new THREE.Vector3();
   let dragging = false;
 
-  function project(e) {
+  function project(e: PointerEvent) {
     const r = renderer.domElement.getBoundingClientRect();
     pointer.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
     ray.setFromCamera(pointer, camera.current);
     return ray.ray.intersectPlane(plane, hit);
   }
 
-  function grab(e) {
+  function grab(e: any) {
     e.stopPropagation();
     if (!card || !project(e.nativeEvent)) return;
     const p = card.translation();
@@ -61,11 +67,11 @@
   }
 
   // Batasi posisi tarik: tidak melebihi panjang tali dan tidak keluar layar
-  function limit(x, y) {
+  function limit(x: number, y: number): [number, number] {
     // posisi titik gantung relatif terhadap pusat kartu, mengikuti rotasinya
     const a = new THREE.Vector3(0, 1.45, 0).applyQuaternion(new THREE.Quaternion().copy(card.rotation()));
     const d = new THREE.Vector2(x + a.x, y + a.y - 4.3).clampLength(0, 2.95);
-    const cam = camera.current;
+    const cam = camera.current as THREE.PerspectiveCamera;
     const halfH = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)) * cam.position.z;
     const halfW = Math.max(halfH * cam.aspect - 0.8, 0);
     return {
@@ -75,7 +81,7 @@
     };
   }
 
-  function move(e) {
+  function move(e: PointerEvent) {
     if (!dragging || !project(e)) return;
     card.setNextKinematicTranslation(limit(hit.x - offset.x, hit.y - offset.y));
     for (const b of [j1, j2, j3]) b.wakeUp();
@@ -172,32 +178,42 @@
   const PAPER = '#f5f5f4';
   const font = (px, weight = 400) => `${weight} ${px}px Inter, Arial, sans-serif`;
 
-  function canvas(w, h) {
+  function canvas(w: number, h: number): [CanvasRenderingContext2D, THREE.CanvasTexture] {
     const c = document.createElement('canvas');
     c.width = w * 2;
     c.height = h * 2;
-    c.getContext('2d').scale(2, 2);
+    const g = c.getContext('2d')!;
+    g.scale(2, 2);
     const t = new THREE.CanvasTexture(c);
     t.colorSpace = THREE.SRGBColorSpace;
     t.anisotropy = renderer.capabilities.getMaxAnisotropy();
-    return [c.getContext('2d'), t];
+    return [g, t];
   }
 
-  function text(g, str, x, y, px, weight, fill, max) {
+  function text(
+    g: CanvasRenderingContext2D,
+    str: string,
+    x: number,
+    y: number,
+    px: number,
+    weight: number,
+    fill: string,
+    max?: number
+  ) {
     g.font = font(px, weight);
     g.fillStyle = fill;
     g.fillText(str, x, y, max);
   }
 
   // Kartu dengan sudut membulat dan lubang gantung
-  function base(g, fill) {
+  function base(g: CanvasRenderingContext2D, fill: string) {
     g.beginPath();
     g.roundRect(0, 0, 1024, 1440, 64);
     g.clip();
     g.fillStyle = fill;
     g.fillRect(0, 0, 1024, 1440);
   }
-  function slot(g) {
+  function slot(g: CanvasRenderingContext2D) {
     g.fillStyle = '#44403c';
     g.beginPath();
     g.roundRect(412, 44, 200, 44, 22);
@@ -205,7 +221,7 @@
   }
 
   const [fg, front] = canvas(1024, 1440);
-  function drawFront(img) {
+  function drawFront(img?: HTMLImageElement) {
     const g = fg;
     g.save();
     base(g, INK);
@@ -243,8 +259,11 @@
   drawFront();
   if (photo) {
     const img = new Image();
-    img.crossOrigin = 'anonymous';
+    if (/^https?:\/\//.test(photo) && !photo.includes(window.location.host)) {
+      img.crossOrigin = 'anonymous';
+    }
     img.onload = () => drawFront(img);
+    img.onerror = () => drawFront();
     img.src = photo;
   }
 
@@ -357,3 +376,4 @@
 <T.Mesh geometry={strap} frustumCulled={false}>
   <T.MeshBasicMaterial map={strapMap} side={THREE.DoubleSide} toneMapped={false} />
 </T.Mesh>
+

@@ -33,7 +33,7 @@
 </script>
 
 <section id="home" class="scroll-mt-20 pb-24 lg:scroll-mt-12 lg:pb-32">
-	<div class="flex flex-row flex-reverse justify-between gap-14 lg:gap-12 lg:w-xl">
+	<div class="flex flex-row flex-reverse justify-between gap-14 lg:gap-12 lg:w-2xl">
 		<!-- Copy -->
 		<div class="lg:col-span-7">
 			<div class="flex items-center gap-3">
@@ -72,9 +72,9 @@
 		</div>
 
 		<!-- Portrait -->
-		<div class="absolute -right-85 top-10 z-10 hidden h-105 w-full lg:block lg:h-155">
+		<div class="absolute -right-95 top-10 z-10 hidden h-105 w-full lg:block lg:h-155">
 			{#if browser}
-				<Canvas dpr={1}>
+				<Canvas dpr={Math.min(window.devicePixelRatio, 1.5)}>
 					<World gravity={[0, -40, 0]} framerate={60}>
 						<Lanyard
 							name={aboutMe.name}

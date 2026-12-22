@@ -3,22 +3,19 @@
 
 	import { page } from '$app/state';
 	import favicon from '#lib/assets/favicon.ico';
-	import Icon from '@iconify/svelte';
-
-	import Sidebar from '#lib/components/layout/Sidebar.svelte';
-	import DevelopmentNotice from '#lib/components/DevelopmentNotice.svelte';
 	import { inject } from '@vercel/analytics';
-	import type { LayoutProps } from './$types';
+
+	import DevelopmentNotice from '#lib/components/DevelopmentNotice.svelte';
 	import Navbar from '#lib/components/layout/Navbar.svelte';
+	import type { LayoutProps } from './$types';
 
 	const site = 'https://revan.my.id';
-	const title = 'Revananda Islami Pasha â€” Full-Stack Developer';
+	const title = 'Revananda Islami Pasha — Full-Stack Developer';
 	const description =
 		'Full-stack developer in Semarang, Indonesia building production-ready web apps and self-hosting them with Docker and Linux. See PresentMate, KanaOS, and JSONLive.';
 	const image = `${site}/og-image.png`;
 
 	const canonical = $derived(`${site}${page.url.pathname}`);
-	const isErrorPage = $derived(page.status >= 400);
 
 	const jsonLd = {
 		'@context': 'https://schema.org',
@@ -35,7 +32,6 @@
 	};
 
 	let { children }: LayoutProps = $props();
-	let sidebarOpen = $state(true);
 
 	inject();
 </script>
@@ -64,29 +60,8 @@
 	{@html `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>`}
 </svelte:head>
 
-<div
-	// class="min-h-screen bg-swiss-bg text-swiss-ink {isErrorPage
-	// 	? ''
-	// 	: sidebarOpen
-	// 		? 'lg:grid lg:grid-cols-[280px_1fr]'
-	// 		: 'lg:grid lg:grid-cols-[1fr]'}"
->
+<div class="min-h-screen bg-swiss-bg text-swiss-ink">
 	<DevelopmentNotice />
 	<Navbar />
 	{@render children()}
-	<!-- <div class="relative z-50 min-w-0">
-		{#if !isErrorPage && !sidebarOpen}
-			<button
-				type="button"
-				onclick={() => (sidebarOpen = true)}
-				aria-label="Show sidebar"
-				title="Show sidebar"
-				class="fixed top-5 left-5 z-[60] hidden h-9 w-9 items-center justify-center border border-swiss-border bg-swiss-bg/90 text-swiss-muted backdrop-blur-sm transition-colors hover:text-swiss-ink lg:inline-flex"
-			>
-				<Icon icon="lucide:panel-left-open" width="16" height="16" />
-			</button>
-		{/if}
-		{@render children()}
-	</div> -->
 </div>
-
