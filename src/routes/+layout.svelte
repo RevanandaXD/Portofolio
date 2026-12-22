@@ -4,7 +4,6 @@
 	import { page } from '$app/state';
 	import favicon from '#lib/assets/favicon.ico';
 
-	import Ascii from '#lib/components/Ascii.svelte';
 	import Sidebar from '#lib/components/layout/Sidebar.svelte';
 	import DevelopmentNotice from '#lib/components/DevelopmentNotice.svelte';
 	import { inject } from '@vercel/analytics';
@@ -67,7 +66,6 @@
 		? ''
 		: 'lg:grid lg:grid-cols-[280px_1fr]'}"
 >
-	<Ascii />
 	<DevelopmentNotice />
 	{#if !isErrorPage}
 		<Sidebar />

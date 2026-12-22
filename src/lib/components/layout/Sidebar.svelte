@@ -1,5 +1,4 @@
 <script lang="ts">
-	import pkg from '../../../../package.json';
 	import { page } from '$app/state';
 	import Icon from '@iconify/svelte';
 	import { aboutMe } from '#lib/data/config.ts';
@@ -43,10 +42,8 @@
 		{ label: 'WakaTime', icon: 'simple-icons:wakatime', href: aboutMe.mediaSocial.wakatime }
 	].filter((link) => Boolean(link.href));
 
-	const navItemClass =
-		'relative before:absolute before:top-1/2 before:left-[3.5px] before:h-[calc(100%_+_var(--gap))] before:w-px before:bg-swiss-border last:before:hidden';
-
 	let mobileMenuOpen = $state(false);
+	let hoveredId = $state<string | null>(null);
 
 	function isSectionId(value: string): value is SectionId {
 		return sectionIds.includes(value as SectionId);
@@ -69,6 +66,13 @@
 			? 'work'
 			: activeSection
 	);
+
+	const displayItem = $derived.by(() => {
+		const targetId = hoveredId ?? activeId;
+		const index = navItems.findIndex((item) => item.id === targetId);
+		const item = index >= 0 ? navItems[index] : navItems[0];
+		return { index: Math.max(index, 0), label: item?.label ?? '' };
+	});
 
 	$effect(() => {
 		if (page.url.pathname !== '/') return;
@@ -104,36 +108,61 @@
 		const section = sectionFromHref(item.href);
 		if (section) activeSection = section;
 	}
+
+	function indexLabel(index: number): string {
+		return String(index + 1).padStart(2, '0');
+	}
 </script>
 
-{#snippet navLink(item: NavItem, sizeClass: string)}
+{#snippet navLink(item: NavItem, index: number, sizeClass: string)}
 	{@const isActive = activeId === item.id}
+	{@const isHovered = hoveredId === item.id}
 	<a
 		href={item.href}
 		onclick={() => handleNavClick(item)}
+		onmouseenter={() => (hoveredId = item.id)}
+		onmouseleave={() => (hoveredId = null)}
+		onfocus={() => (hoveredId = item.id)}
+		onblur={() => (hoveredId = null)}
 		aria-current={isActive ? 'location' : undefined}
-		class="group flex items-center gap-3 py-1 font-medium transition-colors duration-200 {sizeClass} {isActive
-			? 'text-swiss-ink'
-			: 'text-swiss-muted hover:text-swiss-ink'}"
+		class="group relative flex items-center gap-4 py-1.5 {sizeClass}"
 	>
+		<!-- active/hover indicator line -->
 		<span
-			class="relative z-10 h-2 w-2 shrink-0 rounded-full border transition-colors duration-200 {isActive
-				? 'border-swiss-accent bg-swiss-accent'
-				: 'border-swiss-border bg-swiss-bg group-hover:border-swiss-muted'}"
+			class="absolute top-1/2 -left-5 h-px -translate-y-1/2 bg-swiss-accent transition-all duration-300 ease-out {isActive || isHovered
+				? 'w-3 opacity-100'
+				: 'w-0 opacity-0'}"
 			aria-hidden="true"
 		></span>
-		<span class="flex-1 transition-transform duration-200 group-hover:translate-x-0.5">
-			{item.label}
-		</span>
+
 		<span
-			class="flex h-px w-4 shrink-0 items-center justify-end overflow-hidden"
+			class="w-5 shrink-0 font-mono text-[10px] tracking-[0.08em] transition-all duration-300 {isActive
+				? 'translate-x-0 text-swiss-accent'
+				: isHovered
+					? 'translate-x-0 text-swiss-muted'
+					: 'text-swiss-muted/60'}"
 			aria-hidden="true"
 		>
-			<span
-				class="h-px bg-swiss-accent transition-all duration-300 group-hover:w-full {isActive
-					? 'w-full'
-					: 'w-0'}"
-			></span>
+			{indexLabel(index)}
+		</span>
+
+		<span
+			class="flex-1 transition-all duration-300 ease-out {isActive
+				? 'translate-x-0 text-swiss-ink'
+				: isHovered
+					? 'translate-x-1 text-swiss-ink'
+					: 'translate-x-0 text-swiss-muted'}"
+		>
+			{item.label}
+		</span>
+
+		<span
+			class="shrink-0 transition-all duration-300 ease-out {isActive || isHovered
+				? 'translate-x-0 text-swiss-accent opacity-100'
+				: '-translate-x-2 opacity-0'}"
+			aria-hidden="true"
+		>
+			<Icon icon="lucide:arrow-up-right" width="13" height="13" />
 		</span>
 	</a>
 {/snippet}
@@ -144,13 +173,13 @@
 		onclick={() => theme.toggle()}
 		aria-label="Toggle theme"
 		title="Toggle theme"
-		class="inline-flex items-center justify-center border border-swiss-border p-1.5 text-swiss-muted transition-colors hover:border-swiss-ink hover:text-swiss-ink"
+		class="inline-flex items-center justify-center p-1 text-swiss-muted transition-all duration-300 hover:-translate-y-0.5 hover:text-swiss-ink"
 	>
 		<span class="theme-icon-sun" aria-hidden="true">
-			<Icon icon="lucide:sun" width="14" height="14" />
+			<Icon icon="lucide:sun" width="15" height="15" />
 		</span>
 		<span class="theme-icon-moon" aria-hidden="true">
-			<Icon icon="lucide:moon" width="14" height="14" />
+			<Icon icon="lucide:moon" width="15" height="15" />
 		</span>
 	</button>
 {/snippet}
@@ -162,26 +191,13 @@
 	>
 		<a
 			href="/#home"
-			class="flex min-w-0 items-center gap-2 truncate pr-3 text-sm font-semibold tracking-tight text-swiss-ink"
+			class="flex min-w-0 items-center gap-2 truncate pr-3 text-sm font-medium tracking-tight text-swiss-ink transition-colors duration-300 hover:text-swiss-accent"
 		>
-			<span class="h-1.5 w-1.5 shrink-0 bg-swiss-accent" aria-hidden="true"></span>
 			<span class="truncate">{aboutMe.name}</span>
 		</a>
 
-		<div class="flex shrink-0 items-center gap-2">
+		<div class="flex shrink-0 items-center gap-3">
 			{@render themeToggle()}
-
-			{#if aboutMe.resumeUrl}
-				<a
-					href={aboutMe.resumeUrl}
-					download="CV_Revananda_Islami_Pasha.pdf"
-					aria-label="Download CV"
-					class="inline-flex items-center gap-1 border border-swiss-border px-2 py-1 text-[11px] font-medium tracking-wider text-swiss-ink uppercase transition-colors hover:border-swiss-accent hover:text-swiss-accent"
-				>
-					<Icon icon="lucide:download" width="12" height="12" />
-					<span>CV</span>
-				</a>
-			{/if}
 
 			<button
 				type="button"
@@ -189,7 +205,9 @@
 				aria-expanded={mobileMenuOpen}
 				aria-controls="mobile-navigation"
 				aria-label="Toggle menu"
-				class="text-swiss-muted transition-colors hover:text-swiss-ink"
+				class="text-swiss-muted transition-all duration-300 hover:rotate-90 hover:text-swiss-ink {mobileMenuOpen
+					? 'rotate-90 text-swiss-ink'
+					: ''}"
 			>
 				<Icon icon={mobileMenuOpen ? 'lucide:x' : 'lucide:menu'} width="20" height="20" />
 			</button>
@@ -200,41 +218,65 @@
 		<nav
 			id="mobile-navigation"
 			aria-label="Mobile Navigation"
-			class="max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-b border-swiss-border bg-swiss-bg px-6 py-6"
+			class="scene-enter max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-b border-swiss-border bg-swiss-bg px-6 py-8"
 		>
-			<ul class="flex flex-col gap-(--gap) [--gap:1rem]">
-				{#each navItems as item (item.id)}
-					<li class={navItemClass}>{@render navLink(item, 'text-base')}</li>
+			<div class="mb-8 flex items-end justify-between">
+				<p class="font-mono text-[10px] tracking-[0.18em] text-swiss-muted/70 uppercase">Navigation</p>
+				{#key displayItem.index}
+					<p class="scene-number font-mono text-4xl leading-none font-medium tracking-tight text-swiss-ink/[0.06]">
+						{indexLabel(displayItem.index)}
+					</p>
+				{/key}
+			</div>
+
+			<ul class="flex flex-col gap-3">
+				{#each navItems as item, i (item.id)}
+					<li class="scene-item" style:animation-delay="{i * 35}ms">
+						{@render navLink(item, i, 'text-base')}
+					</li>
 				{/each}
 			</ul>
 
-			<div
-				class="relative mt-6 flex justify-between items-center border-t border-swiss-border pt-4 before:absolute before:-top-px before:left-0 before:h-px before:w-8 before:bg-swiss-accent"
-			>
-				<ul class="flex items-center gap-4">
-					{#each socialLinks as link (link.label)}
-						<li>
-							<a
-								href={link.href}
-								target="_blank"
-								rel="noreferrer"
-								aria-label={link.label}
-								class="text-swiss-muted transition-colors hover:text-swiss-ink"
-							>
-								<Icon icon={link.icon} width="18" height="18" />
-							</a>
-						</li>
-					{/each}
-				</ul>
+			<div class="mt-10 flex items-end justify-between gap-6 border-t border-swiss-border pt-6">
+				<div class="flex flex-col gap-4">
+					<ul class="flex items-center gap-4">
+						{#each socialLinks as link (link.label)}
+							<li>
+								<a
+									href={link.href}
+									target="_blank"
+									rel="noreferrer"
+									aria-label={link.label}
+									class="inline-flex text-swiss-muted transition-all duration-300 hover:-translate-y-0.5 hover:text-swiss-ink"
+								>
+									<Icon icon={link.icon} width="17" height="17" />
+								</a>
+							</li>
+						{/each}
+					</ul>
+					{#if aboutMe.resumeUrl}
+						<a
+							href={aboutMe.resumeUrl}
+							download="CV_Revananda_Islami_Pasha.pdf"
+							class="group inline-flex items-center gap-2 text-[11px] font-medium tracking-[0.16em] text-swiss-muted uppercase transition-colors duration-300 hover:text-swiss-ink"
+						>
+							<span>CV</span>
+							<span class="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+								<Icon icon="lucide:arrow-up-right" width="12" height="12" />
+							</span>
+						</a>
+					{/if}
+				</div>
+
 				<button
 					type="button"
 					onclick={() => i18n.toggle()}
 					aria-label="Toggle language"
-					class="border border-swiss-border px-2 py-1 text-[11px] font-medium tracking-wider text-swiss-muted uppercase transition-colors hover:border-swiss-ink hover:text-swiss-ink"
+					class="text-[11px] font-medium tracking-[0.16em] text-swiss-muted uppercase transition-colors duration-300 hover:text-swiss-ink"
 				>
-					<span class={i18n.lang === 'id' ? 'text-swiss-accent' : ''}>ID</span>
+					<span class={i18n.lang === 'id' ? 'text-swiss-ink' : ''}>ID</span>
 					<span class="mx-1 text-swiss-border">/</span>
-					<span class={i18n.lang === 'en' ? 'text-swiss-accent' : ''}>EN</span>
+					<span class={i18n.lang === 'en' ? 'text-swiss-ink' : ''}>EN</span>
 				</button>
 			</div>
 		</nav>
@@ -243,92 +285,176 @@
 
 <!-- Desktop Sidebar -->
 <aside
-	class="relative hidden overflow-hidden border-r border-swiss-border bg-swiss-bg lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:justify-between lg:overflow-y-auto lg:px-8 lg:py-10"
+	class="group/sidebar relative hidden overflow-hidden border-r border-swiss-border bg-swiss-bg lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col lg:justify-between lg:overflow-y-auto lg:px-8 lg:py-10 xl:px-10"
 >
-	<!-- Decorative grid, fading out from the top-right corner -->
 	<div
 		aria-hidden="true"
-		class="pointer-events-none absolute top-0 right-0 h-48 w-48 bg-[linear-gradient(to_right,var(--color-swiss-ink)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-swiss-ink)_1px,transparent_1px)] [mask-image:radial-gradient(circle_at_top_right,black,transparent_70%)] bg-size-[16px_16px] opacity-[0.06]"
-	></div>
-
-	<!-- Decorative accent line along the left edge -->
-	<div
-		aria-hidden="true"
-		class="pointer-events-none absolute top-0 left-0 h-40 w-px bg-linear-to-b from-swiss-accent/70 to-transparent"
-	></div>
+		class="pointer-events-none absolute top-8 right-6 select-none"
+	>
+		{#key displayItem.index}
+			<p class="scene-number font-mono text-[7rem] leading-none font-medium tracking-tighter text-swiss-ink/[0.035] xl:text-[8rem]">
+				{indexLabel(displayItem.index)}
+			</p>
+		{/key}
+	</div>
 
 	<div class="relative">
-		<!-- Accent mark -->
-		<div class="flex items-center gap-2" aria-hidden="true">
-			<span class="h-2 w-2 bg-swiss-accent"></span>
-			<span class="h-px w-10 bg-swiss-border"></span>
-		</div>
-
 		<!-- Identity -->
-		<a href="/#home" class="group mt-5 block">
-			<h2
-				class="text-lg leading-snug font-semibold tracking-tight text-swiss-ink transition-colors group-hover:text-swiss-accent"
-			>
+		<a href="/#home" class="group block">
+			<p class="text-[15px] font-medium tracking-tight text-swiss-ink transition-colors duration-300 group-hover:text-swiss-accent">
 				{aboutMe.name}
-			</h2>
-			<p class="mt-1 text-sm text-swiss-muted">{aboutMe.passion}</p>
+			</p>
+			<div class="mt-2 flex items-center gap-3">
+				<p class="text-[13px] leading-relaxed text-swiss-muted transition-colors duration-300">
+					{aboutMe.passion}
+				</p>
+			</div>
 		</a>
 
-		<!-- Ruler-style divider -->
-		<div
-			aria-hidden="true"
-			class="mt-5 h-1.5 w-full bg-[repeating-linear-gradient(to_right,var(--color-swiss-border)_0_1px,transparent_1px_6px)]"
-		></div>
-
 		<!-- Navigation -->
-		<nav aria-label="Primary Navigation" class="mt-8">
-			<ul class="flex flex-col gap-(--gap) [--gap:0.75rem]">
-				{#each navItems as item (item.id)}
-					<li class={navItemClass}>{@render navLink(item, 'text-sm')}</li>
+		<nav aria-label="Primary Navigation" class="mt-16">
+			<div class="mb-6 flex items-center justify-between gap-4">
+				<p class="font-mono text-[10px] tracking-[0.18em] text-swiss-muted/70 uppercase">
+					Index
+				</p>
+				{#key displayItem.label}
+					<p class="scene-label max-w-[10rem] truncate text-right font-mono text-[10px] tracking-[0.14em] text-swiss-muted/60 uppercase">
+						{displayItem.label}
+					</p>
+				{/key}
+			</div>
+			<ul class="flex flex-col gap-1">
+				{#each navItems as item, i (item.id)}
+					<li>{@render navLink(item, i, 'text-[13px]')}</li>
 				{/each}
 			</ul>
 		</nav>
 	</div>
 
-	<div class="relative mt-10 space-y-4">
-		<!-- Status row with accent segment on the rule -->
-		<div
-			class="relative flex items-center gap-2 border-t border-swiss-border pt-4 before:absolute before:-top-px before:left-0 before:h-px before:w-10 before:bg-swiss-accent"
-		>
-			<span class="relative flex h-1.5 w-1.5" aria-hidden="true">
-				<span
-					class="absolute inline-flex h-full w-full animate-ping rounded-full bg-swiss-accent opacity-60 motion-reduce:animate-none"
-				></span>
-				<span class="relative inline-flex h-1.5 w-1.5 rounded-full bg-swiss-accent"></span>
-			</span>
-			<p class="text-xs text-swiss-muted">{aboutMe.city}, {aboutMe.country}</p>
+	<div class="relative mt-16 flex flex-col gap-8">
+		<div class="flex flex-col gap-3">
+			<p class="font-mono text-[10px] tracking-[0.18em] text-swiss-muted/70 uppercase">
+				{aboutMe.city}, {aboutMe.country}
+			</p>
+			<ul class="flex items-center gap-4">
+				{#each socialLinks as link (link.label)}
+					<li>
+						<a
+							href={link.href}
+							target="_blank"
+							rel="noreferrer"
+							aria-label={link.label}
+							class="inline-flex text-swiss-muted transition-all duration-300 hover:-translate-y-1 hover:text-swiss-ink"
+						>
+							<Icon icon={link.icon} width="16" height="16" />
+						</a>
+					</li>
+				{/each}
+			</ul>
 		</div>
 
-		<!-- Controls -->
-		<div class="flex flex-wrap items-center gap-2">
-			<button
-				type="button"
-				onclick={() => i18n.toggle()}
-				aria-label="Toggle language"
-				class="inline-flex items-center border border-swiss-border px-2.5 py-1 text-[11px] font-medium tracking-wider text-swiss-muted uppercase transition-colors hover:border-swiss-ink hover:text-swiss-ink"
-			>
-				<span class={i18n.lang === 'id' ? 'text-swiss-accent' : ''}>ID</span>
-				<span class="mx-1.5 text-swiss-border">/</span>
-				<span class={i18n.lang === 'en' ? 'text-swiss-accent' : ''}>EN</span>
-			</button>
-
-			{@render themeToggle()}
+		<div class="flex items-center justify-between gap-4 border-t border-swiss-border pt-5 text-[11px] font-medium tracking-[0.16em] uppercase">
+			<div class="flex items-center gap-4">
+				<button
+					type="button"
+					onclick={() => i18n.toggle()}
+					aria-label="Toggle language"
+					class="text-swiss-muted transition-colors duration-300 hover:text-swiss-ink"
+				>
+					<span class="transition-colors duration-300 {i18n.lang === 'id' ? 'text-swiss-ink' : ''}">ID</span>
+					<span class="mx-1 text-swiss-border">/</span>
+					<span class="transition-colors duration-300 {i18n.lang === 'en' ? 'text-swiss-ink' : ''}">EN</span>
+				</button>
+				{@render themeToggle()}
+			</div>
 
 			{#if aboutMe.resumeUrl}
 				<a
 					href={aboutMe.resumeUrl}
 					download="CV_Revananda_Islami_Pasha.pdf"
-					class="inline-flex items-center gap-1.5 border border-swiss-border px-2.5 py-1 text-[11px] font-medium tracking-wider text-swiss-ink uppercase transition-colors hover:border-swiss-accent hover:text-swiss-accent"
+					class="group inline-flex items-center gap-1.5 text-swiss-muted transition-colors duration-300 hover:text-swiss-ink"
 				>
-					<Icon icon="lucide:download" width="12" height="12" />
 					<span>CV</span>
+					<span class="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+						<Icon icon="lucide:arrow-up-right" width="12" height="12" />
+					</span>
 				</a>
 			{/if}
 		</div>
 	</div>
 </aside>
+
+<style>
+	.scene-number {
+		transition:
+			opacity 280ms ease,
+			transform 280ms ease;
+		animation: scene-fade 320ms ease;
+	}
+
+	.scene-label {
+		animation: scene-label 240ms ease;
+	}
+
+	.scene-enter {
+		animation: scene-enter 260ms cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	.scene-item {
+		animation: scene-item 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+	}
+
+	@keyframes scene-fade {
+		from {
+			opacity: 0;
+			transform: translateY(8px) scale(0.98);
+		}
+		to {
+			opacity: 1;
+			transform: translateY(0) scale(1);
+		}
+	}
+
+	@keyframes scene-enter {
+		from {
+			opacity: 0;
+			transform: translateY(-8px);
+		}
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+
+	@keyframes scene-item {
+		from {
+			opacity: 0;
+			transform: translateX(-10px);
+		}
+		to {
+			opacity: 1;
+			transform: translateX(0);
+		}
+	}
+
+	@keyframes scene-label {
+		from {
+			opacity: 0;
+			transform: translateY(6px);
+		}
+		to {
+			opacity: 1;
+			transform: translateY(0);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.scene-number,
+		.scene-enter,
+		.scene-item,
+		.scene-label {
+			animation: none !important;
+			transition: none !important;
+		}
+	}
+</style>

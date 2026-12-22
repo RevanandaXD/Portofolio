@@ -42,7 +42,7 @@ export const aboutMe: AboutMe = {
 	city: 'Semarang',
 	country: 'Indonesia',
 	noTelp: '0812-2589-5633',
-	passion: 'Fullstack',
+	passion: 'Fullstack Developer',
 	email: 'hello@revan.my.id',
 	resumeUrl: cvPdf,
 	focusAreas: [

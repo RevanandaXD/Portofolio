@@ -138,6 +138,11 @@ export const translations = {
 			emailCopied: 'Email Disalin!',
 			openingEmail: 'Membuka aplikasi email Anda...',
 			mailSubjectPrefix: 'Pesan dari'
+		},
+		footer: {
+			getInTouch: 'Hubungi Saya',
+			backToTop: 'Kembali ke atas',
+			builtWithCare: 'Dibuat dengan sepenuh hati'
 		}
 	},
 	en: {
@@ -248,6 +253,11 @@ export const translations = {
 			emailCopied: 'Email Copied!',
 			openingEmail: 'Opening your email app...',
 			mailSubjectPrefix: 'Message from'
+		},
+		footer: {
+			getInTouch: 'Get in touch',
+			backToTop: 'Back to top',
+			builtWithCare: 'Built with care'
 		}
 	}
 } as const;
