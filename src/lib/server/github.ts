@@ -1,4 +1,4 @@
-import { GITHUB_TOKEN } from '$app/env/private';
+﻿import { GITHUB_TOKEN } from '$env/static/private';
 import type { Contributions } from '#lib/data/github.ts';
 
 const query = `
@@ -30,7 +30,8 @@ export async function getContributions(login = 'RevanandaXD'): Promise<Contribut
 			Authorization: `bearer ${GITHUB_TOKEN}`,
 			'Content-Type': 'application/json'
 		},
-		body: JSON.stringify({ query, variables: { login, from, to } })
+		body: JSON.stringify({ query, variables: { login, from, to } }),
+		signal: AbortSignal.timeout(8000)
 	});
 
 	if (!res.ok) throw new Error(`GitHub API ${res.status}`);
