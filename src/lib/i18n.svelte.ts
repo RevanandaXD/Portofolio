@@ -142,7 +142,6 @@ export const translations = {
 		footer: {
 			getInTouch: 'Hubungi Saya',
 			backToTop: 'Kembali ke atas',
-			builtWithCare: 'Dibuat dengan sepenuh hati'
 		}
 	},
 	en: {

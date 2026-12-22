@@ -47,24 +47,54 @@
 		{ items: techItems.slice(0, half), reverse: false },
 		{ items: techItems.slice(half), reverse: true }
 	]);
+
+	const SPEED = 70; 
+
+	const velocityMarquee = (reverse: boolean) => (node: HTMLElement) => {
+		const track = node.firstElementChild as HTMLElement;
+		const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+		let x = 0;
+		let velocity = 0;
+		let direction = 1;
+		let lastY = window.scrollY;
+		let lastTime = performance.now();
+
+		function tick(now: number) {
+			const dt = Math.max(Math.min((now - lastTime) / 1000, 0.05), 0.001);
+			const y = window.scrollY;
+			velocity += ((y - lastY) / dt - velocity) * Math.min(dt * 8, 1);
+			lastY = y;
+			lastTime = now;
+
+			const boost = Math.max(-6, Math.min(6, velocity / 200));
+			if (Math.abs(boost) > 0.1) direction = Math.sign(boost);
+
+			const width = (track.firstElementChild as HTMLElement).offsetWidth;
+			if (width && !reduced.matches) {
+				x -= (reverse ? -1 : 1) * direction * SPEED * (1 + Math.abs(boost)) * dt;
+				x = (((x % width) + width) % width) - width;
+				track.style.transform = `translate3d(${x}px, 0, 0)`;
+			}
+			frame = requestAnimationFrame(tick);
+		}
+		let frame = requestAnimationFrame(tick);
+		return () => cancelAnimationFrame(frame);
+	};
 </script>
 
-{#snippet card(item: string)}
+{#snippet word(item: string)}
 	{@const meta = getMeta(item)}
 	<li
-		class="group flex h-17 w-20 shrink-0 flex-col items-center gap-1.5 border border-swiss-border bg-swiss-surface/40 px-2 py-2 transition-colors hover:border-swiss-accent/60"
+		class="group flex shrink-0 items-center gap-3 text-4xl leading-none font-semibold tracking-[-0.03em] whitespace-nowrap text-swiss-ink md:text-6xl"
 		style={`--brand-color: ${meta.color};`}
 	>
-		<span
-			class="flex text-swiss-muted transition duration-200 group-hover:-translate-y-0.5 group-hover:scale-110 group-hover:text-(--brand-color)"
-		>
-			<Icon icon={meta.icon} width="26" height="26" />
+		<span class="flex gap-5 text-swiss-muted transition-colors group-hover:text-(--brand-color)">
+			<Icon icon={meta.icon} width="0.8em" height="0.8em" />
+			<span>
+				{item}
+			</span>
 		</span>
-		<span
-			class="text-center text-[10px] leading-tight text-swiss-muted opacity-60 transition group-hover:text-swiss-ink group-hover:opacity-100"
-		>
-			{item}
-		</span>
+		
 	</li>
 {/snippet}
 
@@ -80,14 +110,17 @@
 			<span class="text-xs text-swiss-muted">{t.subtitle}</span>
 		</div>
 
-		<div class="marquee-mask flex flex-col gap-4 overflow-hidden">
+		<div class="marquee-mask flex flex-col gap-6 overflow-hidden py-2 md:gap-8">
 			{#each rows as row, r (r)}
-				<div class="marquee" class:reverse={row.reverse}>
-					<div class="marquee-track">
-						{#each [0, 1] as copy (copy)}
-							<ul class="marquee-group" aria-hidden={copy === 1 ? 'true' : undefined}>
+				<div class="overflow-hidden py-1" {@attach velocityMarquee(row.reverse)}>
+					<div class="flex w-max will-change-transform">
+						{#each [0, 1, 2, 3] as copy (copy)}
+							<ul
+								class="flex shrink-0 items-center gap-10 pr-10 md:gap-14 md:pr-14"
+								aria-hidden={copy > 0 ? 'true' : undefined}
+							>
 								{#each row.items as item (item)}
-									{@render card(item)}
+									{@render word(item)}
 								{/each}
 							</ul>
 						{/each}
