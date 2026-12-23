@@ -48,7 +48,7 @@ export const translations = {
 		hero: {
 			eyebrow: 'Portofolio',
 			headline: 'Membangun Aplikasi Web dan Infrastruktur Digital',
-			bio: 'Saya Revananda Islami Pasha, pengembang perangkat lunak dari Semarang, Indonesia. Saya berfokus pada pengembangan aplikasi web serta pengelolaan infrastruktur, mulai dari antarmuka frontend dan API backend hingga containerisasi, deployment, dan self-hosting menggunakan Docker dan Linux.',
+			bio: 'Saya Revananda Islami Pasha, pengembang perangkat lunak dari Semarang, Indonesia. Saya membangun aplikasi web full-stack dan senang berdiskusi dengan klien untuk memahami kebutuhan, menyelesaikan masalah, serta menghadirkan solusi yang tepat. Saya juga tertarik pada deployment dan self-hosting menggunakan Docker dan Linux.',
 			ctaAbout: 'Tentang Saya',
 			ctaContact: 'Hubungi Saya'
 		},
@@ -58,14 +58,14 @@ export const translations = {
 			basedIn: 'Domisili',
 			focus: 'Fokus',
 			email: 'Email',
-			headline: 'Mengembangkan Perangkat Lunak dari Antarmuka hingga Infrastruktur',
+			headline: 'Mengubah Kebutuhan Menjadi Solusi Software',
 			p1Before:
-				'Pengembangan aplikasi bukan hanya tentang tampilan, tetapi juga bagaimana sistem di baliknya bekerja. Karena itu, perhatian tidak hanya tertuju pada antarmuka, tetapi juga pada ',
-			p1Highlight: 'performa dan keandalan aplikasi di lingkungan produksi',
+				'Bagi saya, mengembangkan software dimulai dengan memahami kebutuhan. Saya senang berdiskusi dengan klien untuk mengetahui kendala yang dihadapi, lalu ',
+			p1Highlight: 'mencari solusi yang sesuai dan benar-benar bermanfaat',
 			p1After: '.',
 			p2Before:
-				'Di sisi frontend, fokus ada pada tata letak yang rapi, tipografi yang nyaman dibaca, dan antarmuka yang mudah digunakan. Sementara di sisi backend dan infrastruktur, eksplorasi mencakup self-hosting dan otomatisasi deployment menggunakan Docker dan Linux agar aplikasi ',
-			p2Highlight: 'tetap andal setelah dirilis',
+				'Dengan kemampuan full-stack, saya membangun aplikasi dari frontend hingga backend—dengan antarmuka yang mudah digunakan dan sistem yang andal. Saya juga mengeksplorasi self-hosting serta otomatisasi deployment menggunakan Docker dan Linux agar aplikasi ',
+			p2Highlight: 'siap digunakan dan tetap berjalan baik setelah dirilis',
 			p2After: '.',
 			focusAreasTitle: 'Bidang Keahlian',
 			educationTitle: 'Pendidikan',
@@ -141,7 +141,7 @@ export const translations = {
 		},
 		footer: {
 			getInTouch: 'Hubungi Saya',
-			backToTop: 'Kembali ke atas',
+			backToTop: 'Kembali ke atas'
 		}
 	},
 	en: {
@@ -162,7 +162,7 @@ export const translations = {
 		hero: {
 			eyebrow: 'Portfolio',
 			headline: 'Building Web Applications and Digital Infrastructure',
-			bio: "I'm Revananda Islami Pasha, a software developer from Semarang, Indonesia. I focus on web application development and infrastructure management, from frontend interfaces and backend APIs to containerization, deployment, and self-hosting using Docker and Linux.",
+			bio: "I'm Revananda Islami Pasha, a software developer from Semarang, Indonesia. I build full-stack web applications and enjoy working with clients to understand their needs, solve problems, and deliver practical solutions. I'm also interested in deployment and self-hosting with Docker and Linux.",
 			ctaAbout: 'About Me',
 			ctaContact: 'Contact Me'
 		},
@@ -172,14 +172,14 @@ export const translations = {
 			basedIn: 'Based In',
 			focus: 'Focus',
 			email: 'Email',
-			headline: 'Developing Software from Interface to Infrastructure',
+			headline: 'Turning Needs into Software Solutions',
 			p1Before:
-				'Application development is not just about appearance, but also how the underlying system works. Therefore, attention is focused not only on the interface, but also on ',
-			p1Highlight: 'application performance and reliability in production environments',
+				'For me, software development starts with understanding what people need. I enjoy talking with clients to learn about their challenges and then ',
+			p1Highlight: 'finding solutions that are practical and genuinely helpful',
 			p1After: '.',
 			p2Before:
-				'On the frontend, the focus is on clean layouts, readable typography, and intuitive interfaces. Meanwhile on the backend and infrastructure side, exploration covers self-hosting and deployment automation using Docker and Linux so applications ',
-			p2Highlight: 'remain reliable after release',
+				'With full-stack experience, I build applications from frontend to backend, creating intuitive interfaces backed by reliable systems. I also explore self-hosting and deployment automation with Docker and Linux to help applications ',
+			p2Highlight: 'work reliably after release',
 			p2After: '.',
 			focusAreasTitle: 'Focus Areas',
 			educationTitle: 'Education',
