@@ -14,6 +14,10 @@
 }
 
 @layer base {
+	html,
+	body {
+		overflow-x: clip;
+	}
 	html {
 		font-family: var(--font-sans);
 		background-color: var(--color-swiss-bg);
@@ -49,39 +53,39 @@ html.light .theme-icon-sun {
 }
 
 /* fade di pinggir kiri & kanan */
-	.marquee-mask {
-		mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
-		-webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
-	}
+.marquee-mask {
+	mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+	-webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
 
+.marquee-track {
+	display: flex;
+	width: max-content;
+	animation: marquee 35s linear infinite;
+}
+
+.reverse .marquee-track {
+	animation-direction: reverse;
+}
+
+.marquee-group {
+	display: flex;
+	flex-shrink: 0;
+	gap: 1rem;
+	padding-right: 1rem;
+}
+
+@keyframes marquee {
+	from {
+		transform: translateX(0);
+	}
+	to {
+		transform: translateX(-50%);
+	}
+}
+
+@media (prefers-reduced-motion: true) {
 	.marquee-track {
-		display: flex;
-		width: max-content;
-		animation: marquee 35s linear infinite;
+		animation: none;
 	}
-
-	.reverse .marquee-track {
-		animation-direction: reverse;
-	}
-
-	.marquee-group {
-		display: flex;
-		flex-shrink: 0;
-		gap: 1rem;
-		padding-right: 1rem; 
-	}
-
-	@keyframes marquee {
-		from {
-			transform: translateX(0);
-		}
-		to {
-			transform: translateX(-50%);
-		}
-	}
-
-	@media (prefers-reduced-motion: true) {
-		.marquee-track {
-			animation: none;
-		}
-	}
+}
