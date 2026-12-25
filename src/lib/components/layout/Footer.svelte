@@ -1,5 +1,10 @@
 <script lang="ts">
-	import Icon from '@iconify/svelte';
+	import GithubIcon from '~icons/simple-icons/github';
+	import LinkedinIcon from '~icons/simple-icons/linkedin';
+	import InstagramIcon from '~icons/simple-icons/instagram';
+	import WakatimeIcon from '~icons/simple-icons/wakatime';
+	import ArrowUpRightIcon from '~icons/lucide/arrow-up-right';
+	import ArrowUpIcon from '~icons/lucide/arrow-up';
 	import { aboutMe } from '#lib/data/config.ts';
 	import { i18n, translations } from '#lib/i18n.svelte.ts';
 
@@ -8,10 +13,10 @@
 	const t = $derived(translations[i18n.lang]);
 
 	const socialLinks = [
-		{ label: 'GitHub', icon: 'simple-icons:github', href: aboutMe.mediaSocial.github },
-		{ label: 'LinkedIn', icon: 'simple-icons:linkedin', href: aboutMe.mediaSocial.linkedin },
-		{ label: 'Instagram', icon: 'simple-icons:instagram', href: aboutMe.mediaSocial.instagram },
-		{ label: 'WakaTime', icon: 'simple-icons:wakatime', href: aboutMe.mediaSocial.wakatime }
+		{ label: 'GitHub', icon: GithubIcon, href: aboutMe.mediaSocial.github },
+		{ label: 'LinkedIn', icon: LinkedinIcon, href: aboutMe.mediaSocial.linkedin },
+		{ label: 'Instagram', icon: InstagramIcon, href: aboutMe.mediaSocial.instagram },
+		{ label: 'WakaTime', icon: WakatimeIcon, href: aboutMe.mediaSocial.wakatime }
 	].filter((link) => Boolean(link.href));
 
 	function backToTop() {
@@ -35,7 +40,7 @@
 					class="inline-flex h-8 w-8 items-center justify-center border border-swiss-border text-swiss-muted transition-all duration-300 group-hover:-translate-y-0.5 group-hover:border-swiss-accent group-hover:text-swiss-accent"
 					aria-hidden="true"
 				>
-					<Icon icon="lucide:arrow-up-right" class="h-4 w-4" />
+					<ArrowUpRightIcon class="h-4 w-4" />
 				</span>
 			</a>
 			<p class="mt-5 text-sm leading-relaxed text-swiss-muted">
@@ -56,8 +61,7 @@
 							title={link.label}
 							class="group inline-flex items-center gap-2 text-sm text-swiss-muted transition-colors duration-300 hover:text-swiss-ink"
 						>
-							<Icon
-								icon={link.icon}
+							<link.icon
 								class="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-0.5"
 							/>
 							<span class="hidden text-[13px] sm:inline">{link.label}</span>
@@ -74,7 +78,7 @@
 			>
 				<span>{t.footer.backToTop}</span>
 				<span class="transition-transform duration-300 group-hover:-translate-y-1">
-					<Icon icon="lucide:arrow-up" class="h-3.5 w-3.5" />
+					<ArrowUpIcon class="h-3.5 w-3.5" />
 				</span>
 			</button>
 		</div>

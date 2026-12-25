@@ -1,5 +1,5 @@
 <script lang="ts">
-	import Icon from '@iconify/svelte';
+	import XIcon from '~icons/lucide/x';
 	import { isDevelopmentMode } from '#lib/data/config.ts';
 	import { i18n, translations } from '#lib/i18n.svelte.ts';
 
@@ -29,7 +29,7 @@
 			aria-label={t.dismiss}
 			class="-mt-1 -mr-1 shrink-0 p-1 text-swiss-muted transition-colors hover:text-swiss-ink"
 		>
-			<Icon icon="lucide:x" width="14" height="14" />
+			<XIcon width="14" height="14" />
 		</button>
 	</div>
 {/if}

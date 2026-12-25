@@ -1,5 +1,12 @@
 <script lang="ts">
-	import Icon from '@iconify/svelte';
+	import GithubIcon from '~icons/simple-icons/github';
+	import LinkedinIcon from '~icons/simple-icons/linkedin';
+	import InstagramIcon from '~icons/simple-icons/instagram';
+	import MailIcon from '~icons/lucide/mail';
+	import CheckIcon from '~icons/lucide/check';
+	import CopyIcon from '~icons/lucide/copy';
+	import SendIcon from '~icons/lucide/send';
+	import CheckCircle2Icon from '~icons/lucide/check-circle-2';
 	import { aboutMe } from '#lib/data/config.ts';
 	import { i18n, translations } from '#lib/i18n.svelte.ts';
 
@@ -7,9 +14,9 @@
 	const eyebrow = $derived(translations[i18n.lang].nav.contact);
 
 	const socialLinks = [
-		{ label: 'GitHub', icon: 'simple-icons:github', href: aboutMe.mediaSocial.github },
-		{ label: 'LinkedIn', icon: 'simple-icons:linkedin', href: aboutMe.mediaSocial.linkedin },
-		{ label: 'Instagram', icon: 'simple-icons:instagram', href: aboutMe.mediaSocial.instagram }
+		{ label: 'GitHub', icon: GithubIcon, href: aboutMe.mediaSocial.github },
+		{ label: 'LinkedIn', icon: LinkedinIcon, href: aboutMe.mediaSocial.linkedin },
+		{ label: 'Instagram', icon: InstagramIcon, href: aboutMe.mediaSocial.instagram }
 	].filter((link) => Boolean(link.href));
 
 	let name = $state('');
@@ -70,7 +77,7 @@
 					: 'border-swiss-border bg-swiss-surface/60 text-swiss-ink hover:border-swiss-accent hover:bg-swiss-surface'}"
 			>
 				<span class="flex min-w-0 items-center gap-3">
-					<Icon icon="lucide:mail" width="16" height="16" class="shrink-0 text-swiss-accent" />
+					<MailIcon width="16" height="16" class="shrink-0 text-swiss-accent" />
 					<span class="truncate text-sm font-medium">
 						{copied ? t.emailCopied : aboutMe.email}
 					</span>
@@ -78,7 +85,11 @@
 				<span
 					class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[5px] border border-swiss-border bg-swiss-bg text-swiss-muted transition-colors group-hover:border-swiss-accent/40 group-hover:text-swiss-ink"
 				>
-					<Icon icon={copied ? 'lucide:check' : 'lucide:copy'} width="13" height="13" />
+					{#if copied}
+						<CheckIcon width="13" height="13" />
+					{:else}
+						<CopyIcon width="13" height="13" />
+					{/if}
 				</span>
 			</button>
 
@@ -105,7 +116,7 @@
 								title={link.label}
 								class="inline-flex h-8 w-8 items-center justify-center rounded-[6px] border border-swiss-border bg-swiss-surface/50 text-swiss-muted transition-colors hover:border-swiss-ink hover:text-swiss-ink"
 							>
-								<Icon icon={link.icon} width="14" height="14" />
+								<link.icon width="14" height="14" />
 							</a>
 						{/each}
 					</div>
@@ -163,7 +174,7 @@
 					class="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-[6px] bg-swiss-ink px-6 py-2.5 text-sm font-medium text-swiss-bg transition-colors hover:bg-swiss-accent hover:text-white sm:w-auto"
 				>
 					<span>{t.sendButton}</span>
-					<Icon icon="lucide:send" width="14" height="14" />
+					<SendIcon width="14" height="14" />
 				</button>
 
 				{#if sent}
@@ -171,7 +182,7 @@
 						class="inline-flex items-center gap-1.5 text-xs font-medium text-swiss-accent"
 						role="status"
 					>
-						<Icon icon="lucide:check-circle-2" width="14" height="14" />
+						<CheckCircle2Icon width="14" height="14" />
 						<span>{t.openingEmail}</span>
 					</p>
 				{/if}

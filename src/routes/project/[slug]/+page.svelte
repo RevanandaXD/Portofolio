@@ -2,7 +2,9 @@
 	import { aboutMe } from '#lib/data/config.ts';
 	import { localizeProject } from '#lib/data/projects.ts';
 	import { i18n, translations } from '#lib/i18n.svelte.ts';
-	import Icon from '@iconify/svelte';
+	import ArrowLeftIcon from '~icons/akar-icons/arrow-left';
+	import ArrowUpRightIcon from '~icons/akar-icons/arrow-up-right';
+	import GithubIcon from '~icons/simple-icons/github';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -21,7 +23,7 @@
 			href="/project"
 			class="inline-flex items-center gap-2 text-xs font-medium tracking-wide text-swiss-muted transition-colors hover:text-swiss-ink"
 		>
-			<Icon icon="akar-icons:arrow-left" />
+			<ArrowLeftIcon />
 			<span>{t.backToProjects}</span>
 		</a>
 	</div>
@@ -66,7 +68,7 @@
 						class="inline-flex items-center gap-2 bg-swiss-accent px-4 py-2 text-xs font-medium text-swiss-bg transition-opacity hover:opacity-90"
 					>
 						<span>{t.visitWebsite}</span>
-						<Icon icon="akar-icons:arrow-up-right" class="h-4 w-4" />
+						<ArrowUpRightIcon class="h-4 w-4" />
 					</a>
 				{/if}
 
@@ -77,7 +79,7 @@
 						rel="noopener noreferrer"
 						class="inline-flex items-center gap-2 border border-swiss-border px-4 py-2 text-xs font-medium text-swiss-ink transition-colors hover:border-swiss-ink"
 					>
-						<Icon icon="simple-icons:github" class="h-4 w-4" />
+						<GithubIcon class="h-4 w-4" />
 						<span>{t.sourceCode}</span>
 					</a>
 				{/if}

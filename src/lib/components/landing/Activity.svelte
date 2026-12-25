@@ -3,7 +3,10 @@
 	import type { Contributions } from '#lib/data/github.ts';
 	import { aboutMe } from '#lib/data/config.ts';
 	import { i18n, translations } from '#lib/i18n.svelte.ts';
-	import Icon from '@iconify/svelte';
+	import FirstContributionIcon from '~icons/pajamas/first-contribution';
+	import CommitIcon from '~icons/pajamas/commit';
+	import MergeRequestIcon from '~icons/pajamas/merge-request';
+	import ReviewListIcon from '~icons/pajamas/review-list';
 
 	let contrib = $state<Contributions | null>(null);
 	let loaded = $state(false);
@@ -14,22 +17,22 @@
 		contrib
 			? [
 					{
-						icon: 'pajamas:first-contribution',
+						icon: FirstContributionIcon,
 						label: t.totalContributions,
 						value: contrib.contributionCalendar.totalContributions
 					},
 					{
-						icon: 'pajamas:commit',
+						icon: CommitIcon,
 						label: t.commits,
 						value: contrib.totalCommitContributions
 					},
 					{
-						icon: 'pajamas:merge-request',
+						icon: MergeRequestIcon,
 						label: t.pullRequests,
 						value: contrib.totalPullRequestContributions
 					},
 					{
-						icon: 'pajamas:review-list',
+						icon: ReviewListIcon,
 						label: t.reviews,
 						value: contrib.totalPullRequestReviewContributions
 					}
@@ -89,7 +92,7 @@
 			{#each stats as stat (stat.label)}
 				<div class="flex items-center gap-3 border border-swiss-border bg-swiss-surface/40 p-3.5 sm:gap-4 sm:p-4">
 					<div class="flex h-9 w-9 shrink-0 items-center justify-center border border-swiss-border bg-swiss-bg text-swiss-muted sm:h-10 sm:w-10">
-						<Icon icon={stat.icon} class="h-4 w-4" />
+						<stat.icon class="h-4 w-4" />
 					</div>
 					<div class="min-w-0">
 						<p class="text-[10px] tracking-[0.12em] text-swiss-muted uppercase sm:text-[11px]">{stat.label}</p>

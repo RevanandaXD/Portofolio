@@ -1,6 +1,15 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import Icon from '@iconify/svelte';
+	import GithubIcon from '~icons/simple-icons/github';
+	import LinkedinIcon from '~icons/simple-icons/linkedin';
+	import InstagramIcon from '~icons/simple-icons/instagram';
+	import WakatimeIcon from '~icons/simple-icons/wakatime';
+	import SunIcon from '~icons/lucide/sun';
+	import MoonIcon from '~icons/lucide/moon';
+	import ArrowUpRightIcon from '~icons/lucide/arrow-up-right';
+	import XIcon from '~icons/lucide/x';
+	import MenuIcon from '~icons/lucide/menu';
+	import PanelLeftCloseIcon from '~icons/lucide/panel-left-close';
 	import { aboutMe } from '#lib/data/config.ts';
 	import { i18n, translations } from '#lib/i18n.svelte.ts';
 	import { theme } from '#lib/theme.svelte.ts';
@@ -36,10 +45,10 @@
 	]);
 
 	const socialLinks = [
-		{ label: 'GitHub', icon: 'simple-icons:github', href: aboutMe.mediaSocial.github },
-		{ label: 'LinkedIn', icon: 'simple-icons:linkedin', href: aboutMe.mediaSocial.linkedin },
-		{ label: 'Instagram', icon: 'simple-icons:instagram', href: aboutMe.mediaSocial.instagram },
-		{ label: 'WakaTime', icon: 'simple-icons:wakatime', href: aboutMe.mediaSocial.wakatime }
+		{ label: 'GitHub', icon: GithubIcon, href: aboutMe.mediaSocial.github },
+		{ label: 'LinkedIn', icon: LinkedinIcon, href: aboutMe.mediaSocial.linkedin },
+		{ label: 'Instagram', icon: InstagramIcon, href: aboutMe.mediaSocial.instagram },
+		{ label: 'WakaTime', icon: WakatimeIcon, href: aboutMe.mediaSocial.wakatime }
 	].filter((link) => Boolean(link.href));
 
 	let { open = $bindable(true) }: { open?: boolean } = $props();
@@ -164,7 +173,7 @@
 				: '-translate-x-2 opacity-0'}"
 			aria-hidden="true"
 		>
-			<Icon icon="lucide:arrow-up-right" width="13" height="13" />
+			<ArrowUpRightIcon width="13" height="13" />
 		</span>
 	</a>
 {/snippet}
@@ -178,10 +187,10 @@
 		class="inline-flex items-center justify-center p-1 text-swiss-muted transition-all duration-300 hover:-translate-y-0.5 hover:text-swiss-ink"
 	>
 		<span class="theme-icon-sun" aria-hidden="true">
-			<Icon icon="lucide:sun" width="15" height="15" />
+			<SunIcon width="15" height="15" />
 		</span>
 		<span class="theme-icon-moon" aria-hidden="true">
-			<Icon icon="lucide:moon" width="15" height="15" />
+			<MoonIcon width="15" height="15" />
 		</span>
 	</button>
 {/snippet}
@@ -211,7 +220,11 @@
 					? 'rotate-90 text-swiss-ink'
 					: ''}"
 			>
-				<Icon icon={mobileMenuOpen ? 'lucide:x' : 'lucide:menu'} width="20" height="20" />
+				{#if mobileMenuOpen}
+					<XIcon width="20" height="20" />
+				{:else}
+					<MenuIcon width="20" height="20" />
+				{/if}
 			</button>
 		</div>
 	</header>
@@ -251,7 +264,7 @@
 									aria-label={link.label}
 									class="inline-flex text-swiss-muted transition-all duration-300 hover:-translate-y-0.5 hover:text-swiss-ink"
 								>
-									<Icon icon={link.icon} width="17" height="17" />
+									<link.icon width="17" height="17" />
 								</a>
 							</li>
 						{/each}
@@ -264,7 +277,7 @@
 						>
 							<span>CV</span>
 							<span class="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-								<Icon icon="lucide:arrow-up-right" width="12" height="12" />
+								<ArrowUpRightIcon width="12" height="12" />
 							</span>
 						</a>
 					{/if}
@@ -321,7 +334,7 @@
 				title="Hide sidebar"
 				class="mt-0.5 inline-flex shrink-0 items-center justify-center text-swiss-muted/70 transition-colors duration-300 hover:text-swiss-ink"
 			>
-				<Icon icon="lucide:panel-left-close" width="16" height="16" />
+				<PanelLeftCloseIcon width="16" height="16" />
 			</button>
 		</div>
 
@@ -360,7 +373,7 @@
 							aria-label={link.label}
 							class="inline-flex text-swiss-muted transition-all duration-300 hover:-translate-y-1 hover:text-swiss-ink"
 						>
-							<Icon icon={link.icon} width="16" height="16" />
+							<link.icon width="16" height="16" />
 						</a>
 					</li>
 				{/each}
@@ -390,7 +403,7 @@
 				>
 					<span>CV</span>
 					<span class="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-						<Icon icon="lucide:arrow-up-right" width="12" height="12" />
+						<ArrowUpRightIcon width="12" height="12" />
 					</span>
 				</a>
 			{/if}

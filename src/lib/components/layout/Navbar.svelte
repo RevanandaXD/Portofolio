@@ -1,6 +1,14 @@
 ﻿<script lang="ts">
 	import { page } from '$app/state';
-	import Icon from '@iconify/svelte';
+	import GithubIcon from '~icons/simple-icons/github';
+	import LinkedinIcon from '~icons/simple-icons/linkedin';
+	import InstagramIcon from '~icons/simple-icons/instagram';
+	import WakatimeIcon from '~icons/simple-icons/wakatime';
+	import SunIcon from '~icons/lucide/sun';
+	import MoonIcon from '~icons/lucide/moon';
+	import ArrowUpRightIcon from '~icons/lucide/arrow-up-right';
+	import XIcon from '~icons/lucide/x';
+	import MenuIcon from '~icons/lucide/menu';
 	import { aboutMe } from '#lib/data/config.ts';
 	import { i18n, translations } from '#lib/i18n.svelte.ts';
 	import { theme } from '#lib/theme.svelte.ts';
@@ -22,10 +30,10 @@
 	);
 
 	const socialLinks = [
-		{ label: 'GitHub', icon: 'simple-icons:github', href: aboutMe.mediaSocial.github },
-		{ label: 'LinkedIn', icon: 'simple-icons:linkedin', href: aboutMe.mediaSocial.linkedin },
-		{ label: 'Instagram', icon: 'simple-icons:instagram', href: aboutMe.mediaSocial.instagram },
-		{ label: 'WakaTime', icon: 'simple-icons:wakatime', href: aboutMe.mediaSocial.wakatime }
+		{ label: 'GitHub', icon: GithubIcon, href: aboutMe.mediaSocial.github },
+		{ label: 'LinkedIn', icon: LinkedinIcon, href: aboutMe.mediaSocial.linkedin },
+		{ label: 'Instagram', icon: InstagramIcon, href: aboutMe.mediaSocial.instagram },
+		{ label: 'WakaTime', icon: WakatimeIcon, href: aboutMe.mediaSocial.wakatime }
 	].filter((link) => Boolean(link.href));
 
 	let menuOpen = $state(false);
@@ -122,10 +130,10 @@
 				class="p-1 text-swiss-muted transition-colors hover:text-swiss-ink"
 			>
 				<span class="theme-icon-sun" aria-hidden="true">
-					<Icon icon="lucide:sun" width="15" height="15" />
+					<SunIcon width="15" height="15" />
 				</span>
 				<span class="theme-icon-moon" aria-hidden="true">
-					<Icon icon="lucide:moon" width="15" height="15" />
+					<MoonIcon width="15" height="15" />
 				</span>
 			</button>
 
@@ -135,7 +143,7 @@
 					download="CV_Revananda_Islami_Pasha.pdf"
 					class="hidden items-center gap-1.5 border border-swiss-border px-3 py-1.5 text-swiss-ink transition-colors hover:border-swiss-accent sm:inline-flex"
 				>
-					CV <Icon icon="lucide:arrow-up-right" width="12" height="12" />
+					CV <ArrowUpRightIcon width="12" height="12" />
 				</a>
 			{/if}
 
@@ -147,7 +155,11 @@
 				aria-label="Toggle menu"
 				class="inline-flex p-1 text-swiss-muted transition-colors hover:text-swiss-ink lg:hidden"
 			>
-				<Icon icon={menuOpen ? 'lucide:x' : 'lucide:menu'} width="20" height="20" />
+				{#if menuOpen}
+					<XIcon width="20" height="20" />
+				{:else}
+					<MenuIcon width="20" height="20" />
+				{/if}
 			</button>
 		</div>
 	</div>
@@ -187,7 +199,7 @@
 						aria-label={link.label}
 						class="text-swiss-muted transition-colors hover:text-swiss-ink"
 					>
-						<Icon icon={link.icon} width="17" height="17" />
+						<link.icon width="17" height="17" />
 					</a>
 				{/each}
 				{#if aboutMe.resumeUrl}
@@ -196,7 +208,7 @@
 						download="CV_Revananda_Islami_Pasha.pdf"
 						class="ml-auto inline-flex items-center gap-1.5 text-xs font-medium tracking-[0.1em] text-swiss-muted uppercase transition-colors hover:text-swiss-ink sm:hidden"
 					>
-						CV <Icon icon="lucide:arrow-up-right" width="12" height="12" />
+						CV <ArrowUpRightIcon width="12" height="12" />
 					</a>
 				{/if}
 			</div>

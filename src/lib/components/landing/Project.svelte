@@ -1,7 +1,8 @@
 <script lang="ts">
 	import { projects, localizeProject } from '#lib/data/projects.ts';
 	import { i18n, translations } from '#lib/i18n.svelte.ts';
-	import Icon from '@iconify/svelte';
+	import ArrowUpRightIcon from '~icons/akar-icons/arrow-up-right';
+	import GithubIcon from '~icons/simple-icons/github';
 
 	const t = $derived(translations[i18n.lang].project);
 	const all = $derived(projects.map((p) => localizeProject(p, i18n.lang)));
@@ -41,12 +42,12 @@
 	{#if project.demo}
 		<a href={project.demo} target="_blank" rel="noopener noreferrer" class={linkClass}>
 			{t.demoWebsite}
-			<Icon icon="akar-icons:arrow-up-right" class="h-3.5 w-3.5" />
+			<ArrowUpRightIcon class="h-3.5 w-3.5" />
 		</a>
 	{/if}
 	{#if project.github}
 		<a href={project.github} target="_blank" rel="noopener noreferrer" class={linkClass}>
-			<Icon icon="simple-icons:github" class="h-3.5 w-3.5" />
+			<GithubIcon class="h-3.5 w-3.5" />
 			{t.github}
 		</a>
 	{/if}

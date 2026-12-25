@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { certificates } from '#lib/data/certificate.ts';
 	import { i18n, translations } from '#lib/i18n.svelte.ts';
-	import Icon from '@iconify/svelte';
+	import ArrowUpRightIcon from '~icons/akar-icons/arrow-up-right';
 
 	const t = $derived(translations[i18n.lang].certificates);
 
@@ -127,7 +127,7 @@
 							class="mt-3 inline-flex items-center gap-1.5 text-sm text-swiss-ink hover:text-swiss-accent"
 						>
 							{t.viewCredential}
-							<Icon icon="akar-icons:arrow-up-right" class="h-3.5 w-3.5" />
+							<ArrowUpRightIcon class="h-3.5 w-3.5" />
 						</a>
 					{/if}
 				</div>

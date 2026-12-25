@@ -1,35 +1,32 @@
 <script lang="ts">
+	import type { Component } from 'svelte';
 	import { browser } from '$app/env';
-	import { Canvas } from '@threlte/core';
-	import { World } from '@threlte/rapier';
-	import Icon from '@iconify/svelte';
+	import ArrowRightIcon from '~icons/akar-icons/arrow-right';
 	import { aboutMe } from '#lib/data/config.ts';
 	import { i18n, translations } from '#lib/i18n.svelte.ts';
-	import Lanyard from '../Lanyard.svelte';
 
 	const t = $derived(translations[i18n.lang].hero);
-	let showLanyard = $state(false);
+	let LanyardScene = $state<Component<any> | null>(null);
 
 	$effect(() => {
+		if (!browser) return;
 		const mq = window.matchMedia('(min-width: 1024px)');
-		const update = () => {
-			if (!mq.matches) {
-				showLanyard = false;
-				return;
-			}
+		let cancelled = false;
 
-			const ric = (window as any).requestIdleCallback;
-      const id = ric ? ric(() => (showLanyard = true), { timeout: 1200 }) : setTimeout(() => (showLanyard = true), 400);
-      return () => (ric ? (window as any).cancelIdleCallback(id) : clearTimeout(id));
-		}
+		const load = () => {
+			if (!mq.matches || LanyardScene) return;
+			import('../LanyardScene.svelte').then((mod) => {
+				if (!cancelled) LanyardScene = mod.default;
+			});
+		};
 
-		const cleanup = update();
-		mq.addEventListener('change', update);
+		load();
+		mq.addEventListener('change', load);
 		return () => {
-			mq.removeEventListener('change', update);
-			cleanup?.();
-		}
-	})
+			cancelled = true;
+			mq.removeEventListener('change', load);
+		};
+	});
 </script>
 
 <section id="home" class="scroll-mt-20 pb-24 lg:scroll-mt-12 lg:pb-32">
@@ -57,8 +54,7 @@
 					class="group inline-flex items-center gap-2 bg-swiss-ink px-7 py-2.5 text-sm font-medium text-swiss-bg transition-colors hover:bg-swiss-accent"
 				>
 					{t.ctaAbout}
-					<Icon
-						icon="akar-icons:arrow-right"
+					<ArrowRightIcon
 						class="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5"
 					/>
 				</a>
@@ -71,20 +67,16 @@
 			</div>
 		</div>
 
-		<!-- Portrait -->
+		<!-- Lanyard (lazy-loaded on desktop) -->
 		<div class="absolute -right-95 top-10 z-10 hidden h-105 w-full lg:block lg:h-155">
-			{#if browser}
-				<Canvas dpr={Math.min(window.devicePixelRatio, 1.5)}>
-					<World gravity={[0, -40, 0]} framerate={60}>
-						<Lanyard
-							name={aboutMe.name}
-							role={aboutMe.passion}
-							color="#d93b08"
-							site="revan.my.id"
-							photo={aboutMe.photo}
-						/>
-					</World>
-				</Canvas>
+			{#if LanyardScene}
+				<LanyardScene
+					name={aboutMe.name}
+					role={aboutMe.passion}
+					color="#d93b08"
+					site="revan.my.id"
+					photo={aboutMe.photo}
+				/>
 			{/if}
 		</div>
 	</div>

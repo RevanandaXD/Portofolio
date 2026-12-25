@@ -1,42 +1,68 @@
 <script lang="ts">
-	import Icon from '@iconify/svelte';
+	import type { Component } from 'svelte';
+	import CodeIcon from '~icons/lucide/code';
+	import JavascriptIcon from '~icons/simple-icons/javascript';
+	import TypescriptIcon from '~icons/simple-icons/typescript';
+	import PythonIcon from '~icons/simple-icons/python';
+	import PhpIcon from '~icons/simple-icons/php';
+	import GoIcon from '~icons/simple-icons/go';
+	import ReactIcon from '~icons/simple-icons/react';
+	import NextdotjsIcon from '~icons/simple-icons/nextdotjs';
+	import SvelteIcon from '~icons/simple-icons/svelte';
+	import NodedotjsIcon from '~icons/simple-icons/nodedotjs';
+	import LaravelIcon from '~icons/simple-icons/laravel';
+	import FastapiIcon from '~icons/simple-icons/fastapi';
+	import PostgresqlIcon from '~icons/simple-icons/postgresql';
+	import MysqlIcon from '~icons/simple-icons/mysql';
+	import SupabaseIcon from '~icons/simple-icons/supabase';
+	import DockerIcon from '~icons/simple-icons/docker';
+	import NginxIcon from '~icons/simple-icons/nginx';
+	import LinuxIcon from '~icons/simple-icons/linux';
+	import GithubactionsIcon from '~icons/simple-icons/githubactions';
+	import GooglecloudIcon from '~icons/simple-icons/googlecloud';
+	import CloudflareIcon from '~icons/simple-icons/cloudflare';
+	import GitIcon from '~icons/simple-icons/git';
+	import GithubIcon from '~icons/simple-icons/github';
+	import GitlabIcon from '~icons/simple-icons/gitlab';
+	import VisualstudiocodeIcon from '~icons/simple-icons/visualstudiocode';
+	import YaakIcon from '~icons/simple-icons/yaak';
 	import { aboutMe } from '#lib/data/config.ts';
 	import { i18n, translations } from '#lib/i18n.svelte.ts';
 
 	const t = $derived(translations[i18n.lang].tech);
 
-	type TechMeta = { icon: string; color: string };
+	type TechMeta = { icon: Component; color: string };
 
 	const techIcons: Record<string, TechMeta> = {
-		JavaScript: { icon: 'simple-icons:javascript', color: '#F7DF1E' },
-		TypeScript: { icon: 'simple-icons:typescript', color: '#3178C6' },
-		Python: { icon: 'simple-icons:python', color: '#3776AB' },
-		PHP: { icon: 'simple-icons:php', color: '#777BB4' },
-		Go: { icon: 'simple-icons:go', color: '#00ADD8' },
-		React: { icon: 'simple-icons:react', color: '#61DAFB' },
-		'Next.js': { icon: 'simple-icons:nextdotjs', color: '#FFFFFF' },
-		SvelteKit: { icon: 'simple-icons:svelte', color: '#FF3E00' },
-		Svelte: { icon: 'simple-icons:svelte', color: '#FF3E00' },
-		'Node.js': { icon: 'simple-icons:nodedotjs', color: '#5FA04E' },
-		Laravel: { icon: 'simple-icons:laravel', color: '#FF2D20' },
-		FastAPI: { icon: 'simple-icons:fastapi', color: '#009688' },
-		PostgreSQL: { icon: 'simple-icons:postgresql', color: '#4169E1' },
-		MySQL: { icon: 'simple-icons:mysql', color: '#4479A1' },
-		Supabase: { icon: 'simple-icons:supabase', color: '#3FCF8E' },
-		Docker: { icon: 'simple-icons:docker', color: '#6172FF' },
-		Nginx: { icon: 'simple-icons:nginx', color: '#009639' },
-		Linux: { icon: 'simple-icons:linux', color: '#FCC624' },
-		'GitHub Actions': { icon: 'simple-icons:githubactions', color: '#2088FF' },
-		'Google Cloud': { icon: 'simple-icons:googlecloud', color: '#4285F4' },
-		Cloudflare: { icon: 'simple-icons:cloudflare', color: '#F38020' },
-		Git: { icon: 'simple-icons:git', color: '#F03C2E' },
-		GitHub: { icon: 'simple-icons:github', color: '#FFFFFF' },
-		GitLab: { icon: 'simple-icons:gitlab', color: '#FC6D26' },
-		'VS Code': { icon: 'simple-icons:visualstudiocode', color: '#007ACC' },
-		Yaak: { icon: 'simple-icons:yaak', color: '#814EDF' }
+		JavaScript: { icon: JavascriptIcon, color: '#F7DF1E' },
+		TypeScript: { icon: TypescriptIcon, color: '#3178C6' },
+		Python: { icon: PythonIcon, color: '#3776AB' },
+		PHP: { icon: PhpIcon, color: '#777BB4' },
+		Go: { icon: GoIcon, color: '#00ADD8' },
+		React: { icon: ReactIcon, color: '#61DAFB' },
+		'Next.js': { icon: NextdotjsIcon, color: '#FFFFFF' },
+		SvelteKit: { icon: SvelteIcon, color: '#FF3E00' },
+		Svelte: { icon: SvelteIcon, color: '#FF3E00' },
+		'Node.js': { icon: NodedotjsIcon, color: '#5FA04E' },
+		Laravel: { icon: LaravelIcon, color: '#FF2D20' },
+		FastAPI: { icon: FastapiIcon, color: '#009688' },
+		PostgreSQL: { icon: PostgresqlIcon, color: '#4169E1' },
+		MySQL: { icon: MysqlIcon, color: '#4479A1' },
+		Supabase: { icon: SupabaseIcon, color: '#3FCF8E' },
+		Docker: { icon: DockerIcon, color: '#6172FF' },
+		Nginx: { icon: NginxIcon, color: '#009639' },
+		Linux: { icon: LinuxIcon, color: '#FCC624' },
+		'GitHub Actions': { icon: GithubactionsIcon, color: '#2088FF' },
+		'Google Cloud': { icon: GooglecloudIcon, color: '#4285F4' },
+		Cloudflare: { icon: CloudflareIcon, color: '#F38020' },
+		Git: { icon: GitIcon, color: '#F03C2E' },
+		GitHub: { icon: GithubIcon, color: '#FFFFFF' },
+		GitLab: { icon: GitlabIcon, color: '#FC6D26' },
+		'VS Code': { icon: VisualstudiocodeIcon, color: '#007ACC' },
+		Yaak: { icon: YaakIcon, color: '#814EDF' }
 	};
 
-	const fallback: TechMeta = { icon: 'lucide:code', color: '#FF460E' };
+	const fallback: TechMeta = { icon: CodeIcon, color: '#FF460E' };
 	const getMeta = (name: string): TechMeta => techIcons[name] ?? fallback;
 
 	const techItems = $derived([...new Set(Object.values(aboutMe.techStack).flat())]);
@@ -89,7 +115,7 @@
 		style={`--brand-color: ${meta.color};`}
 	>
 		<span class="flex gap-5 text-swiss-muted transition-colors group-hover:text-(--brand-color)">
-			<Icon icon={meta.icon} width="0.8em" height="0.8em" />
+			<meta.icon width="0.8em" height="0.8em" />
 			<span>
 				{item}
 			</span>

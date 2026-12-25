@@ -2,7 +2,9 @@
 	import Footer from '#lib/components/layout/Footer.svelte';
 	import { projects, localizeProject } from '#lib/data/projects.ts';
 	import { i18n, translations } from '#lib/i18n.svelte.ts';
-	import Icon from '@iconify/svelte';
+	import ArrowRightIcon from '~icons/akar-icons/arrow-right';
+	import ArrowUpRightIcon from '~icons/akar-icons/arrow-up-right';
+	import GithubIcon from '~icons/simple-icons/github';
 
 	const t = $derived(translations[i18n.lang].project);
 	const localizedProjects = $derived(projects.map((p) => localizeProject(p, i18n.lang)));
@@ -76,8 +78,7 @@
 								class="inline-flex items-center gap-1.5 text-xs font-medium text-swiss-ink after:absolute after:inset-0"
 							>
 								<span>View details</span>
-								<Icon
-									icon="akar-icons:arrow-right"
+								<ArrowRightIcon
 									class="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1"
 								/>
 							</a>
@@ -93,7 +94,7 @@
 										>
 											<span>{t.visitWebsite}</span>
 											<span class="sr-only">— {project.title} (opens in new tab)</span>
-											<Icon icon="akar-icons:arrow-up-right" class="h-3.5 w-3.5" />
+											<ArrowUpRightIcon class="h-3.5 w-3.5" />
 										</a>
 									{/if}
 									{#if project.github}
@@ -103,7 +104,7 @@
 											rel="noopener noreferrer"
 											class="inline-flex items-center gap-1 text-xs font-medium text-swiss-muted transition-colors hover:text-swiss-accent"
 										>
-											<Icon icon="simple-icons:github" class="h-3.5 w-3.5" />
+											<GithubIcon class="h-3.5 w-3.5" />
 											<span>{t.github}</span>
 											<span class="sr-only">— {project.title} (opens in new tab)</span>
 										</a>

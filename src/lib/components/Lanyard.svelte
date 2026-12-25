@@ -35,18 +35,21 @@
     link(rapier.JointData.rope(1, zero, zero), j1, j2);
     link(rapier.JointData.rope(1, zero, zero), j2, j3);
     link(rapier.JointData.spherical(zero, { x: 0, y: 1.45, z: 0 }), j3, card);
+    updateCurve();
   });
 
   const metal = { color: '#dddd', metalness: 1, roughness: 0.25 };
-
   const MAX_SPEED = 20;
 
-  // ---------- Drag ----------
+  // ---------- Drag (scratch objects supaya tidak alokasi per event) ----------
   const ray = new THREE.Raycaster();
   const plane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
   const hit = new THREE.Vector3();
   const pointer = new THREE.Vector2();
   const offset = new THREE.Vector3();
+  const _anchor = new THREE.Vector3();
+  const _quat = new THREE.Quaternion();
+  const _delta2 = new THREE.Vector2();
   let dragging = false;
 
   function project(e: PointerEvent) {
@@ -67,16 +70,17 @@
   }
 
   // Batasi posisi tarik: tidak melebihi panjang tali dan tidak keluar layar
-  function limit(x: number, y: number): [number, number] {
-    // posisi titik gantung relatif terhadap pusat kartu, mengikuti rotasinya
-    const a = new THREE.Vector3(0, 1.45, 0).applyQuaternion(new THREE.Quaternion().copy(card.rotation()));
-    const d = new THREE.Vector2(x + a.x, y + a.y - 4.3).clampLength(0, 2.95);
+  function limit(x: number, y: number) {
+    const r = card.rotation();
+    _quat.set(r.x, r.y, r.z, r.w);
+    _anchor.set(0, 1.45, 0).applyQuaternion(_quat);
+    _delta2.set(x + _anchor.x, y + _anchor.y - 4.3).clampLength(0, 2.95);
     const cam = camera.current as THREE.PerspectiveCamera;
     const halfH = Math.tan(THREE.MathUtils.degToRad(cam.fov / 2)) * cam.position.z;
     const halfW = Math.max(halfH * cam.aspect - 0.8, 0);
     return {
-      x: THREE.MathUtils.clamp(d.x - a.x, -halfW, halfW),
-      y: THREE.MathUtils.clamp(d.y + 4.3 - a.y, 1.125 - halfH, halfH - 1.125),
+      x: THREE.MathUtils.clamp(_delta2.x - _anchor.x, -halfW, halfW),
+      y: THREE.MathUtils.clamp(_delta2.y + 4.3 - _anchor.y, 1.125 - halfH, halfH - 1.125),
       z: 0
     };
   }
@@ -84,7 +88,9 @@
   function move(e: PointerEvent) {
     if (!dragging || !project(e)) return;
     card.setNextKinematicTranslation(limit(hit.x - offset.x, hit.y - offset.y));
-    for (const b of [j1, j2, j3]) b.wakeUp();
+    j1.wakeUp();
+    j2.wakeUp();
+    j3.wakeUp();
   }
 
   function release() {
@@ -98,16 +104,22 @@
     if (typeof document !== 'undefined') document.body.style.cursor = '';
   });
 
-  // ---------- Tali ----------
-  const curve = new THREE.CatmullRomCurve3([0, 1, 2, 3].map(() => new THREE.Vector3()));
+  // ---------- Tali (zero-allocation per frame) ----------
+  const curve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(),
+    new THREE.Vector3(),
+    new THREE.Vector3(),
+    new THREE.Vector3()
+  ]);
   curve.curveType = 'chordal';
-  // Tali pita: strip segitiga yang mengikuti kurva, diberi tekstur cetak
-  const N = 48;
+
+  const N = 28;
   const W = 0.3;
+  const HALF_W = W / 2;
   const strap = new THREE.BufferGeometry();
   const pos = new Float32Array((N + 1) * 6);
-  const uv = [];
-  const index = [];
+  const uv: number[] = [];
+  const index: number[] = [];
   for (let i = 0; i <= N; i++) {
     uv.push(i / N, 0, i / N, 1);
     if (i < N) index.push(i * 2, i * 2 + 2, i * 2 + 1, i * 2 + 1, i * 2 + 2, i * 2 + 3);
@@ -116,26 +128,49 @@
   strap.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
   strap.setIndex(index);
 
+  const _p = new THREE.Vector3();
+  const _t = new THREE.Vector3();
+
   function drawStrap() {
     for (let i = 0; i <= N; i++) {
-      const p = curve.getPoint(i / N);
-      const t = curve.getTangent(i / N);
-      const l = Math.hypot(t.x, t.y) || 1;
-      const nx = (-t.y / l) * (W / 2);
-      const ny = (t.x / l) * (W / 2);
-      pos.set([p.x - nx, p.y - ny, p.z, p.x + nx, p.y + ny, p.z], i * 6);
+      const u = i / N;
+      curve.getPoint(u, _p);
+      curve.getTangent(u, _t);
+      const l = Math.hypot(_t.x, _t.y) || 1;
+      const nx = (-_t.y / l) * HALF_W;
+      const ny = (_t.x / l) * HALF_W;
+      const o = i * 6;
+      pos[o] = _p.x - nx;
+      pos[o + 1] = _p.y - ny;
+      pos[o + 2] = _p.z;
+      pos[o + 3] = _p.x + nx;
+      pos[o + 4] = _p.y + ny;
+      pos[o + 5] = _p.z;
     }
     strap.attributes.position.needsUpdate = true;
   }
 
+  function updateCurve() {
+    const p0 = j3.translation();
+    const p1 = j2.translation();
+    const p2 = j1.translation();
+    const p3 = fixed.translation();
+    curve.points[0].set(p0.x, p0.y, p0.z);
+    curve.points[1].set(p1.x, p1.y, p1.z);
+    curve.points[2].set(p2.x, p2.y, p2.z);
+    curve.points[3].set(p3.x, p3.y, p3.z);
+    drawStrap();
+  }
+
   useTask((delta) => {
     if (!joined) return;
-    [j3, j2, j1, fixed].forEach((b, i) => curve.points[i].copy(b.translation()));
-    drawStrap();
+    updateCurve();
 
     // Batasi kecepatan supaya lemparan kuat tidak membuat tali melar
     if (!dragging) {
-      for (const b of [j1, j2, j3, card]) {
+      const bodies = [j1, j2, j3, card];
+      for (let i = 0; i < 4; i++) {
+        const b = bodies[i];
         const v = b.linvel();
         const speed = Math.hypot(v.x, v.y, v.z);
         if (speed > MAX_SPEED) {
@@ -143,21 +178,24 @@
           b.setLinvel({ x: v.x * k, y: v.y * k, z: v.z * k }, true);
         }
       }
-    }
 
-    // Dorong kartu supaya pelan-pelan menghadap depan lagi
-    if (!dragging) {
-      const v = card.angvel();
+      // Dorong kartu supaya pelan-pelan menghadap depan lagi
+      const av = card.angvel();
       const q = card.rotation();
-      card.setAngvel({ x: v.x, y: v.y - q.y * 15 * Math.min(delta, 0.05), z: v.z }, true);
+      card.setAngvel({ x: av.x, y: av.y - q.y * 15 * Math.min(delta, 0.05), z: av.z }, true);
     }
   });
 
-  // ---------- Material mengkilap ----------
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  const envTarget = pmrem.fromScene(new RoomEnvironment(), 0.04);
-  const envMap = envTarget.texture;
-  pmrem.dispose();
+  // ---------- Material mengkilap (cache envMap per renderer) ----------
+  const envCache = ((renderer as any).__lanyardEnv ??= (() => {
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const scene = new RoomEnvironment();
+    const target = pmrem.fromScene(scene, 0.04);
+    scene.dispose();
+    pmrem.dispose();
+    return target;
+  })()) as THREE.WebGLRenderTarget;
+  const envMap = envCache.texture;
   const gloss = { envMap, envMapIntensity: 0.25, roughness: 0.5, clearcoat: 1, clearcoatRoughness: 0.12 };
 
   const [w, h, rad] = [1.6, 2.25, 0.1];
@@ -166,27 +204,27 @@
   shape.absarc(-w / 2 + rad, h / 2 - rad, rad, Math.PI / 2, Math.PI);
   shape.absarc(-w / 2 + rad, -h / 2 + rad, rad, Math.PI, Math.PI * 1.5);
   shape.absarc(w / 2 - rad, -h / 2 + rad, rad, Math.PI * 1.5, Math.PI * 2);
-  const body = new THREE.ExtrudeGeometry(shape, { depth: 0.05, bevelEnabled: false, curveSegments: 16 });
+  const body = new THREE.ExtrudeGeometry(shape, { depth: 0.05, bevelEnabled: false, curveSegments: 10 });
   body.translate(0, 0, -0.025);
   onDestroy(() => {
     body.dispose();
-    envTarget.dispose();
   });
 
-  // ---------- Tekstur ----------
+  // ---------- Tekstur (resolusi proporsional: ~10x lebih ringan dari 2048x2880) ----------
   const INK = '#1c1917';
   const PAPER = '#f5f5f4';
-  const font = (px, weight = 400) => `${weight} ${px}px Inter, Arial, sans-serif`;
+  const MAX_ANISO = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+  const font = (px: number, weight = 400) => `${weight} ${px}px Inter, Arial, sans-serif`;
 
-  function canvas(w: number, h: number): [CanvasRenderingContext2D, THREE.CanvasTexture] {
+  function canvas(cw: number, ch: number, drawW: number, drawH: number): [CanvasRenderingContext2D, THREE.CanvasTexture] {
     const c = document.createElement('canvas');
-    c.width = w * 2;
-    c.height = h * 2;
+    c.width = cw;
+    c.height = ch;
     const g = c.getContext('2d')!;
-    g.scale(2, 2);
+    g.scale(cw / drawW, ch / drawH);
     const t = new THREE.CanvasTexture(c);
     t.colorSpace = THREE.SRGBColorSpace;
-    t.anisotropy = renderer.capabilities.getMaxAnisotropy();
+    t.anisotropy = MAX_ANISO;
     return [g, t];
   }
 
@@ -220,15 +258,14 @@
     g.fill();
   }
 
-  const [fg, front] = canvas(1024, 1440);
+  const [fg, front] = canvas(640, 900, 1024, 1440);
   function drawFront(img?: HTMLImageElement) {
     const g = fg;
     g.save();
     base(g, INK);
     g.imageSmoothingEnabled = true;
-    g.imageSmoothingQuality = 'high';
+    g.imageSmoothingQuality = 'medium';
     if (img) {
-      // isi seluruh kartu (seperti object-fit: cover)
       const k = Math.max(1024 / img.width, 1440 / img.height);
       g.drawImage(img, (1024 - img.width * k) / 2, (1440 - img.height * k) / 2, img.width * k, img.height * k);
     } else {
@@ -242,10 +279,10 @@
     g.fillStyle = shade;
     g.fillRect(0, 820, 1024, 620);
     g.textAlign = 'left';
-    let size = 120;
-    do g.font = font(size--, 700);
-    while (g.measureText(name).width > 896);
-    text(g, name, 64, 1230, size, 700, PAPER);
+    g.font = font(120, 700);
+    const measured = g.measureText(name).width;
+    const size = measured > 896 ? Math.floor((120 * 896) / measured) : 120;
+    text(g, name, 64, 1230, size, 700, PAPER, 896);
     text(g, role, 64, 1305, 54, 400, '#d6d3d1', 896);
     g.fillStyle = color;
     g.fillRect(64, 1345, 96, 10);
@@ -259,22 +296,29 @@
   drawFront();
   if (photo) {
     const img = new Image();
+    img.decoding = 'async';
     if (/^https?:\/\//.test(photo) && !photo.includes(window.location.host)) {
       img.crossOrigin = 'anonymous';
     }
-    img.onload = () => drawFront(img);
+    img.onload = () => {
+      if (typeof img.decode === 'function') {
+        img.decode().then(() => drawFront(img), () => drawFront(img));
+      } else {
+        drawFront(img);
+      }
+    };
     img.onerror = () => drawFront();
     img.src = photo;
   }
 
-  const [bg, rear] = canvas(1024, 1440);
+  const [bg, rear] = canvas(640, 900, 1024, 1440);
   base(bg, INK);
   bg.textAlign = 'center';
   text(bg, name.charAt(0).toUpperCase(), 512, 800, 560, 700, color);
   text(bg, site, 512, 1250, 64, 400, PAPER, 900);
   slot(bg);
 
-  const [sg, strapMap] = canvas(1024, 96);
+  const [sg, strapMap] = canvas(768, 72, 1024, 96);
   sg.fillStyle = '#292524';
   sg.fillRect(0, 0, 1024, 96);
   sg.setLineDash([14, 10]);
@@ -289,7 +333,6 @@
   sg.textAlign = 'center';
   text(sg, name.toUpperCase(), 256, 66, 50, 700, PAPER, 420);
   text(sg, site, 768, 65, 46, 400, color, 420);
-  // panjang tali 3 unit, lebar 0.27: satu tekstur menutup ~2.9 unit
   strapMap.wrapS = THREE.RepeatWrapping;
   strapMap.repeat.x = 1;
 
@@ -340,11 +383,11 @@
       </T.Mesh>
       <T.Mesh position.z={0.027}>
         <T.PlaneGeometry args={[1.6, 2.25]} />
-        <T.MeshPhysicalMaterial color="#000000" emissive="#f5f5f4" emissiveMap={front} map={front} transparent toneMapped={false}  />
+        <T.MeshBasicMaterial map={front} transparent toneMapped={false} />
       </T.Mesh>
       <T.Mesh position.z={-0.027} rotation.y={Math.PI}>
         <T.PlaneGeometry args={[1.6, 2.25]} />
-        <T.MeshPhysicalMaterial color="#000000" emissive="#f5f5f4" emissiveMap={rear} map={rear} transparent toneMapped={false} />
+        <T.MeshBasicMaterial map={rear} transparent toneMapped={false} />
       </T.Mesh>
     </T.Group>
 
@@ -355,16 +398,16 @@
     </T.Mesh>
     {#each [0.055, -0.055] as z}
       <T.Mesh position={[0, 1.07, z]} rotation.x={Math.PI / 2}>
-        <T.CylinderGeometry args={[0.035, 0.035, 0.03, 24]} />
+        <T.CylinderGeometry args={[0.035, 0.035, 0.03, 16]} />
         <T.MeshStandardMaterial {envMap} {...metal} color="#57534e" />
       </T.Mesh>
     {/each}
     <T.Mesh position={[0, 1.23, 0]}>
-      <T.CylinderGeometry args={[0.045, 0.045, 0.1, 24]} />
+      <T.CylinderGeometry args={[0.045, 0.045, 0.1, 16]} />
       <T.MeshStandardMaterial {envMap} {...metal} />
     </T.Mesh>
     <T.Mesh position={[0, 1.36, 0]}>
-      <T.TorusGeometry args={[0.11, 0.028, 16, 40]} />
+      <T.TorusGeometry args={[0.11, 0.028, 12, 28]} />
       <T.MeshStandardMaterial {envMap} {...metal} />
     </T.Mesh>
   </RigidBody>
@@ -376,4 +419,3 @@
 <T.Mesh geometry={strap} frustumCulled={false}>
   <T.MeshBasicMaterial map={strapMap} side={THREE.DoubleSide} toneMapped={false} />
 </T.Mesh>
-
