@@ -1,24 +1,22 @@
-export type Theme = 'dark' | 'light';
+export type Theme = 'light' | 'dark';
 
 const STORAGE_KEY = 'portfolio-theme';
 
-function getInitialTheme(): Theme {
-	if (typeof document !== 'undefined') {
-		if (document.documentElement.classList.contains('light')) return 'light';
-		if (document.documentElement.classList.contains('dark')) return 'dark';
-	}
+function themeByTime(): Theme {
+	const hour = new Date().getHours();
+	return hour >= 6 && hour < 18 ? 'light' : 'dark';
+}
 
-	if (typeof window !== 'undefined') {
+function getSavedTheme(): Theme | null {
+	try {
 		const saved = localStorage.getItem(STORAGE_KEY);
-		if (saved === 'light' || saved === 'dark') return saved;
+		return saved === 'light' || saved === 'dark' ? saved : null;
+	} catch {
+		return null;
 	}
-
-	return 'dark';
 }
 
 function applyToDocument(next: Theme) {
-	if (typeof document === 'undefined') return;
-
 	const root = document.documentElement;
 	root.classList.toggle('light', next === 'light');
 	root.classList.toggle('dark', next === 'dark');
@@ -30,24 +28,29 @@ function applyToDocument(next: Theme) {
 }
 
 class ThemeStore {
-	theme = $state<Theme>(getInitialTheme());
-
-	constructor() {
-		// Keep the browser chrome color in sync with the saved theme on first load.
+	theme = $state<Theme>('dark');
+	#timer: ReturnType<typeof setInterval> | undefined;
+	init() {
+		this.theme = getSavedTheme() ?? themeByTime();
 		applyToDocument(this.theme);
+
+		this.#timer = setInterval(() => {
+			if (getSavedTheme()) return;
+			const next = themeByTime();
+			if (next !== this.theme) {
+				this.theme = next;
+				applyToDocument(next);
+			}
+		}, 60_000);
 	}
 
 	setTheme(next: Theme) {
 		this.theme = next;
-
-		if (typeof document === 'undefined') return;
-
 		applyToDocument(next);
-
 		try {
 			localStorage.setItem(STORAGE_KEY, next);
 		} catch {
-			// localStorage may be unavailable (e.g. private mode).
+			
 		}
 	}
 

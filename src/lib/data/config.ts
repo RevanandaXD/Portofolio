@@ -17,14 +17,15 @@ export interface AboutMe {
 		languages: string[];
 		frontend: string[];
 		backend: string[];
-		devops: string[];
 		database: string[];
+		devops: string[];
 		tools: string[];
 	};
 
 	experiences: {
 		period: string;
 		role: string;
+		score?: string;
 	}[];
 
 	mediaSocial: {
@@ -56,12 +57,15 @@ export const aboutMe: AboutMe = {
 		languages: ['JavaScript', 'TypeScript', 'Python', 'PHP', 'Go'],
 		frontend: ['React', 'Next.js', 'SvelteKit', 'Svelte', 'TypeScript'],
 		backend: ['Node.js', 'Laravel', 'FastAPI', 'Go'],
-		database: ['PostgreSQL', 'MySQL', 'Supabase'],
+		database: ['PostgreSQL', 'MySQL', 'Supabase', 'Cloudflare R2', 'Appwrite'],
 		devops: ['Docker', 'Nginx', 'Linux', 'GitHub Actions', 'Google Cloud', 'Cloudflare'],
 		tools: ['Git', 'GitHub', 'GitLab', 'VS Code', 'Yaak']
 	},
 
-	experiences: [{ period: '2024 — Present', role: 'Mahasiswa Politeknik Negeri Semarang' }],
+	experiences: [
+		{ period: '2024 — Present', role: 'Mahasiswa Politeknik Negeri Semarang', score: '3.8' },
+		{ period: '2021 — 2024', role: 'Siswa SMA Negeri 5 Semarang', score: '93' }
+	],
 
 	mediaSocial: {
 		github: 'https://github.com/RevanandaXD',
