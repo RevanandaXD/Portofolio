@@ -141,7 +141,7 @@
 				<a
 					href={aboutMe.resumeUrl}
 					download="CV_Revananda_Islami_Pasha.pdf"
-					class="hidden items-center gap-1.5 border border-swiss-border px-3 py-1.5 text-swiss-ink transition-colors hover:border-swiss-accent sm:inline-flex"
+					class="hidden items-center gap-1.5 rounded-full border border-swiss-border px-3.5 py-1.5 text-swiss-ink transition-colors hover:border-swiss-accent sm:inline-flex"
 				>
 					CV <ArrowUpRightIcon width="12" height="12" />
 				</a>

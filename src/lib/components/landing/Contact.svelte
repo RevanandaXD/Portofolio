@@ -2,17 +2,14 @@
 	import GithubIcon from '~icons/simple-icons/github';
 	import LinkedinIcon from '~icons/simple-icons/linkedin';
 	import InstagramIcon from '~icons/simple-icons/instagram';
-	import MailIcon from '~icons/lucide/mail';
 	import CheckIcon from '~icons/lucide/check';
 	import CopyIcon from '~icons/lucide/copy';
-	import SendIcon from '~icons/lucide/send';
-	import CheckCircle2Icon from '~icons/lucide/check-circle-2';
 	import { aboutMe } from '#lib/data/config.ts';
 	import { i18n, translations } from '#lib/i18n.svelte.ts';
+	import ScrollHeading from '#lib/components/ScrollHeading.svelte';
+	import { reveal } from '#lib/actions/reveal.ts';
 
 	const t = $derived(translations[i18n.lang].contact);
-	const eyebrow = $derived(translations[i18n.lang].nav.contact);
-
 	const socialLinks = [
 		{ label: 'GitHub', icon: GithubIcon, href: aboutMe.mediaSocial.github },
 		{ label: 'LinkedIn', icon: LinkedinIcon, href: aboutMe.mediaSocial.linkedin },
@@ -26,8 +23,8 @@
 	let copied = $state(false);
 
 	const inputClass =
-		'mt-2 w-full rounded-[6px] border border-swiss-border bg-swiss-bg/80 px-3.5 py-2.5 text-sm text-swiss-ink transition-colors placeholder:text-swiss-muted/70 hover:border-swiss-muted focus:border-swiss-accent focus:outline-none focus:ring-1 focus:ring-swiss-accent';
-	const labelClass = 'block text-xs font-medium tracking-wide text-swiss-ink';
+		'mt-2 block w-full rounded-xl border border-swiss-border bg-swiss-bg/90 px-3.5 py-2.5 text-sm text-swiss-ink placeholder:text-swiss-muted/60 transition-colors focus:border-swiss-accent focus:outline-none';
+	const labelClass = 'block text-sm font-medium text-swiss-ink';
 
 	function handleSubmit(e: SubmitEvent) {
 		e.preventDefault();
@@ -51,89 +48,77 @@
 	}
 </script>
 
-<section id="contact" class="scroll-mt-24 border-t border-swiss-border pt-20 pb-24 lg:scroll-mt-24">
-	<div class="grid items-start gap-12 lg:grid-cols-12">
-		<!-- Left: Heading, direct email, location & socials -->
+<section
+	id="contact"
+	class="relative left-1/2 w-screen -translate-x-1/2 scroll-mt-24 overflow-hidden border-y border-swiss-border bg-swiss-surface"
+>
+	<!-- Subtle Swiss grid pattern -->
+	<div
+		aria-hidden="true"
+		class="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,var(--color-swiss-ink)_1px,transparent_1px),linear-gradient(to_bottom,var(--color-swiss-ink)_1px,transparent_1px)] [mask-image:radial-gradient(ellipse_75%_80%_at_50%_20%,black,transparent_85%)] bg-size-[32px_32px] opacity-[0.045]"
+	></div>
+
+	<!-- Soft accent glow following theme color -->
+	<div
+		aria-hidden="true"
+		class="pointer-events-none absolute -top-24 -left-24 h-80 w-80 rounded-full bg-swiss-accent/10 blur-3xl"
+	></div>
+
+	<div class="relative mx-auto grid max-w-7xl gap-12 px-6 pt-20 pb-24 lg:grid-cols-12 lg:gap-16">
 		<div class="lg:col-span-5">
-			<div class="flex items-center gap-3">
-				<p class="text-xs font-medium tracking-[0.18em] text-swiss-accent uppercase">{eyebrow}</p>
-				<span class="h-px w-10 bg-swiss-border" aria-hidden="true"></span>
-			</div>
+			<ScrollHeading title={t.headingLine1} subtitle={t.headingLine2} />
 
-			<h2
-				class="mt-4 text-3xl leading-[1.15] font-semibold tracking-tight text-swiss-ink sm:text-4xl"
-			>
-				{t.headingLine1}<br />
-				<span class="text-swiss-muted">{t.headingLine2}</span>
-			</h2>
-
-			<!-- Click-to-copy email card -->
-			<button
-				type="button"
-				onclick={copyEmail}
-				aria-live="polite"
-				class="group mt-8 flex w-full cursor-pointer items-center justify-between gap-3 rounded-[8px] border px-4 py-3 text-left transition-colors {copied
-					? 'border-swiss-accent bg-swiss-accent/10 text-swiss-accent'
-					: 'border-swiss-border bg-swiss-surface/60 text-swiss-ink hover:border-swiss-accent hover:bg-swiss-surface'}"
-			>
-				<span class="flex min-w-0 items-center gap-3">
-					<MailIcon width="16" height="16" class="shrink-0 text-swiss-accent" />
-					<span class="truncate text-sm font-medium">
-						{copied ? t.emailCopied : aboutMe.email}
-					</span>
-				</span>
-				<span
-					class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[5px] border border-swiss-border bg-swiss-bg text-swiss-muted transition-colors group-hover:border-swiss-accent/40 group-hover:text-swiss-ink"
-				>
-					{#if copied}
-						<CheckIcon width="13" height="13" />
-					{:else}
-						<CopyIcon width="13" height="13" />
-					{/if}
-				</span>
-			</button>
-
-			<!-- Location & social links -->
-			<div class="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-swiss-border pt-5">
-				<div class="flex items-center gap-2 text-xs text-swiss-muted">
-					<span class="relative flex h-2 w-2" aria-hidden="true">
-						<span
-							class="absolute inline-flex h-full w-full animate-ping rounded-full bg-swiss-accent opacity-60 motion-reduce:animate-none"
-						></span>
-						<span class="relative inline-flex h-2 w-2 rounded-full bg-swiss-accent"></span>
-					</span>
-					<span>{aboutMe.city}, {aboutMe.country}</span>
+			<dl class="mt-10 space-y-6 text-sm" use:reveal={{ y: 20, duration: 0.8 }}>
+				<div>
+					<dt class="text-swiss-muted">{t.emailLabel}</dt>
+					<dd class="mt-1">
+						<button
+							type="button"
+							onclick={copyEmail}
+							aria-live="polite"
+							class="inline-flex max-w-full cursor-pointer items-center gap-2 font-medium text-swiss-ink transition-colors hover:text-swiss-accent"
+						>
+							<span class="truncate">{copied ? t.emailCopied : aboutMe.email}</span>
+							{#if copied}
+								<CheckIcon width="14" height="14" />
+							{:else}
+								<CopyIcon width="14" height="14" />
+							{/if}
+						</button>
+					</dd>
 				</div>
+				<div>
+					<dt class="text-swiss-muted">{i18n.lang === 'id' ? 'Lokasi' : 'Location'}</dt>
+					<dd class="mt-1 font-medium text-swiss-ink">{aboutMe.city}, {aboutMe.country}</dd>
+				</div>
+			</dl>
 
-				{#if socialLinks.length}
-					<div class="flex items-center gap-1.5">
-						{#each socialLinks as link (link.label)}
-							<a
-								href={link.href}
-								target="_blank"
-								rel="noreferrer"
-								aria-label={link.label}
-								title={link.label}
-								class="inline-flex h-8 w-8 items-center justify-center rounded-[6px] border border-swiss-border bg-swiss-surface/50 text-swiss-muted transition-colors hover:border-swiss-ink hover:text-swiss-ink"
-							>
-								<link.icon width="14" height="14" />
-							</a>
-						{/each}
-					</div>
-				{/if}
-			</div>
+			{#if socialLinks.length}
+				<div class="mt-6 flex flex-wrap gap-6">
+					{#each socialLinks as link (link.label)}
+						<a
+							href={link.href}
+							target="_blank"
+							rel="noopener noreferrer"
+							class="inline-flex items-center gap-2 text-sm text-swiss-muted transition-colors hover:text-swiss-accent"
+						>
+							<link.icon width="14" height="14" />
+							{link.label}
+						</a>
+					{/each}
+				</div>
+			{/if}
 		</div>
 
-		<!-- Right: High-contrast bordered form card -->
 		<form
 			onsubmit={handleSubmit}
-			class="space-y-5 rounded-[12px] border border-swiss-border bg-swiss-surface/65 p-6 backdrop-blur-sm sm:p-8 lg:col-span-7"
+			class="space-y-5 lg:col-span-7"
+			use:reveal={{ y: 20, duration: 0.8, delay: 0.1 }}
 		>
 			<div class="grid gap-5 sm:grid-cols-2">
-				<div>
-					<label for="contact-name" class={labelClass}>{t.nameLabel}</label>
+				<label class={labelClass}>
+					{t.nameLabel}
 					<input
-						id="contact-name"
 						type="text"
 						bind:value={name}
 						required
@@ -141,11 +126,10 @@
 						placeholder={t.namePlaceholder}
 						class={inputClass}
 					/>
-				</div>
-				<div>
-					<label for="contact-email" class={labelClass}>{t.emailLabel}</label>
+				</label>
+				<label class={labelClass}>
+					{t.emailLabel}
 					<input
-						id="contact-email"
 						type="email"
 						bind:value={email}
 						required
@@ -153,40 +137,29 @@
 						placeholder={t.emailPlaceholder}
 						class={inputClass}
 					/>
-				</div>
+				</label>
 			</div>
 
-			<div>
-				<label for="contact-message" class={labelClass}>{t.messageLabel}</label>
+			<label class={labelClass}>
+				{t.messageLabel}
 				<textarea
-					id="contact-message"
 					bind:value={message}
 					required
-					rows="4"
+					rows="6"
 					placeholder={t.messagePlaceholder}
-					class="{inputClass} resize-y"
-				></textarea>
-			</div>
+					class="{inputClass} resize-y"></textarea>
+			</label>
 
-			<div class="flex flex-col gap-3 pt-1 sm:flex-row sm:items-center sm:justify-between">
-				<button
-					type="submit"
-					class="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-[6px] bg-swiss-ink px-6 py-2.5 text-sm font-medium text-swiss-bg transition-colors hover:bg-swiss-accent hover:text-white sm:w-auto"
-				>
-					<span>{t.sendButton}</span>
-					<SendIcon width="14" height="14" />
-				</button>
+			<button
+				type="submit"
+				class="w-full cursor-pointer rounded-full bg-swiss-ink px-8 py-3 text-sm font-medium text-swiss-bg transition-colors hover:bg-swiss-accent hover:text-white sm:w-auto"
+			>
+				{t.sendButton}
+			</button>
 
-				{#if sent}
-					<p
-						class="inline-flex items-center gap-1.5 text-xs font-medium text-swiss-accent"
-						role="status"
-					>
-						<CheckCircle2Icon width="14" height="14" />
-						<span>{t.openingEmail}</span>
-					</p>
-				{/if}
-			</div>
+			{#if sent}
+				<p class="text-sm text-swiss-accent" role="status">{t.openingEmail}</p>
+			{/if}
 		</form>
 	</div>
 </section>

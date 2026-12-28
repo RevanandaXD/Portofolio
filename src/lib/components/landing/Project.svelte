@@ -1,36 +1,26 @@
 <script lang="ts">
 	import { projects, localizeProject } from '#lib/data/projects.ts';
 	import { i18n, translations } from '#lib/i18n.svelte.ts';
+	import ScrollHeading from '#lib/components/ScrollHeading.svelte';
+	import { reveal } from '#lib/actions/reveal.ts';
 	import ArrowUpRightIcon from '~icons/akar-icons/arrow-up-right';
 	import GithubIcon from '~icons/simple-icons/github';
 
 	const t = $derived(translations[i18n.lang].project);
 	const all = $derived(projects.map((p) => localizeProject(p, i18n.lang)));
-	const featured = $derived(all.slice(0, 3));
-	const others = $derived(all.slice(3));
 
-	function stack(node: HTMLElement) {
-		if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+	let active = $state(0);
 
-		function update() {
-			const cards = [...node.children] as HTMLElement[];
-			cards.forEach((card, i) => {
-				const next = cards[i + 1];
-				if (!next) return;
-				const gap = next.getBoundingClientRect().top - card.getBoundingClientRect().top;
-				const covered = Math.min(Math.max(1 - gap / card.offsetHeight, 0), 1);
-				const inner = card.firstElementChild as HTMLElement;
-				inner.style.transform = `scale(${1 - covered * 0.05})`;
-				inner.style.filter = `brightness(${1 - covered * 0.45})`;
-			});
-		}
-
-		update();
-		window.addEventListener('scroll', update, { passive: true });
-		window.addEventListener('resize', update);
-		return () => {
-			window.removeEventListener('scroll', update);
-			window.removeEventListener('resize', update);
+	function spy(index: number) {
+		return (node: HTMLElement) => {
+			const observer = new IntersectionObserver(
+				([entry]) => {
+					if (entry.isIntersecting) active = index;
+				},
+				{ rootMargin: '-50% 0px -50% 0px' } // garis di tengah layar
+			);
+			observer.observe(node);
+			return () => observer.disconnect();
 		};
 	}
 
@@ -38,84 +28,116 @@
 		'relative z-10 inline-flex items-center gap-1.5 text-sm text-swiss-muted transition-colors hover:text-swiss-accent';
 </script>
 
-{#snippet links(project: (typeof all)[number])}
-	{#if project.demo}
-		<a href={project.demo} target="_blank" rel="noopener noreferrer" class={linkClass}>
-			{t.demoWebsite}
-			<ArrowUpRightIcon class="h-3.5 w-3.5" />
-		</a>
-	{/if}
-	{#if project.github}
-		<a href={project.github} target="_blank" rel="noopener noreferrer" class={linkClass}>
-			<GithubIcon class="h-3.5 w-3.5" />
-			{t.github}
-		</a>
-	{/if}
-{/snippet}
-
-<section id="work" class="scroll-mt-20 border-t border-swiss-border py-20 lg:scroll-mt-12">
-	<div class="mb-10 flex flex-col justify-between gap-2 sm:flex-row sm:items-baseline">
-		<div>
-			<p class="text-xs font-medium tracking-[0.18em] text-swiss-accent uppercase">{t.eyebrow}</p>
-			<h2 class="mt-2 text-2xl font-semibold tracking-tight text-swiss-ink">{t.title}</h2>
-		</div>
-		<span class="text-xs text-swiss-muted">{projects.length} {t.countSuffix}</span>
+<section id="work" class="scroll-mt-24 py-20 lg:py-24">
+	<div class="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+		<ScrollHeading title={t.title} subtitle={t.subtitle} />
+		<span class="shrink-0 text-xs text-swiss-muted" use:reveal={{ y: 12, duration: 0.6 }}>
+			{projects.length} {t.countSuffix}
+		</span>
 	</div>
 
-	<div {@attach stack}>
-		{#each featured as project, i (project.slug)}
-			<div class="sticky mb-10" style:top="{5 + i * 1.25}rem">
-				<article
-					class="grid origin-top overflow-hidden border border-swiss-border bg-swiss-bg lg:h-92 lg:grid-cols-8"
+	<div class="lg:grid lg:grid-cols-12 lg:gap-10">
+		<div class="hidden lg:col-span-7 lg:block">
+			<div class="sticky top-24">
+				<div
+					class="grid border border-swiss-border"
+					use:reveal={{ y: 24, duration: 0.85, delay: 0.08 }}
 				>
-					<div class="flex flex-col p-6 lg:col-span-3 lg:p-8">
-						<p class="text-xs text-swiss-muted">{project.role}, {project.year}</p>
-						<h3 class="mt-3 text-3xl font-semibold tracking-tight text-swiss-ink lg:text-4xl">
+					{#each all as project, i (project.slug)}
+						<div
+							class={[
+								'col-start-1 row-start-1 bg-swiss-bg transition-[clip-path] ease-[cubic-bezier(0.76,0,0.24,1)] motion-reduce:transition-none',
+								active === i
+									? 'delay-300 duration-500 [clip-path:inset(0_0_0_0)]'
+									: 'delay-0 duration-300 [clip-path:inset(50%_0_50%_0)]'
+							]}
+							aria-hidden={active !== i}
+						>
+							{#if project.photo}
+								<img
+									src={project.photo}
+									alt={`Preview ${project.title}`}
+									class="block h-auto w-full"
+								/>
+							{:else}
+								<div class="flex aspect-2/1 items-center justify-center text-2xl text-swiss-muted">
+									{project.title}
+								</div>
+							{/if}
+						</div>
+					{/each}
+				</div>
+
+				{#if all[active]}
+					<p class="mt-4 max-w-prose text-sm leading-relaxed text-swiss-muted">
+						{all[active].summary}
+					</p>
+					{#if all[active].techStack?.length}
+						<ul class="mt-4 flex flex-wrap gap-2">
+							{#each all[active].techStack as tech (tech)}
+								<li class="border border-swiss-border px-2.5 py-1 text-xs text-swiss-ink">
+									{tech}
+								</li>
+							{/each}
+						</ul>
+					{/if}
+				{/if}
+			</div>
+		</div>
+		<ul
+			class="space-y-2 lg:col-span-5"
+			use:reveal={{ y: 20, duration: 0.8, delay: 0.1, amount: 0.05 }}
+		>
+			{#each all as project, i (project.slug)}
+				<li
+					{@attach spy(i)}
+					class="relative rounded-2xl p-4 transition-colors duration-200 {active === i
+						? 'lg:bg-swiss-surface/70'
+						: ''}"
+					onpointerenter={() => (active = i)}
+					onfocusin={() => (active = i)}
+				>
+					{#if project.photo}
+						<img
+							src={project.photo}
+							alt=""
+							loading="lazy"
+							class="mb-3 block h-auto w-full border border-swiss-border lg:hidden"
+						/>
+					{/if}
+
+					<div class="flex items-baseline justify-between gap-4">
+						<h3
+							class={[
+								'text-xl font-semibold tracking-tight transition-[color,translate] duration-300 motion-reduce:transition-none',
+								active === i ? 'text-swiss-accent lg:translate-x-2' : 'text-swiss-ink'
+							]}
+						>
 							<a href={`/project/${project.slug}`} class="after:absolute after:inset-0">
 								{project.title}
 							</a>
 						</h3>
-						<p class="mt-4 line-clamp-4 text-sm leading-relaxed text-swiss-muted">
-							{project.summary}
-						</p>
-						<div class="mt-6 flex flex-wrap gap-5 lg:mt-auto">{@render links(project)}</div>
+						<span class="text-xs text-swiss-muted">{project.year}</span>
 					</div>
 
-					<div
-						class="relative order-first aspect-video border-b border-swiss-border lg:order-last lg:col-span-5 lg:aspect-auto lg:border-b-0 lg:border-l"
-					>
-						{#if project.photo}
-							<img
-								src={project.photo}
-								alt={`Preview ${project.title}`}
-								loading="lazy"
-								class="absolute inset-0 h-full w-full object-contain object-left"
-							/>
+					<p class="mt-1 text-xs text-swiss-muted">{project.role}</p>
+
+					<div class="mt-3 flex flex-wrap gap-5">
+						{#if project.demo}
+							<a href={project.demo} target="_blank" rel="noopener noreferrer" class={linkClass}>
+								{t.demoWebsite}
+								<ArrowUpRightIcon class="h-3.5 w-3.5" />
+							</a>
+						{/if}
+						{#if project.github}
+							<a href={project.github} target="_blank" rel="noopener noreferrer" class={linkClass}>
+								<GithubIcon class="h-3.5 w-3.5" />
+								{t.github}
+							</a>
 						{/if}
 					</div>
-				</article>
-			</div>
-		{/each}
+				</li>
+			{/each}
+		</ul>
 	</div>
-
-	<ul class="mt-10 border-t border-swiss-border">
-		{#each others as project (project.slug)}
-			<li
-				class="group relative flex flex-col gap-3 border-b border-swiss-border py-6 sm:flex-row sm:items-center sm:gap-8"
-			>
-				<h3
-					class="text-xl font-semibold tracking-tight text-swiss-ink transition-colors group-hover:text-swiss-accent sm:w-64 sm:shrink-0"
-				>
-					<a href={`/project/${project.slug}`} class="after:absolute after:inset-0">
-						{project.title}
-					</a>
-				</h3>
-				<p class="line-clamp-1 flex-1 text-sm text-swiss-muted">{project.summary}</p>
-				<div class="flex shrink-0 items-center gap-5">
-					{@render links(project)}
-					<span class="text-xs text-swiss-muted">{project.year}</span>
-				</div>
-			</li>
-		{/each}
-	</ul>
 </section>
