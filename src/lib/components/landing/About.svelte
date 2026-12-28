@@ -53,13 +53,24 @@
 
 	<h2
 		bind:this={headlineEl}
-		class="mt-4 mb-12 max-w-4xl text-[clamp(2rem,4.5vw,3.25rem)] leading-[1.15] font-semibold tracking-[-0.03em] text-balance text-swiss-ink"
+		class="mt-4 mb-10 max-w-4xl text-[clamp(2rem,4.5vw,3.25rem)] leading-[1.15] font-semibold tracking-[-0.03em] text-balance text-swiss-ink lg:mb-12"
 		aria-label={t.headline}
 	>
 		{#each words as word, i (i + word)}
 			<span style:opacity={wordOpacity(i)} aria-hidden="true">{word}</span>{' '}
 		{/each}
 	</h2>
+
+	{#if aboutMe.photo}
+		<figure class="mb-8 max-w-sm overflow-hidden rounded-2xl border border-swiss-border bg-swiss-surface lg:hidden" use:reveal={{ y: 18, duration: 0.7 }}>
+			<img
+				src={aboutMe.photo}
+				alt={aboutMe.name}
+				loading="lazy"
+				class="aspect-4/5 w-full object-cover"
+			/>
+		</figure>
+	{/if}
 
 	<div class="border-swiss-border">
 		<!-- Latar belakang -->

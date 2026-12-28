@@ -4,8 +4,6 @@ const STORAGE_KEY = 'portfolio-lang';
 
 class I18nStore {
 	lang = $state<Lang>('id');
-
-	/** Panggil sekali di onMount layout utama. */
 	init() {
 		const saved = localStorage.getItem(STORAGE_KEY);
 		if (saved === 'id' || saved === 'en') {
@@ -50,8 +48,8 @@ export const translations = {
 		},
 		hero: {
 			eyebrow: 'Portofolio',
-			headline: 'Service as a Software, Kerja Jadi Lebih Efisien',
-			bio: 'Software Developer dari Semarang. Saya tidak menjual aplikasi, saya menyediakan layanan yang membuat proses klien lebih efisien, dengan software sebagai medianya. Dibangun full-stack dan dijalankan sendiri dengan Docker dan Linux.',
+			headline: 'Membangun Aplikasi Web, Menjalankannya Sampai Stabil',
+			bio: 'Full-Stack Developer dari Semarang. Saya membangun aplikasi web dari frontend hingga backend, lalu menangani deployment dan self-hosting dengan Docker dan Linux, agar proses klien berjalan lebih efisien dan sistem tetap andal setelah dirilis.',
 			ctaAbout: 'Tentang Saya',
 			ctaContact: 'Hubungi Saya'
 		},
@@ -61,22 +59,21 @@ export const translations = {
 			basedIn: 'Domisili',
 			focus: 'Peran',
 			email: 'Email',
-			headline: 'Yang Saya Jual Layanannya, Software Medianya',
-			p1Before:
-				'Saya menyediakan Service as a Software. Artinya fokus saya bukan menjual aplikasi, tapi memahami kebutuhan dan proses kerja klien, lalu ',
-			p1Highlight: 'membuatnya jauh lebih efisien lewat software',
+			headline: 'Dari Kebutuhan Klien sampai Sistem Berjalan',
+			p1Before: 'Saya memulai dari memahami kebutuhan dan proses kerja klien, lalu ',
+			p1Highlight: 'membangun solusi yang membuat proses tersebut lebih efisien',
 			p1After: '.',
 			p2Before:
-				'Berbeda dengan developer yang berhenti di kode selesai, saya lanjut sampai layanan online dan stabil, dengan deployment dan self-hosting menggunakan Docker dan Linux agar klien ',
-			p2Highlight: 'tinggal memakai hasilnya, hemat biaya, dan tetap berjalan baik setelah dirilis',
+				'Dengan kemampuan full-stack, saya mengerjakan frontend, backend, dan API, kemudian menangani deployment serta self-hosting menggunakan Docker dan Linux agar aplikasi ',
+			p2Highlight: 'siap digunakan, hemat biaya operasional, dan tetap stabil setelah dirilis',
 			p2After: '.',
 			focusAreasTitle: 'Bidang Keahlian',
 			educationTitle: 'Pendidikan',
 			focusAreas: [
-				'Service as a Software',
 				'Pengembangan Web Full-Stack',
 				'Backend dan Arsitektur API',
-				'Deployment, Self-Hosting, dan DevOps'
+				'Deployment dan Self-Hosting',
+				'Docker, Linux, dan DevOps'
 			],
 			experiences: [
 				{
@@ -93,7 +90,7 @@ export const translations = {
 		},
 		project: {
 			title: 'Proyek Pilihan.',
-			subtitle: 'Layanan dan sistem yang saya bangun dan jalankan sendiri.',
+			subtitle: 'Aplikasi web dan sistem yang saya bangun dan jalankan sendiri.',
 			countSuffix: 'proyek pilihan',
 			viewDetails: 'Lihat detail',
 			visitWebsite: 'Kunjungi Website',
@@ -101,7 +98,7 @@ export const translations = {
 			github: 'GitHub',
 			listTitle: 'Proyek Pilihan',
 			listDescription:
-				'Kumpulan layanan dan proyek yang saya bangun, deploy, dan jalankan sendiri.',
+				'Kumpulan proyek yang saya bangun, deploy, dan jalankan sendiri.',
 			backToProjects: 'Kembali ke Proyek',
 			detailEyebrow: 'Detail Proyek',
 			client: 'Klien',
@@ -153,14 +150,14 @@ export const translations = {
 			viewCredential: 'Lihat kredensial'
 		},
 		contact: {
-			headingLine1: 'Punya proses yang ingin dibuat lebih efisien?',
+			headingLine1: 'Punya proyek atau proses yang ingin dibuat lebih efisien?',
 			headingLine2: 'Mari berdiskusi.',
 			nameLabel: 'Nama',
 			namePlaceholder: 'Nama Anda',
 			emailLabel: 'Email',
 			emailPlaceholder: 'anda@email.com',
 			messageLabel: 'Pesan',
-			messagePlaceholder: 'Ceritakan secara singkat tentang kebutuhan Anda...',
+			messagePlaceholder: 'Ceritakan secara singkat tentang proyek Anda...',
 			sendButton: 'Kirim Pesan',
 			emailCopied: 'Email disalin!',
 			openingEmail: 'Membuka aplikasi email Anda...',
@@ -192,8 +189,8 @@ export const translations = {
 		},
 		hero: {
 			eyebrow: 'Portfolio',
-			headline: 'Service as a Software, Work Made More Efficient',
-			bio: 'Software developer from Semarang. I do not sell applications, I provide a service that makes client workflows more efficient, with software as the medium. Built full-stack and run by myself with Docker and Linux.',
+			headline: 'Building Web Applications and Running Them Reliably',
+			bio: 'Full-stack developer from Semarang. I build web applications from frontend to backend, then handle deployment and self-hosting with Docker and Linux, so client workflows run more efficiently and systems stay reliable after release.',
 			ctaAbout: 'About Me',
 			ctaContact: 'Contact Me'
 		},
@@ -203,22 +200,21 @@ export const translations = {
 			basedIn: 'Based In',
 			focus: 'Role',
 			email: 'Email',
-			headline: 'I Sell the Service, Software Is the Medium',
-			p1Before:
-				'I provide Service as a Software. That means my focus is not selling an application, but understanding client needs and workflows, then ',
-			p1Highlight: 'making them far more efficient through software',
+			headline: 'From Client Needs to a Running System',
+			p1Before: 'I start by understanding client needs and workflows, then ',
+			p1Highlight: 'build solutions that make those workflows more efficient',
 			p1After: '.',
 			p2Before:
-				'Unlike developers who stop when the code is done, I take the service all the way online and keep it stable, with deployment and self-hosting on Docker and Linux so clients ',
-			p2Highlight: 'simply use the result, cost-efficiently, long after release',
+				'With full-stack experience across frontend, backend, and APIs, I also handle deployment and self-hosting with Docker and Linux so applications ',
+			p2Highlight: 'stay ready to use, cost-efficient, and stable long after release',
 			p2After: '.',
 			focusAreasTitle: 'Focus Areas',
 			educationTitle: 'Education',
 			focusAreas: [
-				'Service as a Software',
 				'Full-Stack Web Development',
 				'Backend and API Architecture',
-				'Deployment, Self-Hosting, and DevOps'
+				'Deployment and Self-Hosting',
+				'Docker, Linux, and DevOps'
 			],
 			experiences: [
 				{
@@ -235,14 +231,14 @@ export const translations = {
 		},
 		project: {
 			title: 'Selected Projects.',
-			subtitle: 'Services and systems I build and run myself.',
+			subtitle: 'Web applications and systems I build and run myself.',
 			countSuffix: 'selected projects',
 			viewDetails: 'View details',
 			visitWebsite: 'Visit Website',
 			demoWebsite: 'Live Demo',
 			github: 'GitHub',
 			listTitle: 'Selected Projects',
-			listDescription: "Services and projects I've built, deployed, and run myself.",
+			listDescription: "Projects I've built, deployed, and run myself.",
 			backToProjects: 'Back to Projects',
 			detailEyebrow: 'Project Detail',
 			client: 'Client',
@@ -294,14 +290,14 @@ export const translations = {
 			viewCredential: 'View credential'
 		},
 		contact: {
-			headingLine1: 'Have a workflow you want to make more efficient?',
+			headingLine1: 'Have a project or a workflow to make more efficient?',
 			headingLine2: "Let's talk.",
 			nameLabel: 'Name',
 			namePlaceholder: 'Your name',
 			emailLabel: 'Email',
 			emailPlaceholder: 'you@email.com',
 			messageLabel: 'Message',
-			messagePlaceholder: 'Tell me briefly about what you need...',
+			messagePlaceholder: 'Tell me briefly about your project...',
 			sendButton: 'Send Message',
 			emailCopied: 'Email copied!',
 			openingEmail: 'Opening your email app...',
