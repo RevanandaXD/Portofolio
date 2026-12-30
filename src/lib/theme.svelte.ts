@@ -49,9 +49,7 @@ class ThemeStore {
 		applyToDocument(next);
 		try {
 			localStorage.setItem(STORAGE_KEY, next);
-		} catch {
-			
-		}
+		} catch {}
 	}
 
 	toggle() {

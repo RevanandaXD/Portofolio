@@ -6,6 +6,7 @@
 	import { inject } from '@vercel/analytics';
 
 	import DevelopmentNotice from '#lib/components/DevelopmentNotice.svelte';
+	import IntroTransition from '#lib/components/IntroTransition.svelte';
 	import Navbar from '#lib/components/layout/Navbar.svelte';
 	import type { LayoutProps } from './$types';
 
@@ -61,6 +62,7 @@
 </svelte:head>
 
 <div class="min-h-screen bg-swiss-bg text-swiss-ink">
+	<IntroTransition />
 	<DevelopmentNotice />
 	<Navbar />
 	{@render children()}
