@@ -50,7 +50,7 @@
 
 <section
 	id="contact"
-	class="relative left-1/2 w-screen -translate-x-1/2 scroll-mt-24 overflow-hidden border-y border-swiss-border bg-swiss-surface"
+	class="relative left-1/2 w-screen -translate-x-1/2 scroll-mt-24 overflow-hidden bg-swiss-bg"
 >
 	<!-- Subtle Swiss grid pattern -->
 	<div

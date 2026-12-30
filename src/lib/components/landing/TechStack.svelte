@@ -54,36 +54,41 @@
 	);
 </script>
 
-<section id="tech" class="scroll-mt-24 py-20 lg:py-24">
-	<div class="mb-12" use:reveal={{ y: 20, duration: 0.8 }}>
-		<ScrollHeading title={t.title} subtitle={t.subtitle} />
-	</div>
+<section
+	id="tech"
+	class="relative left-1/2 w-screen -translate-x-1/2 scroll-mt-24 bg-swiss-surface"
+>
+	<div class="mx-auto max-w-7xl px-6 py-20 lg:py-24">
+		<div class="mb-12" use:reveal={{ y: 20, duration: 0.8 }}>
+			<ScrollHeading title={t.title} subtitle={t.subtitle} />
+		</div>
 
-	<div class="space-y-10">
-		{#each rows as row, i (row.key)}
-			<div
-				class="grid gap-4 md:grid-cols-12 md:gap-8"
-				use:reveal={{ y: 20, duration: 0.75, delay: i * 0.05 }}
-			>
-				<div class="md:col-span-4">
-					<h3 class="text-base font-semibold text-swiss-ink">{row.title}</h3>
-					<p class="mt-1 text-sm text-swiss-muted">{row.description}</p>
+		<div class="space-y-10">
+			{#each rows as row, i (row.key)}
+				<div
+					class="grid gap-4 md:grid-cols-12 md:gap-8"
+					use:reveal={{ y: 20, duration: 0.75, delay: i * 0.05 }}
+				>
+					<div class="md:col-span-4">
+						<h3 class="text-base font-semibold text-swiss-ink">{row.title}</h3>
+						<p class="mt-1 text-sm text-swiss-muted">{row.description}</p>
+					</div>
+
+					<ul class="flex flex-wrap content-start gap-x-8 gap-y-4 md:col-span-8">
+						{#each row.items as name (name)}
+							{@const meta = techIcons[name]}
+							<li class="flex items-center gap-2 text-base text-swiss-ink">
+								{#if meta}
+									<span class="flex" style:color={meta.color} aria-hidden="true">
+										<meta.icon width="23" height="23" />
+									</span>
+								{/if}
+								{name}
+							</li>
+						{/each}
+					</ul>
 				</div>
-
-				<ul class="flex flex-wrap content-start gap-x-8 gap-y-4 md:col-span-8">
-					{#each row.items as name (name)}
-						{@const meta = techIcons[name]}
-						<li class="flex items-center gap-2 text-base text-swiss-ink">
-							{#if meta}
-								<span class="flex" style:color={meta.color} aria-hidden="true">
-									<meta.icon width="23" height="23" />
-								</span>
-							{/if}
-							{name}
-						</li>
-					{/each}
-				</ul>
-			</div>
-		{/each}
+			{/each}
+		</div>
 	</div>
 </section>
