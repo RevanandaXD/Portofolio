@@ -9,6 +9,7 @@
 	import { aboutMe } from '#lib/data/config.ts';
 	import { i18n, translations } from '#lib/i18n.svelte.ts';
 	import { reveal } from '#lib/actions/reveal.ts';
+	import { scrollToTop } from '#lib/scroll.ts';
 
 	const year = new Date().getFullYear();
 	const wordmark = aboutMe.name.split(' ')[0];
@@ -16,7 +17,9 @@
 
 	const navLinks = $derived([
 		{ label: t.nav.about, href: '/#about' },
+		{ label: t.nav.experience, href: '/#experience' },
 		{ label: t.nav.work, href: '/#work' },
+		{ label: t.project.viewAll, href: '/project' },
 		{ label: t.nav.tech, href: '/#tech' },
 		{ label: t.nav.activity, href: '/#activity' },
 		{ label: t.nav.certificates, href: '/#certificates' },
@@ -31,12 +34,12 @@
 	].filter((link) => Boolean(link.href));
 
 	function backToTop() {
-		window.scrollTo({ top: 0, behavior: 'smooth' });
+		scrollToTop();
 	}
 </script>
 
 <footer
-	class="relative left-1/2 w-screen -translate-x-1/2 overflow-hidden border-t border-swiss-border/60 bg-swiss-surface"
+	class="relative left-1/2 w-screen -translate-x-1/2 overflow-hidden bg-swiss-surface"
 >
 	<div class="mx-auto max-w-7xl px-6 pt-12 sm:pt-14">
 		<!-- Top columns -->
@@ -126,7 +129,7 @@
 
 		<!-- Meta bar -->
 		<div
-			class="mt-14 flex flex-col gap-4 border-t border-swiss-border/40 pt-6 text-xs text-swiss-muted sm:flex-row sm:items-center sm:justify-between"
+			class="mt-10 flex flex-col gap-4 text-xs text-swiss-muted sm:flex-row sm:items-center sm:justify-between"
 		>
 			<p>&copy; {year} {aboutMe.name}</p>
 

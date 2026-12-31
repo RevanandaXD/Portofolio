@@ -1,5 +1,6 @@
 ﻿<script lang="ts">
 	import './layout.css';
+	import 'lenis/dist/lenis.css';
 
 	import { page } from '$app/state';
 	import favicon from '#lib/assets/favicon.ico';
@@ -7,6 +8,7 @@
 
 	import DevelopmentNotice from '#lib/components/DevelopmentNotice.svelte';
 	import IntroTransition from '#lib/components/IntroTransition.svelte';
+	import SmoothScroll from '#lib/components/SmoothScroll.svelte';
 	import Navbar from '#lib/components/layout/Navbar.svelte';
 	import type { LayoutProps } from './$types';
 	import NewYear from '#lib/event/NewYear.svelte';
@@ -15,7 +17,7 @@
 	const site = 'https://revan.my.id';
 	const title = 'Revananda Islami Pasha — Full-Stack Developer';
 	const description =
-		'Full-stack developer in Semarang, Indonesia building production-ready web apps and self-hosting them with Docker and Linux. See PresentMate, KanaOS, and JSONLive.';
+		'Full-stack developer in Semarang, Indonesia building web applications from frontend to backend and managing deployment and infrastructure with Docker and Linux.';
 	const image = `${site}/og-image.png`;
 
 	const canonical = $derived(`${site}${page.url.pathname}`);
@@ -64,6 +66,7 @@
 </svelte:head>
 
 <div class="min-h-screen bg-swiss-bg text-swiss-ink">
+	<SmoothScroll />
 	<EventBackground />
 	<IntroTransition />
 	<DevelopmentNotice />

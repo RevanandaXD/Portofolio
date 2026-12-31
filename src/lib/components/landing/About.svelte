@@ -1,10 +1,10 @@
-﻿<script lang="ts">
+<script lang="ts">
 	import { aboutMe } from '#lib/data/config.ts';
 	import { i18n, translations } from '#lib/i18n.svelte.ts';
 	import { reveal } from '#lib/actions/reveal.ts';
+	import ScrollHeading from '#lib/components/ScrollHeading.svelte';
 
 	const t = $derived(translations[i18n.lang].about);
-	const words = $derived(t.headline.split(/\s+/).filter(Boolean));
 	const experiences = $derived(
 		t.experiences.map((exp, i) => {
 			const rawScore = aboutMe.experiences[i]?.score;
@@ -13,53 +13,12 @@
 		})
 	);
 
-	let headlineEl = $state<HTMLElement>();
-	let progress = $state(0);
-	let reduceMotion = $state(false);
-
-	function wordOpacity(index: number) {
-		if (reduceMotion) return 1;
-		const step = 1 / words.length;
-		const start = index * step * 0.7;
-		const p = Math.min(1, Math.max(0, (progress - start) / (step + 0.3)));
-		return 0.16 + (1 - Math.pow(1 - p, 3)) * 0.84;
-	}
-
-	$effect(() => {
-		reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-		const update = () => {
-			if (!headlineEl) return;
-			const vh = window.innerHeight;
-			const raw = (vh * 0.84 - headlineEl.getBoundingClientRect().top) / (vh * 0.56);
-			progress = Math.min(1, Math.max(0, raw));
-		};
-
-		update();
-		window.addEventListener('scroll', update, { passive: true });
-		window.addEventListener('resize', update);
-		return () => {
-			window.removeEventListener('scroll', update);
-			window.removeEventListener('resize', update);
-		};
-	});
-
 	const rowClass = 'grid gap-4 py-6 md:grid-cols-12 md:gap-8';
 	const titleClass = 'text-base font-semibold text-swiss-ink md:col-span-4';
 </script>
 
 <section id="about" class="scroll-mt-24 py-20 lg:py-24">
-	<p class="text-sm font-medium text-swiss-accent">{t.eyebrow}</p>
-
-	<h2
-		bind:this={headlineEl}
-		class="mt-4 mb-10 max-w-4xl text-[clamp(2rem,4.5vw,3.25rem)] leading-[1.15] font-semibold tracking-[-0.03em] text-balance text-swiss-ink lg:mb-12"
-		aria-label={t.headline}
-	>
-		{#each words as word, i (i + word)}
-			<span style:opacity={wordOpacity(i)} aria-hidden="true">{word}</span>{' '}
-		{/each}
-	</h2>
+	<ScrollHeading title={t.headline} class="mb-10 max-w-4xl lg:mb-12" />
 
 	{#if aboutMe.photo}
 		<figure class="mb-8 max-w-sm overflow-hidden rounded-2xl border border-swiss-border bg-swiss-surface lg:hidden" use:reveal={{ y: 18, duration: 0.7 }}>

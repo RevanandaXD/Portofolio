@@ -74,13 +74,19 @@
 						<p class="mt-1 text-sm text-swiss-muted">{row.description}</p>
 					</div>
 
-					<ul class="flex flex-wrap content-start gap-x-8 gap-y-4 md:col-span-8">
+					<ul
+						class="grid grid-cols-2 content-start gap-x-4 gap-y-3 sm:flex sm:flex-wrap sm:gap-x-8 sm:gap-y-4 md:col-span-8"
+					>
 						{#each row.items as name (name)}
 							{@const meta = techIcons[name]}
-							<li class="flex items-center gap-2 text-base text-swiss-ink">
+							<li class="flex min-w-0 items-center gap-2 text-sm text-swiss-ink sm:text-base">
 								{#if meta}
-									<span class="flex" style:color={meta.color} aria-hidden="true">
-										<meta.icon width="23" height="23" />
+									<span
+										class="flex h-4.5 w-4.5 shrink-0 items-center justify-center sm:h-5.5 sm:w-5.5"
+										style:color={meta.color}
+										aria-hidden="true"
+									>
+										<meta.icon class="h-full w-full" />
 									</span>
 								{/if}
 								{name}

@@ -4,6 +4,8 @@ const STORAGE_KEY = 'portfolio-lang';
 
 class I18nStore {
 	lang = $state<Lang>('id');
+
+	/** Panggil sekali di onMount layout utama. */
 	init() {
 		const saved = localStorage.getItem(STORAGE_KEY);
 		if (saved === 'id' || saved === 'en') {
@@ -33,7 +35,8 @@ export const translations = {
 	id: {
 		nav: {
 			home: 'Beranda',
-			about: 'Tentang Saya',
+			about: 'Tentang',
+			experience: 'Pengalaman',
 			work: 'Proyek',
 			tech: 'Teknologi',
 			activity: 'Aktivitas',
@@ -42,15 +45,14 @@ export const translations = {
 		},
 		devNotice: {
 			title: 'Sedang dalam pengembangan',
-			description:
-				'Portofolio ini masih dalam tahap pengembangan. Beberapa bagian mungkin masih berubah.',
-			dismiss: 'Tutup pemberitahuan'
+			description: 'Portofolio ini masih disempurnakan. Beberapa bagian mungkin berubah.',
+			dismiss: 'Tutup'
 		},
 		hero: {
 			eyebrow: 'Portofolio',
-			headline: 'Membangun Aplikasi Web, Menjalankannya Sampai Stabil',
-			bio: 'Full-Stack Developer dari Semarang. Saya membangun aplikasi web dari frontend hingga backend, lalu menangani deployment dan self-hosting dengan Docker dan Linux, agar proses klien berjalan lebih efisien dan sistem tetap andal setelah dirilis.',
-			ctaAbout: 'Tentang Saya',
+			headline: 'Dari Kode hingga Infrastruktur.',
+			bio: 'Fullstack Developer asal Semarang. Saya membangun aplikasi dari frontend hingga backend, sekaligus menangani deployment dan self-hosting dengan Docker dan Linux agar operasional klien berjalan efisien dan sistem tetap andal.',
+			ctaCv: 'Unduh CV',
 			ctaContact: 'Hubungi Saya'
 		},
 		about: {
@@ -59,7 +61,7 @@ export const translations = {
 			basedIn: 'Domisili',
 			focus: 'Peran',
 			email: 'Email',
-			headline: 'Dari Kebutuhan Klien sampai Sistem Berjalan',
+			headline: 'Dari Kebutuhan Klien hingga Sistem Siap Pakai',
 			p1Before: 'Saya memulai dari memahami kebutuhan dan proses kerja klien, lalu ',
 			p1Highlight: 'membangun solusi yang membuat proses tersebut lebih efisien',
 			p1After: '.',
@@ -67,13 +69,13 @@ export const translations = {
 				'Dengan kemampuan full-stack, saya mengerjakan frontend, backend, dan API, kemudian menangani deployment serta self-hosting menggunakan Docker dan Linux agar aplikasi ',
 			p2Highlight: 'siap digunakan, hemat biaya operasional, dan tetap stabil setelah dirilis',
 			p2After: '.',
-			focusAreasTitle: 'Bidang Keahlian',
+			focusAreasTitle: 'Fokus Keahlian',
 			educationTitle: 'Pendidikan',
 			focusAreas: [
 				'Pengembangan Web Full-Stack',
-				'Backend dan Arsitektur API',
-				'Deployment dan Self-Hosting',
-				'Docker, Linux, dan DevOps'
+				'Backend & Arsitektur API',
+				'Server, Cloud & Self-Hosting',
+				'Docker, Linux & DevOps'
 			],
 			experiences: [
 				{
@@ -88,47 +90,69 @@ export const translations = {
 				}
 			]
 		},
+		experience: {
+			eyebrow: 'Pengalaman',
+			title: 'Klien & Tim.',
+			subtitle: 'Mengerjakan produk klien dan kolaborasi tim kampus.',
+			clientLabel: 'Proyek Klien',
+			teamLabel: 'Kolaborasi Tim',
+			contributionsLabel: 'Kontribusi utama',
+			viewProject: 'Lihat proyek'
+		},
 		project: {
 			title: 'Proyek Pilihan.',
-			subtitle: 'Aplikasi web dan sistem yang saya bangun dan jalankan sendiri.',
-			countSuffix: 'proyek pilihan',
+			subtitle: 'Web dan sistem yang saya bangun sendiri.',
+			countSuffix: 'proyek',
 			viewDetails: 'Lihat detail',
-			visitWebsite: 'Kunjungi Website',
-			demoWebsite: 'Demo Website',
+			visitWebsite: 'Kunjungi Situs',
+			demoWebsite: 'Lihat Demo',
 			github: 'GitHub',
 			listTitle: 'Proyek Pilihan',
-			listDescription:
-				'Kumpulan proyek yang saya bangun, deploy, dan jalankan sendiri.',
+			listDescription: 'Proyek yang saya bangun, deploy, dan kelola sendiri.',
 			backToProjects: 'Kembali ke Proyek',
 			detailEyebrow: 'Detail Proyek',
 			client: 'Klien',
 			role: 'Peran',
 			year: 'Tahun',
-			sourceCode: 'Kode Sumber'
+			sourceCode: 'Kode Sumber',
+			viewAll: 'Lihat semua proyek',
+			catalogEyebrow: 'Katalog',
+			catalogTitle: 'Arsip & Eksperimen.',
+			catalogDescription: 'Semua proyek klien, kolaborasi tim, hingga eksperimen open-source.',
+			indexLabel: 'Daftar isi',
+			totalSuffix: 'proyek',
+			selectedHeading: 'Karya Pilihan',
+			archiveHeading: 'Arsip & Kolaborasi',
+			archiveDescription: 'Proyek lain yang masih bisa dieksplorasi.',
+			statusLabels: {
+				Completed: 'Selesai',
+				'In Progress': 'Dalam Proses',
+				Archived: 'Diarsipkan'
+			}
 		},
 		tech: {
 			title: 'Teknologi.',
-			subtitle: 'Bahasa, framework, dan perangkat sehari-hari.',
+			subtitle: 'Bahasa, framework, dan perangkat harian saya.',
 			groups: {
 				interface: {
-					title: 'Tampilan Website',
-					description: 'Bagian yang dilihat dan diklik pengguna'
+					title: 'Antarmuka Website',
+					description: 'Bagian yang dilihat dan digunakan pengguna'
 				},
 				backend: {
-					title: 'Sistem di Balik Layar',
-					description: 'Memproses data dan aturan aplikasi'
+					title: 'Sistem Backend',
+					description: 'Mengolah data dan logika aplikasi'
 				},
 				storage: {
 					title: 'Penyimpanan Data',
 					description: 'Tempat data disimpan dan dicari'
 				},
 				deployment: {
-					title: 'Server dan Publikasi',
-					description: 'Membuat aplikasi online dan tetap berjalan'
+					title: 'Server, Cloud & Deployment',
+					description: 'Menjaga aplikasi tetap online dan stabil'
 				},
 				tools: {
 					title: 'Alat Kerja',
-					description: 'Dipakai sehari-hari untuk menulis dan mengelola kode'
+					description: 'Dipakai sehari-hari untuk mengelola kode'
 				}
 			}
 		},
@@ -139,28 +163,28 @@ export const translations = {
 			totalContributions: 'Total kontribusi',
 			commits: 'Commit',
 			pullRequests: 'Pull request',
-			reviews: 'Ulasan',
-			unavailable: 'Data kontribusi GitHub sedang tidak tersedia saat ini.'
+			reviews: 'Code review',
+			unavailable: 'Data GitHub belum bisa dimuat.'
 		},
 		certificates: {
 			title: 'Sertifikat.',
-			subtitle: 'Pembelajaran terstruktur dan kredensial yang diraih.',
+			subtitle: 'Pelatihan dan kredensial yang telah diraih.',
 			countSuffix: 'sertifikat',
 			placeholder: 'Sertifikat',
 			viewCredential: 'Lihat kredensial'
 		},
 		contact: {
-			headingLine1: 'Punya proyek atau proses yang ingin dibuat lebih efisien?',
-			headingLine2: 'Mari berdiskusi.',
+			headingLine1: 'Punya proyek atau ide?',
+			headingLine2: 'Mari ngobrol.',
 			nameLabel: 'Nama',
 			namePlaceholder: 'Nama Anda',
 			emailLabel: 'Email',
 			emailPlaceholder: 'anda@email.com',
 			messageLabel: 'Pesan',
-			messagePlaceholder: 'Ceritakan secara singkat tentang proyek Anda...',
+			messagePlaceholder: 'Ceritakan singkat tentang proyek Anda...',
 			sendButton: 'Kirim Pesan',
 			emailCopied: 'Email disalin!',
-			openingEmail: 'Membuka aplikasi email Anda...',
+			openingEmail: 'Membuka aplikasi email...',
 			mailSubjectPrefix: 'Pesan dari'
 		},
 		footer: {
@@ -168,14 +192,15 @@ export const translations = {
 			navigation: 'Navigasi',
 			connect: 'Terhubung',
 			downloadCv: 'Unduh CV',
-			backToTop: 'Kembali ke atas',
-			builtWithCare: 'Dibangun dengan penuh perhatian'
+			backToTop: 'Ke atas',
+			builtWithCare: 'Dibuat dengan cermat'
 		}
 	},
 	en: {
 		nav: {
 			home: 'Home',
-			about: 'About Me',
+			about: 'About',
+			experience: 'Experience',
 			work: 'Projects',
 			tech: 'Tech Stack',
 			activity: 'Activity',
@@ -184,15 +209,15 @@ export const translations = {
 		},
 		devNotice: {
 			title: 'Work in progress',
-			description: 'This portfolio is still under development. Some sections may still change.',
-			dismiss: 'Dismiss notice'
+			description: 'This portfolio is still being refined. Some parts may change.',
+			dismiss: 'Dismiss'
 		},
 		hero: {
 			eyebrow: 'Portfolio',
-			headline: 'Building Web Applications and Running Them Reliably',
-			bio: 'Full-stack developer from Semarang. I build web applications from frontend to backend, then handle deployment and self-hosting with Docker and Linux, so client workflows run more efficiently and systems stay reliable after release.',
-			ctaAbout: 'About Me',
-			ctaContact: 'Contact Me'
+			headline: 'From Code to Infrastructure.',
+			bio: 'Fullstack Developer based in Semarang. I build applications from frontend to backend, and handle deployment and self-hosting with Docker and Linux to streamline client operations and keep systems reliable.',
+			ctaCv: 'Download CV',
+			ctaContact: 'Get in Touch'
 		},
 		about: {
 			eyebrow: 'About Me',
@@ -200,21 +225,21 @@ export const translations = {
 			basedIn: 'Based In',
 			focus: 'Role',
 			email: 'Email',
-			headline: 'From Client Needs to a Running System',
+			headline: 'From Client Needs to Running Systems',
 			p1Before: 'I start by understanding client needs and workflows, then ',
-			p1Highlight: 'build solutions that make those workflows more efficient',
+			p1Highlight: 'build solutions that make those processes more efficient',
 			p1After: '.',
 			p2Before:
-				'With full-stack experience across frontend, backend, and APIs, I also handle deployment and self-hosting with Docker and Linux so applications ',
-			p2Highlight: 'stay ready to use, cost-efficient, and stable long after release',
+				'With full-stack capabilities across frontend, backend, and APIs, I also handle deployment and self-hosting using Docker and Linux so applications stay ',
+			p2Highlight: 'ready to use, cost-efficient to operate, and stable after release',
 			p2After: '.',
 			focusAreasTitle: 'Focus Areas',
 			educationTitle: 'Education',
 			focusAreas: [
 				'Full-Stack Web Development',
-				'Backend and API Architecture',
-				'Deployment and Self-Hosting',
-				'Docker, Linux, and DevOps'
+				'Backend & API Architecture',
+				'Servers, Cloud & Self-Hosting',
+				'Docker, Linux & DevOps'
 			],
 			experiences: [
 				{
@@ -229,68 +254,91 @@ export const translations = {
 				}
 			]
 		},
+		experience: {
+			eyebrow: 'Experience',
+			title: 'Clients & Teams.',
+			subtitle: 'Shipping client products and campus team collaborations.',
+			clientLabel: 'Client Work',
+			teamLabel: 'Team Collaboration',
+			contributionsLabel: 'Key contributions',
+			viewProject: 'View project'
+		},
 		project: {
 			title: 'Selected Projects.',
-			subtitle: 'Web applications and systems I build and run myself.',
-			countSuffix: 'selected projects',
+			subtitle: 'Web apps and systems I built myself.',
+			countSuffix: 'projects',
 			viewDetails: 'View details',
-			visitWebsite: 'Visit Website',
+			visitWebsite: 'Visit Site',
 			demoWebsite: 'Live Demo',
 			github: 'GitHub',
 			listTitle: 'Selected Projects',
-			listDescription: "Projects I've built, deployed, and run myself.",
+			listDescription: "Projects I've built, deployed, and maintained myself.",
 			backToProjects: 'Back to Projects',
 			detailEyebrow: 'Project Detail',
 			client: 'Client',
 			role: 'Role',
 			year: 'Year',
-			sourceCode: 'Source Code'
+			sourceCode: 'Source Code',
+			viewAll: 'View all projects',
+			catalogEyebrow: 'Catalog',
+			catalogTitle: 'Archive & Experiments.',
+			catalogDescription: 'All client apps, team collaborations, and open-source experiments.',
+			indexLabel: 'Contents',
+			totalSuffix: 'projects',
+			selectedHeading: 'Selected Works',
+			archiveHeading: 'Archive & Collaborations',
+			archiveDescription: 'Other projects kept here to explore.',
+			statusLabels: {
+				Completed: 'Completed',
+				'In Progress': 'In Progress',
+				Archived: 'Archived'
+			}
 		},
 		tech: {
 			title: 'Tech Stack.',
-			subtitle: 'Languages, frameworks, and everyday tools.',
+			subtitle: 'Languages, frameworks, and tools I use daily.',
 			groups: {
 				interface: {
-					title: 'Website Interface',
-					description: 'What users see and click'
+					title: 'Frontend & UI',
+					description: 'What users see and interact with'
 				},
 				backend: {
-					title: 'Behind the Scenes',
-					description: 'Processes data and application logic'
+					title: 'Backend Systems',
+					description: 'Handles data and application logic'
 				},
 				storage: {
 					title: 'Data Storage',
-					description: 'Where data is stored and searched'
+					description: 'Where data is stored and queried'
 				},
 				deployment: {
-					title: 'Servers and Deployment',
-					description: 'Gets the app online and keeps it running'
+					title: 'Servers, Cloud & Deployment',
+					description: 'Keeps apps online and running smoothly'
 				},
 				tools: {
-					title: 'Work Tools',
+					title: 'Daily Tools',
 					description: 'Used daily to write and manage code'
 				}
 			}
 		},
 		activity: {
 			title: 'GitHub Activity.',
-			subtitle: 'Code contributions and consistency throughout the year.',
+			subtitle: 'Code contributions and consistency across the year.',
 			viewProfile: 'View GitHub profile',
 			totalContributions: 'Total contributions',
 			commits: 'Commits',
 			pullRequests: 'Pull requests',
-			reviews: 'Reviews',
-			unavailable: 'GitHub contribution data is unavailable right now.'
+			reviews: 'Code reviews',
+			unavailable: 'GitHub data is currently unavailable.'
 		},
 		certificates: {
 			title: 'Certificates.',
-			subtitle: 'Structured learning and earned credentials.',
+			subtitle: 'Structured courses and earned credentials.',
 			countSuffix: 'certificates',
 			placeholder: 'Certificate',
 			viewCredential: 'View credential'
 		},
 		contact: {
-			headingLine1: 'Have a project or a workflow to make more efficient?',
+			headingLine1: 'Have a project in mind?',
 			headingLine2: "Let's talk.",
 			nameLabel: 'Name',
 			namePlaceholder: 'Your name',
@@ -300,7 +348,7 @@ export const translations = {
 			messagePlaceholder: 'Tell me briefly about your project...',
 			sendButton: 'Send Message',
 			emailCopied: 'Email copied!',
-			openingEmail: 'Opening your email app...',
+			openingEmail: 'Opening email app...',
 			mailSubjectPrefix: 'Message from'
 		},
 		footer: {

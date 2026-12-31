@@ -14,7 +14,7 @@
 	import { i18n, translations } from '#lib/i18n.svelte.ts';
 	import { theme } from '#lib/theme.svelte.ts';
 
-	type SectionId = 'home' | 'about' | 'work' | 'tech' | 'activity' | 'certificates' | 'contact';
+	type SectionId = 'home' | 'about' | 'experience' | 'work' | 'tech' | 'activity' | 'certificates' | 'contact';
 
 	interface NavItem {
 		id: string;
@@ -25,6 +25,7 @@
 	const sectionIds: SectionId[] = [
 		'home',
 		'about',
+		'experience',
 		'work',
 		'tech',
 		'activity',
@@ -37,6 +38,7 @@
 	const navItems = $derived<NavItem[]>([
 		{ id: 'home', label: t.nav.home, href: '/' },
 		{ id: 'about', label: t.nav.about, href: '/#about' },
+		{ id: 'experience', label: t.nav.experience, href: '/#experience' },
 		{ id: 'work', label: t.nav.work, href: '/#work' },
 		{ id: 'tech', label: t.nav.tech, href: '/#tech' },
 		{ id: 'activity', label: t.nav.activity, href: '/#activity' },
@@ -198,7 +200,7 @@
 <!-- Mobile Header + Navigation -->
 <div class="sticky top-0 z-60 lg:hidden">
 	<header
-		class="flex items-center justify-between border-b border-swiss-border bg-swiss-bg px-6 py-4"
+		class="flex items-center justify-between bg-swiss-bg px-6 py-4"
 	>
 		<a
 			href="/#home"
@@ -233,7 +235,7 @@
 		<nav
 			id="mobile-navigation"
 			aria-label="Mobile Navigation"
-			class="scene-enter max-h-[calc(100dvh-4.5rem)] overflow-y-auto border-b border-swiss-border bg-swiss-bg px-6 py-8"
+			class="scene-enter max-h-[calc(100dvh-4.5rem)] overflow-y-auto bg-swiss-bg px-6 py-8"
 		>
 			<div class="mb-8 flex items-end justify-between">
 				<p class="font-mono text-[10px] tracking-[0.18em] text-swiss-muted/70 uppercase">Navigation</p>

@@ -41,8 +41,8 @@ function cleanup(targets: HTMLElement[]) {
 }
 
 /**
- * Svelte action: reveal element on scroll into view with a cinematic fade + lift.
- * Repeats when scrolling away and back by default (`once: false`).
+ * Svelte action: reveal element on scroll into view with a subtle fade + lift.
+ * Plays once by default so content stays readable while scrolling (`once: true`).
  * Animates only transform & opacity for smooth 60fps on all devices.
  */
 export function reveal(node: HTMLElement, opts: RevealOptions = {}) {
@@ -53,7 +53,7 @@ export function reveal(node: HTMLElement, opts: RevealOptions = {}) {
 		x = 0,
 		scale = 1,
 		blur = 0,
-		once = false,
+		once = true,
 		amount = 0.1,
 		staggerChildren,
 		staggerDelay = 0.08

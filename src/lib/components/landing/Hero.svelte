@@ -2,13 +2,13 @@
 	import type { Component } from 'svelte';
 	import { browser } from '$app/env';
 	import { heroStagger } from '#lib/actions/reveal.ts';
-	import ArrowRightIcon from '~icons/akar-icons/arrow-right';
+	import DownloadIcon from '~icons/lucide/download';
 	import { aboutMe } from '#lib/data/config.ts';
 	import { i18n, translations } from '#lib/i18n.svelte.ts';
 
 	const t = $derived(translations[i18n.lang].hero);
 	let LanyardScene = $state<Component<any> | null>(null);
-	let showCard = $state(false); // hanya tablet & desktop
+	let showCard = $state(false);
 	let inView = $state(true);
 
 	$effect(() => {
@@ -20,7 +20,6 @@
 		return () => query.removeEventListener('change', update);
 	});
 
-	// Di HP, modul 3D tidak diunduh sama sekali
 	$effect(() => {
 		if (!showCard || LanyardScene) return;
 		let cancelled = false;
@@ -67,11 +66,6 @@
 				{/each}
 			</p>
 
-			<div data-hero class="hidden items-center gap-3 lg:flex">
-				<p class="text-xs font-medium tracking-[0.18em] text-swiss-accent uppercase">{t.eyebrow}</p>
-				<span class="h-px w-12 bg-swiss-border" aria-hidden="true"></span>
-			</div>
-
 			<h1
 				data-hero
 				class="mt-6 max-w-md text-[15px] leading-relaxed text-swiss-muted sm:text-base lg:mt-5 lg:max-w-none lg:text-[clamp(2.25rem,5vw,4rem)] lg:leading-[1.06] lg:font-semibold lg:tracking-[-0.03em] lg:text-swiss-ink"
@@ -86,13 +80,17 @@
 				{t.bio}
 			</p>
 
-			<div data-hero class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center lg:mt-10 lg:gap-4">
-				<a
-					href="/#about"
-					class="group inline-flex w-full items-center justify-center gap-2 rounded-full border border-swiss-ink bg-swiss-ink px-7 py-3 text-sm font-medium text-swiss-bg transition-colors hover:bg-transparent hover:text-swiss-ink sm:w-auto sm:py-2.5"
-				>
-					{t.ctaAbout}
-				</a>
+			<div data-hero class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center lg:mt-8 lg:gap-4">
+				{#if aboutMe.resumeUrl}
+					<a
+						href={aboutMe.resumeUrl}
+						download="CV_Revananda_Islami_Pasha.pdf"
+						class="group inline-flex w-full items-center justify-center gap-2 rounded-full border border-swiss-ink bg-swiss-ink px-7 py-3 text-sm font-medium text-swiss-bg transition-colors hover:bg-transparent hover:text-swiss-ink sm:w-auto sm:py-2.5"
+					>
+						<DownloadIcon class="h-4 w-4" />
+						{t.ctaCv}
+					</a>
+				{/if}
 				<a
 					href="#contact"
 					class="inline-flex w-full items-center justify-center rounded-full border border-swiss-border px-5 py-3 text-sm font-medium text-swiss-ink transition-colors hover:border-swiss-ink sm:w-auto sm:py-2.5"

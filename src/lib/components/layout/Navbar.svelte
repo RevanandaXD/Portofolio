@@ -17,6 +17,7 @@
 		'home',
 		'about',
 		'work',
+		'experience',
 		'tech',
 		'activity',
 		'certificates',
@@ -168,7 +169,7 @@
 		<nav
 			id="mobile-navigation"
 			aria-label="Mobile Navigation"
-			class="max-h-[calc(100dvh-5.5rem)] overflow-y-auto border-t border-swiss-border px-4 py-4 sm:px-5 lg:hidden"
+			class="max-h-[calc(100dvh-5.5rem)] overflow-y-auto bg-swiss-bg px-4 py-4 sm:px-5 lg:hidden"
 		>
 			<ul class="flex flex-col">
 				{#each navItems as item (item.id)}
@@ -190,7 +191,7 @@
 				{/each}
 			</ul>
 
-			<div class="mt-4 flex items-center gap-4 border-t border-swiss-border pt-4">
+			<div class="mt-4 flex items-center gap-4 pt-1">
 				{#each socialLinks as link (link.label)}
 					<a
 						href={link.href}

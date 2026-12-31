@@ -22,8 +22,22 @@
 		font-family: var(--font-sans);
 		background-color: var(--color-swiss-bg);
 		color: var(--color-swiss-ink);
+		scroll-behavior: smooth;
 	}
+}
 
+/* Lenis menangani smoothing saat aktif, jadi CSS smooth dimatikan agar tidak dobel */
+html.lenis {
+	scroll-behavior: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+}
+
+@layer base {
 	.swiss-rule {
 		border-color: var(--color-swiss-border);
 	}

@@ -3,6 +3,7 @@
 	import About from '#lib/components/landing/About.svelte';
 	import Activity from '#lib/components/landing/Activity.svelte';
 	import Contact from '#lib/components/landing/Contact.svelte';
+	import Experience from '#lib/components/landing/Experience.svelte';
 	import Hero from '#lib/components/landing/Hero.svelte';
 	import Project from '#lib/components/landing/Project.svelte';
 	import TechStack from '#lib/components/landing/TechStack.svelte';
@@ -13,6 +14,7 @@
 	<Hero />
 	<About />
 	<Project />
+	<Experience />
 	<TechStack />
 	<Activity />
 	<Certificate />
