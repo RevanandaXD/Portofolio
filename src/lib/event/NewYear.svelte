@@ -135,7 +135,7 @@
 	style={`--z-index: ${zIndex}`}
 >
 	<span
-		class="select-none text-[clamp(6rem,28vw,26rem)] font-extrabold leading-none tracking-tighter tabular-nums opacity-[0.02]"
+		class="select-none text-[clamp(6rem,28vw,26rem)] font-extrabold leading-none tracking-tighter tabular-nums text-swiss-ink opacity-[0.03] [html.light_&]:opacity-[0.08]"
 	>
 		{year}
 	</span>
