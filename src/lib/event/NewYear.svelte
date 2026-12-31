@@ -7,6 +7,13 @@
 	}: { darkColors?: string[]; lightColors?: string[]; interval?: number; zIndex?: number } = $props();
 
 	let canvas = $state<HTMLCanvasElement>();
+	let year = $state<number>();
+
+	// Desember menampilkan tahun depan, Januari menampilkan tahun berjalan
+	$effect(() => {
+		const now = new Date();
+		year = now.getMonth() === 11 ? now.getFullYear() + 1 : now.getFullYear();
+	});
 
 	function isDarkTheme() {
 		const probe = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!;
@@ -39,6 +46,7 @@
 	
 		function launch(x = w * (0.1 + Math.random() * 0.8), top = h * (0.12 + Math.random() * 0.35)) {
 			const g = 520;
+			// kecepatan awal pas untuk berhenti di ketinggian target
 			rockets.push({ x, y: h, vx: (Math.random() - 0.5) * 50, vy: -Math.sqrt(2 * g * Math.max(40, h - top)), g, color: pick() });
 		}
 	
@@ -121,14 +129,19 @@
 	});
 </script>
 
-<canvas bind:this={canvas} aria-hidden="true" style:z-index={zIndex}></canvas>
+<div
+	class="fixed inset-0 z-(--z-index) grid place-items-center overflow-hidden pointer-events-none"
+	aria-hidden="true"
+	style={`--z-index: ${zIndex}`}
+>
+	<span
+		class="select-none text-[clamp(6rem,28vw,26rem)] font-extrabold leading-none tracking-tighter tabular-nums opacity-[0.02]"
+	>
+		{year}
+	</span>
 
-<style>
-	canvas {
-		position: fixed;
-		inset: 0;
-		width: 100%;
-		height: 100%;
-		pointer-events: none;
-	}
-</style>
+	<canvas
+		bind:this={canvas}
+		class="absolute inset-0 size-full"
+	></canvas>
+</div>
