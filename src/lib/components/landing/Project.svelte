@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { projects, localizeProject } from '#lib/data/projects.ts';
+	import { featuredProjects, localizeProject } from '#lib/data/projects.ts';
 	import { i18n, translations } from '#lib/i18n.svelte.ts';
 	import ScrollHeading from '#lib/components/ScrollHeading.svelte';
 	import { reveal } from '#lib/actions/reveal.ts';
@@ -7,7 +7,7 @@
 	import GithubIcon from '~icons/simple-icons/github';
 
 	const t = $derived(translations[i18n.lang].project);
-	const all = $derived(projects.map((p) => localizeProject(p, i18n.lang)));
+	const all = $derived(featuredProjects.map((p) => localizeProject(p, i18n.lang)));
 
 	let active = $state(0);
 
@@ -17,7 +17,7 @@
 				([entry]) => {
 					if (entry.isIntersecting) active = index;
 				},
-				{ rootMargin: '-50% 0px -50% 0px' } // garis di tengah layar
+				{ rootMargin: '-50% 0px -50% 0px' } 
 			);
 			observer.observe(node);
 			return () => observer.disconnect();
@@ -32,7 +32,7 @@
 	<div class="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
 		<ScrollHeading title={t.title} subtitle={t.subtitle} />
 		<span class="shrink-0 text-xs text-swiss-muted" use:reveal={{ y: 12, duration: 0.6 }}>
-			{projects.length} {t.countSuffix}
+			{featuredProjects.length} {t.countSuffix}
 		</span>
 	</div>
 
@@ -57,7 +57,7 @@
 								<img
 									src={project.photo}
 									alt={`Preview ${project.title}`}
-									class="block h-auto w-full"
+									class="block aspect-2/1 w-full object-cover"
 								/>
 							{:else}
 								<div class="flex aspect-2/1 items-center justify-center text-2xl text-swiss-muted">
@@ -69,7 +69,7 @@
 				</div>
 
 				{#if all[active]}
-					<p class="mt-4 max-w-prose text-sm leading-relaxed text-swiss-muted">
+					<p class="mt-4 w-full text-sm leading-relaxed text-swiss-muted">
 						{all[active].summary}
 					</p>
 					{#if all[active].techStack?.length}
@@ -102,7 +102,7 @@
 							src={project.photo}
 							alt=""
 							loading="lazy"
-							class="mb-3 block h-auto w-full border border-swiss-border lg:hidden"
+							class="mb-3 block aspect-2/1 w-full border border-swiss-border object-cover lg:hidden"
 						/>
 					{/if}
 
@@ -139,5 +139,17 @@
 				</li>
 			{/each}
 		</ul>
+	</div>
+
+	<div class="mt-10 flex justify-end" use:reveal={{ y: 10, duration: 0.6 }}>
+		<a
+			href="/project"
+			class="group inline-flex items-center gap-2 rounded-full border border-swiss-border px-5 py-2.5 text-sm font-medium text-swiss-ink transition-colors hover:border-swiss-ink"
+		>
+			{t.viewAll}
+			<ArrowUpRightIcon
+				class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+			/>
+		</a>
 	</div>
 </section>
