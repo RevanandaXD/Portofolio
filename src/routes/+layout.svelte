@@ -9,6 +9,8 @@
 	import IntroTransition from '#lib/components/IntroTransition.svelte';
 	import Navbar from '#lib/components/layout/Navbar.svelte';
 	import type { LayoutProps } from './$types';
+	import NewYear from '#lib/event/NewYear.svelte';
+	import EventBackground from '#lib/event/EventBackground.svelte';
 
 	const site = 'https://revan.my.id';
 	const title = 'Revananda Islami Pasha — Full-Stack Developer';
@@ -62,6 +64,7 @@
 </svelte:head>
 
 <div class="min-h-screen bg-swiss-bg text-swiss-ink">
+	<EventBackground />
 	<IntroTransition />
 	<DevelopmentNotice />
 	<Navbar />
